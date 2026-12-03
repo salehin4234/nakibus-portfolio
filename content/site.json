@@ -1,8 +1,52 @@
 {
-  "whatsapp": "8801869922662",
-  "email": "salehin4234@gmail.com",
-  "facebook": "https://www.facebook.com/Nakibussalehin",
-  "instagram": "",
+  "brandName": "Nakibus Salehin",
+  "logo": "logo.png",
+  "navCtaLabel": "Contact Me",
+  "navServices": "Services",
+  "navWork": "Work",
+  "navStats": "Stats",
+  "navContact": "Contact",
+  "kicker": "Available for new projects",
+  "headline": "Hi, I’m Nakibus Salehin — Creative Designer, Video Editor & Meta Marketer.",
+  "highlightName": "Nakibus Salehin",
+  "bio": "I help brands stand out with graphics design, video editing, Bangla voice over, and Meta marketing that brings real results.",
+  "heroCtaWork": "View My Work",
+  "heroCtaContact": "Contact Me",
+  "hero_photo": "/hero-photo.png",
+  "servicesHeading": "My Services",
+  "servicesSubheading": "Creative execution tailored to help brands stand out and convert.",
+  "servicesList": [
+    {
+      "index": "01",
+      "title": "Graphics Design",
+      "description": "Logos, social media posts, product labels, web banners, and event posters prepared for print and feed.",
+      "deliverables": "Brand Identity · Social Posts · Packaging & Print",
+      "color": "#2563EB"
+    },
+    {
+      "index": "02",
+      "title": "Video Editing",
+      "description": "Talking-head videos, Reels, YouTube edits, and documentary cuts with clean pacing and balanced audio.",
+      "deliverables": "Talking Head · Documentary · Reels & Shorts",
+      "color": "#0284C7"
+    },
+    {
+      "index": "03",
+      "title": "Bangla Voice Over",
+      "description": "Clear, natural Bangla voice over recorded for TVCs, product explainers, and brand videos.",
+      "deliverables": "Commercial TVC · Narration · Clean Audio Mix",
+      "color": "#0EA5E9"
+    },
+    {
+      "index": "04",
+      "title": "Meta Marketing",
+      "description": "Facebook and Instagram ad setup, audience research, creative testing, and campaign management.",
+      "deliverables": "Meta Ads Setup · Audience Targeting · Reporting",
+      "color": "#10B981"
+    }
+  ],
+  "workHeading": "Selected Work",
+  "workSubheading": "Select a category below to browse sub-categories, galleries, and video reels.",
   "stats": [
     {
       "number": 1000,
@@ -20,5 +64,22 @@
       "label": "Ad Campaigns Managed"
     }
   ],
-  "hero_photo": "/hero-photo.png"
+  "contactHeading": "Let's Work Together",
+  "contactSubheading": "Need graphics design, video editing, Bangla voice over, or Meta marketing? Reach out directly to discuss your project.",
+  "whatsapp": "8801869922662",
+  "email": "salehin4234@gmail.com",
+  "facebook": "https://www.facebook.com/Nakibussalehin",
+  "instagram": "",
+  "footerText": "© 2026 Nakibus Salehin. All rights reserved.",
+  "theme": {
+    "bg": "#070B19",
+    "surface": "#0E162B",
+    "elevated": "#131E3A",
+    "text": "#F1F5FF",
+    "muted": "#9FB0D1",
+    "border": "#1D2B4C",
+    "accent": "#2563EB",
+    "sky": "#38BDF8",
+    "slideIntervalMs": 3200
+  }
 }
