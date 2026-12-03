@@ -1,282 +1,990 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Admin | Nakibus Salehin</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>Portfolio Admin — Nakibus Salehin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
-  body { font-family: "Segoe UI", system-ui, sans-serif; margin: 0; background: #f4f3fb; color: #1a1560; }
-  header { background: linear-gradient(135deg, #8b7bff, #1a1560); color: #fff; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-  main { max-width: 920px; margin: 24px auto; padding: 0 16px; }
-  .card { background: #fff; border-radius: 16px; padding: 20px; margin-bottom: 18px; box-shadow: 0 8px 24px rgba(26,21,96,.08); }
-  label { display: block; font-size: .85rem; color: #5b5a86; margin: 10px 0 4px; }
-  input { width: 100%; padding: 10px 12px; border: 1px solid #d9d6f2; border-radius: 10px; font: inherit; box-sizing: border-box; }
-  button { background: linear-gradient(135deg, #8b7bff, #6a4dff); color: #fff; border: 0; border-radius: 999px; padding: 10px 18px; font-weight: 700; cursor: pointer; margin: 8px 8px 0 0; }
-  button.ghost { background: #eeebff; color: #3b2fb8; }
-  button.danger { background: #ffe4e8; color: #b3263e; }
-  .row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
-  .item { border: 1px solid #ece9fb; border-radius: 12px; padding: 14px; margin: 12px 0; }
-  .tabs button { background: #eeebff; color: #3b2fb8; }
-  .tabs button.on { background: #6a4dff; color: #fff; }
-  .msg { padding: 10px 14px; border-radius: 10px; margin: 12px 0; display: none; }
-  .ok { background: #e7fbef; color: #146c3a; }
-  .err { background: #ffe4e8; color: #b3263e; }
-  .thumbs img { width: 72px; height: 72px; object-fit: cover; border-radius: 10px; margin: 4px; border: 1px solid #ece9fb; }
-  small { color: #7a78a3; }
-  @media (max-width: 700px) { .row { grid-template-columns: 1fr; } }
+  :root {
+    --bg: #070B19;
+    --surface: #0E162B;
+    --elevated: #131E3A;
+    --text: #F1F5FF;
+    --muted: #9FB0D1;
+    --border: #1D2B4C;
+    --accent: #2563EB;
+    --sky: #38BDF8;
+    --green: #16A34A;
+    --red: #EF4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+  h1, h2, h3, .font-display { font-family: 'Outfit', system-ui, sans-serif; }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(7, 11, 25, 0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1200px; margin: 0 auto; padding: 12px 20px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
+  .badge-dot { width: 10px; height: 10px; border-radius: 999px; background: var(--sky); }
+  .badge-status {
+    font-size: 0.78rem; padding: 4px 10px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+  }
+  .badge-status.ok { border-color: rgba(22, 163, 74, 0.5); color: #86EFAC; background: rgba(22, 163, 74, 0.12); }
+  .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 9px 15px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; text-decoration: none; transition: border-color 0.15s, opacity 0.15s;
+    white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--sky); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-green { background: var(--green); border-color: var(--green); color: #fff; }
+  .btn-danger { color: #FCA5A5; border-color: rgba(239, 68, 68, 0.35); }
+  .btn-danger:hover { border-color: var(--red); background: rgba(239, 68, 68, 0.12); }
+  .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+
+  .shell {
+    max-width: 1200px; margin: 0 auto; padding: 24px 20px 64px;
+    display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: start;
+  }
+  .sidebar {
+    position: sticky; top: 82px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 10px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .tab-btn {
+    width: 100%; text-align: left; padding: 10px 12px; border-radius: 9px;
+    border: 1px solid transparent; background: transparent; color: var(--muted);
+    font-size: 0.88rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+  }
+  .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+  .tab-btn.active { background: var(--elevated); border-color: rgba(56, 189, 248, 0.35); color: var(--text); }
+  .tab-btn span.tag { font-size: 0.72rem; color: var(--sky); font-family: 'JetBrains Mono', monospace; }
+
+  .main { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 22px; display: flex; flex-direction: column; gap: 16px;
+  }
+  .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+  .card-head h2 { font-size: 1.25rem; font-weight: 600; }
+  .card-head p { font-size: 0.85rem; color: var(--muted); }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+  .input, textarea, select {
+    width: 100%; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 9px; padding: 9px 12px; font-size: 0.88rem; color: var(--text);
+  }
+  .input:focus, textarea:focus, select:focus { outline: none; border-color: var(--sky); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .item-box {
+    background: var(--elevated); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .item-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .thumb-preview {
+    width: 64px; height: 64px; border-radius: 10px; object-fit: contain;
+    background: #091024; border: 1px solid var(--border); flex-shrink: 0;
+  }
+  .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+  .media-tile {
+    position: relative; aspect-ratio: 4/3; border-radius: 8px; overflow: hidden;
+    border: 1px solid var(--border); background: #091024;
+  }
+  .media-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .media-del {
+    position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; border-radius: 6px;
+    border: none; background: rgba(7, 11, 25, 0.85); color: #FCA5A5; cursor: pointer;
+    font-size: 0.78rem; font-weight: 700; display: flex; align-items: center; justify-content: center;
+  }
+  .media-del:hover { background: var(--red); color: #fff; }
+  .video-chip {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 8px 12px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border);
+    font-size: 0.8rem;
+  }
+  .video-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+  .status-banner {
+    padding: 12px 16px; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(37, 99, 235, 0.14); font-size: 0.86rem; display: none;
+  }
+  .status-banner.show { display: block; }
+  .status-banner.err { border-color: rgba(239, 68, 68, 0.5); background: rgba(239, 68, 68, 0.14); color: #FECACA; }
+  .status-banner.ok { border-color: rgba(22, 163, 74, 0.5); background: rgba(22, 163, 74, 0.14); color: #BBF7D0; }
+  .color-row { display: flex; align-items: center; gap: 8px; }
+  .color-row input[type="color"] { width: 42px; height: 36px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); padding: 2px; cursor: pointer; }
+  details.guide { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; font-size: 0.82rem; color: var(--muted); }
+  details.guide summary { cursor: pointer; font-weight: 600; color: var(--sky); }
+  details.guide ol { padding-left: 18px; margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+  .upload-lbl { position: relative; overflow: hidden; cursor: pointer; }
+  .upload-lbl input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .hidden { display: none !important; }
+  @media (max-width: 860px) {
+    .shell { grid-template-columns: 1fr; }
+    .sidebar { position: static; flex-direction: row; overflow-x: auto; }
+    .tab-btn { width: auto; white-space: nowrap; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
-<header><b>Nakibus Salehin · Admin</b><span id="who"></span></header>
-<main>
-
-  <div class="card" id="tokenBox">
-    <h3>GitHub connection</h3>
-    <p><small>Connect once with your token. This browser will remember it, and the token is stored only on this device.</small></p>
-    <label>GitHub token (github_pat_...)</label>
-    <input id="token" type="password" placeholder="github_pat_...">
-    <button onclick="saveToken()">Connect</button>
-    <div id="connMsg" class="msg"></div>
-  </div>
-
-  <div id="app" style="display:none">
-    <div class="tabs">
-      <button id="tabSite" class="on" onclick="show('site')">Contact & Stats</button>
-      <button id="tabWork" onclick="show('work')">Selected Work</button>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="badge-dot"></span>
+        <span>Portfolio Admin</span>
+        <span class="badge-status" id="connBadge">Local Draft Mode</span>
+      </div>
+      <div class="top-actions">
+        <a href="../?preview=1" target="_blank" rel="noopener" class="btn" id="previewBtn">Preview Site ↗</a>
+        <button type="button" class="btn btn-primary" id="publishBtn">Save &amp; Publish Live</button>
+      </div>
     </div>
-    <div id="siteView" class="card"></div>
-    <div id="workView" class="card" style="display:none"></div>
-    <div id="msg" class="msg"></div>
-  </div>
+  </header>
 
-</main>
+  <div class="shell">
+    <aside class="sidebar" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="connect"><span>1. GitHub Access</span><span class="tag">KEY</span></button>
+      <button type="button" class="tab-btn" data-tab="hero"><span>2. Header &amp; Hero</span><span class="tag">TOP</span></button>
+      <button type="button" class="tab-btn" data-tab="services"><span>3. Services Cards</span><span class="tag">04</span></button>
+      <button type="button" class="tab-btn" data-tab="work"><span>4. Selected Work</span><span class="tag">MEDIA</span></button>
+      <button type="button" class="tab-btn" data-tab="contact"><span>5. Stats &amp; Contact</span><span class="tag">INFO</span></button>
+      <button type="button" class="tab-btn" data-tab="theme"><span>6. Colors &amp; Speed</span><span class="tag">STYLE</span></button>
+      <button type="button" class="tab-btn" data-tab="backup"><span>7. Download / Reset</span><span class="tag">JSON</span></button>
+    </aside>
+
+    <main class="main">
+      <div class="status-banner" id="statusBanner"></div>
+
+      <!-- TAB 1: GITHUB ACCESS -->
+      <section class="card tab-panel" id="tab-connect">
+        <div class="card-head">
+          <div>
+            <h2>GitHub Direct Admin Connect</h2>
+            <p>Connect once so every change you make here publishes straight to your live Cloudflare site.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="ghOwner">GitHub Username</label>
+            <input class="input" id="ghOwner" value="salehin4234" />
+          </div>
+          <div class="field">
+            <label for="ghRepo">Repository Name</label>
+            <input class="input" id="ghRepo" value="nakibus-portfolio" />
+          </div>
+          <div class="field">
+            <label for="ghBranch">Production Branch</label>
+            <input class="input" id="ghBranch" value="patch-2" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="ghToken">GitHub Personal Access Token (saved only in your browser)</label>
+          <input class="input" id="ghToken" type="password" placeholder="github_pat_..." autocomplete="off" />
+        </div>
+        <div class="row">
+          <button type="button" class="btn btn-primary" id="connectBtn">Connect &amp; Load Live Site</button>
+          <button type="button" class="btn" id="disconnectBtn">Clear Saved Token</button>
+        </div>
+        <details class="guide">
+          <summary>GitHub Token kivabe banabe? (1-bar 30 second step)</summary>
+          <ol>
+            <li>GitHub-এ login থাকা অবস্থায় <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color:var(--sky);text-decoration:underline">github.com/settings/personal-access-tokens/new</a> ওপেন করো।</li>
+            <li>Token name: <strong>Portfolio Admin</strong> দাও, Expiration: <strong>No expiration</strong> বা Custom দাও।</li>
+            <li>Repository access → <strong>Only select repositories</strong> → <strong>nakibus-portfolio</strong> সিলেক্ট করো।</li>
+            <li>Permissions → Repository permissions → <strong>Contents</strong> → <strong>Read and write</strong> সিলেক্ট করে <strong>Generate token</strong> দাও।</li>
+            <li>ওই token টা এখানে Paste করে <strong>Connect &amp; Load Live Site</strong> এ ক্লিক করো!</li>
+          </ol>
+        </details>
+      </section>
+
+      <!-- TAB 2: HEADER & HERO -->
+      <section class="card tab-panel hidden" id="tab-hero">
+        <div class="card-head">
+          <div>
+            <h2>Header, Logo &amp; Hero Section</h2>
+            <p>Customize navigation bar, logo, main headline, highlight name, bio, and portrait photo.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label>Brand / Header Name</label>
+            <input class="input" data-site="brandName" />
+          </div>
+          <div class="field">
+            <label>Top Right CTA Button</label>
+            <input class="input" data-site="navCtaLabel" />
+          </div>
+          <div class="field">
+            <label>Highlighted Name (Sky Blue)</label>
+            <input class="input" data-site="highlightName" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="item-box">
+            <div class="row">
+              <img class="thumb-preview" id="logoPreview" src="../logo.png" alt="Logo preview" />
+              <div class="field" style="flex:1">
+                <label>Header Logo Path / URL</label>
+                <input class="input" data-site="logo" id="logoInput" />
+              </div>
+            </div>
+            <label class="btn btn-sm upload-lbl">
+              Upload New Logo (PNG)
+              <input type="file" accept="image/*" id="logoUpload" />
+            </label>
+          </div>
+
+          <div class="item-box">
+            <div class="row">
+              <img class="thumb-preview" id="heroPhotoPreview" src="../hero-photo.png" alt="Hero photo preview" />
+              <div class="field" style="flex:1">
+                <label>Hero Portrait Path / URL</label>
+                <input class="input" data-site="hero_photo" id="heroPhotoInput" />
+              </div>
+            </div>
+            <label class="btn btn-sm upload-lbl">
+              Upload New Portrait Photo
+              <input type="file" accept="image/*" id="heroPhotoUpload" />
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Top Availability Line (Kicker)</label>
+          <input class="input" data-site="kicker" />
+        </div>
+        <div class="field">
+          <label>Hero Main Headline</label>
+          <textarea rows="2" data-site="headline"></textarea>
+        </div>
+        <div class="field">
+          <label>Hero Bio Paragraph</label>
+          <textarea rows="3" data-site="bio"></textarea>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>Primary Hero Button</label>
+            <input class="input" data-site="heroCtaWork" />
+          </div>
+          <div class="field">
+            <label>Secondary Hero Button</label>
+            <input class="input" data-site="heroCtaContact" />
+          </div>
+        </div>
+
+        <div class="grid-2" style="padding-top:8px;border-top:1px solid var(--border)">
+          <div class="field"><label>Nav Link 1</label><input class="input" data-site="navServices" /></div>
+          <div class="field"><label>Nav Link 2</label><input class="input" data-site="navWork" /></div>
+          <div class="field"><label>Nav Link 3</label><input class="input" data-site="navStats" /></div>
+          <div class="field"><label>Nav Link 4</label><input class="input" data-site="navContact" /></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SERVICES -->
+      <section class="card tab-panel hidden" id="tab-services">
+        <div class="card-head">
+          <div>
+            <h2>Services Section Cards</h2>
+            <p>Edit section heading, cards, deliverables, colors, or add/remove cards.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="addServiceBtn">+ Add Service Card</button>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Services Section Heading</label><input class="input" data-site="servicesHeading" /></div>
+          <div class="field"><label>Services Subheading</label><input class="input" data-site="servicesSubheading" /></div>
+        </div>
+        <div id="servicesEditor" style="display:flex;flex-direction:column;gap:14px"></div>
+      </section>
+
+      <!-- TAB 4: SELECTED WORK -->
+      <section class="card tab-panel hidden" id="tab-work">
+        <div class="card-head">
+          <div>
+            <h2>Selected Work Categories, Photos &amp; Videos</h2>
+            <p>Customize every category, sub-category, photo gallery, and video reel. Cards auto-cycle all items added here.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="addCatBtn">+ Add Category</button>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Selected Work Heading</label><input class="input" data-site="workHeading" /></div>
+          <div class="field"><label>Selected Work Subheading</label><input class="input" data-site="workSubheading" /></div>
+        </div>
+        <div id="workEditor" style="display:flex;flex-direction:column;gap:16px"></div>
+      </section>
+
+      <!-- TAB 5: STATS & CONTACT & FOOTER -->
+      <section class="card tab-panel hidden" id="tab-contact">
+        <div class="card-head">
+          <div>
+            <h2>Stats Strip, Contact Details &amp; Footer</h2>
+            <p>Edit animated counters, WhatsApp, Email, Facebook, Instagram, and footer copyright text.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="addStatBtn">+ Add Stat</button>
+        </div>
+        <div id="statsEditor" style="display:flex;flex-direction:column;gap:12px"></div>
+        <div class="grid-2" style="padding-top:10px;border-top:1px solid var(--border)">
+          <div class="field"><label>Contact Heading</label><input class="input" data-site="contactHeading" /></div>
+          <div class="field"><label>Email Address</label><input class="input" data-site="email" /></div>
+        </div>
+        <div class="field">
+          <label>Contact Description Paragraph</label>
+          <textarea rows="2" data-site="contactSubheading"></textarea>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>WhatsApp Number (with 880, no +)</label><input class="input" data-site="whatsapp" /></div>
+          <div class="field"><label>Facebook URL</label><input class="input" data-site="facebook" /></div>
+          <div class="field"><label>Instagram URL (optional)</label><input class="input" data-site="instagram" /></div>
+        </div>
+        <div class="field">
+          <label>Footer Copyright Text</label>
+          <input class="input" data-site="footerText" />
+        </div>
+      </section>
+
+      <!-- TAB 6: THEME & SLIDESHOW -->
+      <section class="card tab-panel hidden" id="tab-theme">
+        <div class="card-head">
+          <div>
+            <h2>Colors, Theme Presets &amp; Slideshow Speed</h2>
+            <p>Pick a preset palette or fine-tune every background, card, text, and accent color.</p>
+          </div>
+        </div>
+        <div class="row">
+          <button type="button" class="btn btn-sm" data-preset="navy">Deep Navy (Default)</button>
+          <button type="button" class="btn btn-sm" data-preset="obsidian">Obsidian Copper</button>
+          <button type="button" class="btn btn-sm" data-preset="emerald">Forest Dark</button>
+          <button type="button" class="btn btn-sm" data-preset="ivory">Studio Light</button>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>Page Background</label><div class="color-row"><input type="color" data-theme="bg" /><input class="input" data-theme="bg" /></div></div>
+          <div class="field"><label>Card Surface</label><div class="color-row"><input type="color" data-theme="surface" /><input class="input" data-theme="surface" /></div></div>
+          <div class="field"><label>Elevated Surface</label><div class="color-row"><input type="color" data-theme="elevated" /><input class="input" data-theme="elevated" /></div></div>
+          <div class="field"><label>Primary Text</label><div class="color-row"><input type="color" data-theme="text" /><input class="input" data-theme="text" /></div></div>
+          <div class="field"><label>Muted Text</label><div class="color-row"><input type="color" data-theme="muted" /><input class="input" data-theme="muted" /></div></div>
+          <div class="field"><label>Border Color</label><div class="color-row"><input type="color" data-theme="border" /><input class="input" data-theme="border" /></div></div>
+          <div class="field"><label>Primary Button Accent</label><div class="color-row"><input type="color" data-theme="accent" /><input class="input" data-theme="accent" /></div></div>
+          <div class="field"><label>Highlight Accent</label><div class="color-row"><input type="color" data-theme="sky" /><input class="input" data-theme="sky" /></div></div>
+          <div class="field"><label>Cover Slideshow Speed (ms)</label><input class="input" type="number" min="1200" max="12000" step="200" data-theme="slideIntervalMs" /></div>
+        </div>
+      </section>
+
+      <!-- TAB 7: BACKUP / DOWNLOAD -->
+      <section class="card tab-panel hidden" id="tab-backup">
+        <div class="card-head">
+          <div>
+            <h2>Download JSON Files or Reset Defaults</h2>
+            <p>Export content/site.json &amp; content/work.json manually anytime, or reset to the full default portfolio.</p>
+          </div>
+        </div>
+        <div class="row">
+          <button type="button" class="btn btn-primary" id="dlSiteBtn">Download site.json</button>
+          <button type="button" class="btn btn-primary" id="dlWorkBtn">Download work.json</button>
+          <button type="button" class="btn" id="loadDefaultsBtn">Reset to Full Curated Portfolio</button>
+        </div>
+      </section>
+    </main>
+  </div>
 
 <script>
-const OWNER = 'nakibussalehin-coder', REPO = 'nakibus-portfolio', BRANCH = 'main';
-let TOKEN = localStorage.getItem('gh_token') || '';
-let site = null, work = null, shas = {};
-const $ = id => document.getElementById(id);
-const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const DEFAULT_SITE = {"brandName":"Nakibus Salehin","logo":"logo.png","navCtaLabel":"Contact Me","navServices":"Services","navWork":"Work","navStats":"Stats","navContact":"Contact","kicker":"Available for new projects","headline":"Hi, I’m Nakibus Salehin — Creative Designer, Video Editor & Meta Marketer.","highlightName":"Nakibus Salehin","bio":"I help brands stand out with graphics design, video editing, Bangla voice over, and Meta marketing that brings real results.","heroCtaWork":"View My Work","heroCtaContact":"Contact Me","hero_photo":"hero-photo.png","servicesHeading":"My Services","servicesSubheading":"Creative execution tailored to help brands stand out and convert.","servicesList":[{"index":"01","title":"Graphics Design","description":"Logos, social media posts, product labels, web banners, and event posters prepared for print and feed.","deliverables":"Brand Identity · Social Posts · Packaging & Print","color":"#2563EB"},{"index":"02","title":"Video Editing","description":"Talking-head videos, Reels, YouTube edits, and documentary cuts with clean pacing and balanced audio.","deliverables":"Talking Head · Documentary · Reels & Shorts","color":"#0284C7"},{"index":"03","title":"Bangla Voice Over","description":"Clear, natural Bangla voice over recorded for TVCs, product explainers, and brand videos.","deliverables":"Commercial TVC · Narration · Clean Audio Mix","color":"#0EA5E9"},{"index":"04","title":"Meta Marketing","description":"Facebook and Instagram ad setup, audience research, creative testing, and campaign management.","deliverables":"Meta Ads Setup · Audience Targeting · Reporting","color":"#10B981"}],"workHeading":"Selected Work","workSubheading":"Select a category below to browse sub-categories, galleries, and video reels.","stats":[{"number":1000,"suffix":"+","label":"Completed Projects"},{"number":3,"suffix":"+ Years","label":"Years of Experience"},{"number":20,"suffix":"+","label":"Ad Campaigns Managed"}],"contactHeading":"Let's Work Together","contactSubheading":"Need graphics design, video editing, Bangla voice over, or Meta marketing? Reach out directly to discuss your project.","whatsapp":"8801869922662","email":"salehin4234@gmail.com","facebook":"https://www.facebook.com/Nakibussalehin","instagram":"","footerText":"© 2026 Nakibus Salehin. All rights reserved.","theme":{"bg":"#070B19","surface":"#0E162B","elevated":"#131E3A","text":"#F1F5FF","muted":"#9FB0D1","border":"#1D2B4C","accent":"#2563EB","sky":"#38BDF8","slideIntervalMs":3200}};
+  const DEFAULT_WORK = {"services":[{"name":"Graphics Design","projects":[{"title":"Social Media Post","images":["https://nakibus-portfolio.pages.dev/uploads/promotional-1-.png","https://nakibus-portfolio.pages.dev/uploads/promotional-.png","https://nakibus-portfolio.pages.dev/uploads/social-media-design.jpg","https://nakibus-portfolio.pages.dev/uploads/03.jpg","https://nakibus-portfolio.pages.dev/uploads/file_000000008c7881f8a1583e70e29e5e25.png","https://nakibus-portfolio.pages.dev/uploads/1000122523.png","https://nakibus-portfolio.pages.dev/uploads/1000091174.png","https://nakibus-portfolio.pages.dev/uploads/1000089060.png","https://nakibus-portfolio.pages.dev/uploads/1000084672.png","https://nakibus-portfolio.pages.dev/uploads/1000029880.png","https://nakibus-portfolio.pages.dev/uploads/1000015257.jpg"],"videos":[]},{"title":"Banner","images":["https://nakibus-portfolio.pages.dev/uploads/img-20260421-wa0023.jpg","https://nakibus-portfolio.pages.dev/uploads/banner-design.jpg","https://nakibus-portfolio.pages.dev/uploads/banner-design-1-.jpg","https://nakibus-portfolio.pages.dev/uploads/banner-design-.jpg"],"videos":[]},{"title":"Logo","images":["https://nakibus-portfolio.pages.dev/uploads/1000003564.jpg","https://nakibus-portfolio.pages.dev/uploads/1000009408.jpg","https://nakibus-portfolio.pages.dev/uploads/1000010511.png","https://nakibus-portfolio.pages.dev/uploads/1000014019.png","https://nakibus-portfolio.pages.dev/uploads/1000019095.jpg","https://nakibus-portfolio.pages.dev/uploads/1000069718.png","https://nakibus-portfolio.pages.dev/uploads/1000010353.jpg"],"videos":[]},{"title":"Label Design","images":["https://nakibus-portfolio.pages.dev/uploads/1000009793.png","https://nakibus-portfolio.pages.dev/uploads/1000009794.png","https://nakibus-portfolio.pages.dev/uploads/1000009795.png","https://nakibus-portfolio.pages.dev/uploads/1000009797.png","https://nakibus-portfolio.pages.dev/uploads/1000009341.jpg","https://nakibus-portfolio.pages.dev/uploads/1000009342.jpg"],"videos":[]},{"title":"Poster","images":["https://nakibus-portfolio.pages.dev/uploads/1000114843.png","https://nakibus-portfolio.pages.dev/uploads/1000092641.png","https://nakibus-portfolio.pages.dev/uploads/1000015267.jpg","https://nakibus-portfolio.pages.dev/uploads/1000116007.png","https://nakibus-portfolio.pages.dev/uploads/1000115214.png","https://nakibus-portfolio.pages.dev/uploads/1000115706.jpg"],"videos":[]}]},{"name":"Video Editing","projects":[{"title":"Talking Head","images":[],"videos":["https://nakibus-portfolio.pages.dev/uploads/talking-head-2-1-.mp4","https://nakibus-portfolio.pages.dev/uploads/talking-head-1-1-1-1-1-.mp4","https://nakibus-portfolio.pages.dev/uploads/vid-20261124-wa0012.mp4","https://nakibus-portfolio.pages.dev/uploads/vid-20261124-wa0021.mp4"]},{"title":"Documentary","images":[],"videos":["https://nakibus-portfolio.pages.dev/uploads/vid-20261124-wa0023-1-.mp4"]}]},{"name":"Voice Over","projects":[{"title":"TVC","images":[],"videos":["https://nakibus-portfolio.pages.dev/uploads/video_20261124_195223-1-.mp4","https://nakibus-portfolio.pages.dev/uploads/voice-over-remake.mp4"]}]},{"name":"Meta Marketing","projects":[]}]};
+  const THEME_PRESETS = {
+    navy: { bg: '#070B19', surface: '#0E162B', elevated: '#131E3A', text: '#F1F5FF', muted: '#9FB0D1', border: '#1D2B4C', accent: '#2563EB', sky: '#38BDF8', slideIntervalMs: 3200 },
+    obsidian: { bg: '#0D0D0C', surface: '#151513', elevated: '#1C1B18', text: '#F3EFE6', muted: '#B8B0A2', border: '#262420', accent: '#D68846', sky: '#EAB308', slideIntervalMs: 3200 },
+    emerald: { bg: '#071410', surface: '#0D221B', elevated: '#133027', text: '#ECFDF5', muted: '#9CA3AF', border: '#1E4538', accent: '#10B981', sky: '#34D399', slideIntervalMs: 3200 },
+    ivory: { bg: '#F6F2EA', surface: '#FFFFFF', elevated: '#EFEAE0', text: '#141413', muted: '#4E4A43', border: '#DED7C8', accent: '#2563EB', sky: '#0284C7', slideIntervalMs: 3200 }
+  };
 
-function flash(text, ok) { const m = $('msg'); m.className = 'msg ' + (ok ? 'ok' : 'err'); m.textContent = text; m.style.display = 'block'; setTimeout(() => m.style.display = 'none', 6000); }
-function connFlash(text, ok) { const m = $('connMsg'); m.className = 'msg ' + (ok ? 'ok' : 'err'); m.textContent = text; m.style.display = 'block'; }
+  let siteData = structuredClone(DEFAULT_SITE);
+  let workData = structuredClone(DEFAULT_WORK);
+  const pendingUploads = new Map(); // repoPath -> { base64, previewUrl }
 
-async function api(path, opts) {
-  const res = await fetch('https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/' + path, Object.assign({
-    headers: { 'Authorization': 'Bearer ' + TOKEN, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' }
-  }, opts || {}));
-  if (!res.ok) throw new Error(res.status + ' ' + (await res.text()).slice(0, 160));
-  return res.json();
-}
-function decodeB64(b64) {
-  const bin = atob(b64.replace(/\n/g, ''));
-  const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
-  return new TextDecoder().decode(bytes);
-}
-function encodeText(text) {
-  const bytes = new TextEncoder().encode(text);
-  let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b));
-  return btoa(bin);
-}
-async function readJSON(path) {
-  const j = await api(path + '?ref=' + BRANCH);
-  shas[path] = j.sha;
-  return JSON.parse(decodeB64(j.content));
-}
-async function writeText(path, text, message) {
-  const body = { message: message, content: encodeText(text), branch: BRANCH };
-  if (shas[path]) body.sha = shas[path];
-  const j = await api(path, { method: 'PUT', body: JSON.stringify(body) });
-  shas[path] = j.content.sha;
-}
-async function uploadBinary(path, file, message) {
-  const b64 = await new Promise((resolve, reject) => {
-    const r = new FileReader();
-    r.onload = () => resolve(r.result.split(',')[1]);
-    r.onerror = reject;
-    r.readAsDataURL(file);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function showStatus(msg, type = 'info') {
+    const b = document.getElementById('statusBanner');
+    b.textContent = msg;
+    b.className = 'status-banner show' + (type === 'err' ? ' err' : type === 'ok' ? ' ok' : '');
+  }
+
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  function base64ToUtf8(b64) {
+    const bin = atob((b64 || '').replace(/\s/g, ''));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function mergeSite(raw) {
+    const s = raw || {};
+    return {
+      ...structuredClone(DEFAULT_SITE),
+      ...s,
+      servicesList: Array.isArray(s.servicesList) && s.servicesList.length ? s.servicesList : structuredClone(DEFAULT_SITE.servicesList),
+      stats: Array.isArray(s.stats) && s.stats.length ? s.stats : structuredClone(DEFAULT_SITE.stats),
+      theme: { ...DEFAULT_SITE.theme, ...(s.theme || {}) }
+    };
+  }
+
+  function mergeWork(raw) {
+    const services = Array.isArray(raw && raw.services) && raw.services.length ? raw.services : structuredClone(DEFAULT_WORK.services);
+    return {
+      services: services.map(sv => ({
+        name: sv.name || 'Category',
+        projects: (sv.projects || []).map(p => ({
+          title: p.title || 'Project',
+          link: p.link || '',
+          images: Array.isArray(p.images) ? p.images.filter(Boolean) : [],
+          videos: Array.isArray(p.videos) ? p.videos.filter(Boolean) : []
+        }))
+      }))
+    };
+  }
+
+  function saveDraftLocal() {
+    try {
+      localStorage.setItem('nakibus_cms_preview_site', JSON.stringify(siteData));
+      localStorage.setItem('nakibus_cms_preview_work', JSON.stringify(workData));
+    } catch (e) {}
+  }
+
+  function resolveThumbUrl(src) {
+    if (!src) return '';
+    const clean = src.replace(/^\//, '');
+    if (pendingUploads.has(clean)) return pendingUploads.get(clean).previewUrl;
+    if (/^https?:\/\/|^data:|^blob:/.test(src)) return src;
+    return '../' + clean;
+  }
+
+  function queueFileUpload(file, targetPath) {
+    return new Promise((resolve, reject) => {
+      if (file.size > 24 * 1024 * 1024) {
+        reject(new Error(file.name + ' is larger than 24 MB (GitHub limit).'));
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const res = String(reader.result || '');
+        const b64 = res.split(',')[1] || '';
+        const previewUrl = URL.createObjectURL(file);
+        pendingUploads.set(targetPath, { base64: b64, previewUrl });
+        resolve('/' + targetPath);
+      };
+      reader.onerror = () => reject(new Error('Could not read file ' + file.name));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function sanitizeFilename(name) {
+    const clean = (name || 'file').toLowerCase().replace(/[^a-z0-9._-]+/g, '-');
+    return Date.now() + '-' + clean;
+  }
+
+  // Sync simple [data-site] and [data-theme] inputs
+  function renderSimpleInputs() {
+    document.querySelectorAll('[data-site]').forEach(el => {
+      const k = el.dataset.site;
+      el.value = siteData[k] == null ? '' : siteData[k];
+    });
+    document.querySelectorAll('[data-theme]').forEach(el => {
+      const k = el.dataset.theme;
+      el.value = siteData.theme[k] == null ? '' : siteData.theme[k];
+    });
+    document.getElementById('logoPreview').src = resolveThumbUrl(siteData.logo || 'logo.png');
+    document.getElementById('heroPhotoPreview').src = resolveThumbUrl(siteData.hero_photo || 'hero-photo.png');
+  }
+
+  document.querySelectorAll('[data-site]').forEach(el => {
+    el.addEventListener('input', () => {
+      siteData[el.dataset.site] = el.value;
+      if (el.dataset.site === 'logo') document.getElementById('logoPreview').src = resolveThumbUrl(el.value);
+      if (el.dataset.site === 'hero_photo') document.getElementById('heroPhotoPreview').src = resolveThumbUrl(el.value);
+      saveDraftLocal();
+    });
   });
-  let sha = null;
-  try { sha = (await api(path + '?ref=' + BRANCH)).sha; } catch (e) {}
-  const body = { message: message, content: b64, branch: BRANCH };
-  if (sha) body.sha = sha;
-  await api(path, { method: 'PUT', body: JSON.stringify(body) });
-}
 
-async function saveToken() {
-  TOKEN = $('token').value.trim();
-  if (!TOKEN) { connFlash('Please enter your token', false); return; }
-  try {
-    site = await readJSON('content/site.json');
-    work = await readJSON('content/work.json');
-    localStorage.setItem('gh_token', TOKEN);
-    $('who').textContent = 'Connected';
-    $('tokenBox').style.display = 'none';
-    $('app').style.display = 'block';
-    renderSite();
-    renderWork();
-  } catch (e) {
-    connFlash('Could not connect: ' + e.message, false);
+  document.querySelectorAll('[data-theme]').forEach(el => {
+    el.addEventListener('input', () => {
+      const k = el.dataset.theme;
+      siteData.theme[k] = k === 'slideIntervalMs' ? Number(el.value || 3200) : el.value;
+      document.querySelectorAll('[data-theme="' + k + '"]').forEach(peer => { if (peer !== el) peer.value = el.value; });
+      saveDraftLocal();
+    });
+  });
+
+  document.querySelectorAll('[data-preset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      siteData.theme = { ...THEME_PRESETS[btn.dataset.preset] };
+      renderSimpleInputs();
+      saveDraftLocal();
+      showStatus('Applied theme preset: ' + btn.textContent, 'ok');
+    });
+  });
+
+  document.getElementById('logoUpload').addEventListener('change', async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const path = 'uploads/' + sanitizeFilename(f.name);
+      siteData.logo = await queueFileUpload(f, path);
+      renderSimpleInputs();
+      saveDraftLocal();
+      showStatus('Logo queued! Click "Save & Publish Live" to push to website.', 'ok');
+    } catch (err) { showStatus(err.message, 'err'); }
+    e.target.value = '';
+  });
+
+  document.getElementById('heroPhotoUpload').addEventListener('change', async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const path = 'uploads/' + sanitizeFilename(f.name);
+      siteData.hero_photo = await queueFileUpload(f, path);
+      renderSimpleInputs();
+      saveDraftLocal();
+      showStatus('Hero photo queued! Click "Save & Publish Live" to push to website.', 'ok');
+    } catch (err) { showStatus(err.message, 'err'); }
+    e.target.value = '';
+  });
+
+  // Render Services Cards
+  function renderServicesEditor() {
+    const wrap = document.getElementById('servicesEditor');
+    wrap.innerHTML = siteData.servicesList.map((srv, idx) =>
+      '<div class="item-box">' +
+        '<div class="item-top">' +
+          '<strong>Service Card #' + (idx + 1) + '</strong>' +
+          '<div class="row">' +
+            '<button type="button" class="btn btn-sm" data-srv-up="' + idx + '">↑</button>' +
+            '<button type="button" class="btn btn-sm" data-srv-down="' + idx + '">↓</button>' +
+            '<button type="button" class="btn btn-sm btn-danger" data-srv-del="' + idx + '">Delete</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="grid-3">' +
+          '<div class="field"><label>Index (e.g. 01)</label><input class="input" data-srv-idx="' + idx + '" data-k="index" value="' + esc(srv.index) + '" /></div>' +
+          '<div class="field"><label>Title</label><input class="input" data-srv-idx="' + idx + '" data-k="title" value="' + esc(srv.title) + '" /></div>' +
+          '<div class="field"><label>Accent Color</label><div class="color-row"><input type="color" data-srv-idx="' + idx + '" data-k="color" value="' + esc(srv.color || '#2563EB') + '" /><input class="input" data-srv-idx="' + idx + '" data-k="colorText" value="' + esc(srv.color || '#2563EB') + '" /></div></div>' +
+        '</div>' +
+        '<div class="field"><label>Description</label><textarea rows="2" data-srv-idx="' + idx + '" data-k="description">' + esc(srv.description) + '</textarea></div>' +
+        '<div class="field"><label>Deliverable Bullets (separate with ·)</label><input class="input" data-srv-idx="' + idx + '" data-k="deliverables" value="' + esc(srv.deliverables) + '" /></div>' +
+      '</div>'
+    ).join('');
   }
-}
 
-function show(which) {
-  $('siteView').style.display = which === 'site' ? 'block' : 'none';
-  $('workView').style.display = which === 'work' ? 'block' : 'none';
-  $('tabSite').classList.toggle('on', which === 'site');
-  $('tabWork').classList.toggle('on', which === 'work');
-}
+  document.getElementById('addServiceBtn').addEventListener('click', () => {
+    const n = siteData.servicesList.length + 1;
+    siteData.servicesList.push({ index: (n < 10 ? '0' : '') + n, title: 'New Service', description: 'Describe what this service delivers.', deliverables: 'Point 1 · Point 2 · Point 3', color: '#2563EB' });
+    renderServicesEditor();
+    saveDraftLocal();
+  });
 
-/* ---------- Contact & Stats ---------- */
-function renderSite() {
-  while ((site.stats || []).length < 3) site.stats = (site.stats || []).concat([{ number: 0, suffix: '+', label: '' }]);
-  const st = site.stats;
-  $('siteView').innerHTML = `
-    <h3>Contact</h3>
-    <div class="row">
-      <div><label>WhatsApp (with 880, no +)</label><input id="s_wa" value="${esc(site.whatsapp)}"></div>
-      <div><label>Email</label><input id="s_em" value="${esc(site.email)}"></div>
-      <div><label>Facebook page URL</label><input id="s_fb" value="${esc(site.facebook)}"></div>
-    </div>
-    <label>Instagram URL (leave empty to hide the button)</label>
-    <input id="s_ig" value="${esc(site.instagram)}">
-    <h3 style="margin-top:22px">Stats</h3>
-    ${st.map((x, i) => `
-      <div class="row">
-        <div><label>Number</label><input type="number" id="n${i}" value="${esc(x.number)}"></div>
-        <div><label>Label</label><input id="l${i}" value="${esc(x.label)}"></div>
-        <div><label>Suffix</label><input id="x${i}" value="${esc(x.suffix)}"></div>
-      </div>`).join('')}
-    <h3 style="margin-top:22px">Hero photo</h3>
-    <p><small>Current: ${esc(site.hero_photo)}</small></p>
-    <input type="file" id="heroFile" accept="image/png,image/jpeg">
-    <br>
-    <button onclick="saveSite()">Save contact & stats</button>`;
-}
-
-async function saveSite() {
-  try {
-    site.whatsapp = $('s_wa').value.trim();
-    site.email = $('s_em').value.trim();
-    site.facebook = $('s_fb').value.trim();
-    site.instagram = $('s_ig').value.trim();
-    site.stats = [0, 1, 2].map(i => ({ number: Number($('n' + i).value) || 0, suffix: $('x' + i).value, label: $('l' + i).value }));
-    const hf = $('heroFile').files[0];
-    if (hf) {
-      const p = 'uploads/hero-' + Date.now() + '.png';
-      await uploadBinary(p, hf, 'Upload hero photo');
-      site.hero_photo = '/' + p;
+  document.getElementById('servicesEditor').addEventListener('input', e => {
+    const i = e.target.dataset.srvIdx;
+    const k = e.target.dataset.k;
+    if (i == null || !k) return;
+    if (k === 'colorText') {
+      siteData.servicesList[i].color = e.target.value;
+    } else {
+      siteData.servicesList[i][k] = e.target.value;
     }
-    await writeText('content/site.json', JSON.stringify(site, null, 2) + '\n', 'Update contact & stats');
-    flash('Saved. The site updates in 1-2 minutes.', true);
-    renderSite();
-  } catch (e) {
-    flash('Not saved: ' + e.message, false);
-  }
-}
+    saveDraftLocal();
+  });
 
-/* ---------- Selected Work ---------- */
-function renderWork() {
-  $('workView').innerHTML = `
-    <h3>Selected Work</h3>
-    <p><small>Category = service (e.g. Graphics Design). Sub-category = e.g. Banner Design. Add many photos and videos to each sub-category at once.</small></p>
-    <div id="svcList"></div>
-    <button class="ghost" onclick="addService()">+ Add category</button>
-    <button onclick="saveWork()">Save selected work</button>`;
-  drawServices();
-}
-
-function drawServices() {
-  $('svcList').innerHTML = work.services.map((sv, si) => `
-    <div class="item">
-      <div class="row">
-        <div><label>Category name</label><input value="${esc(sv.name)}" onchange="work.services[${si}].name=this.value"></div>
-        <div><label>Icon emoji (optional)</label><input value="${esc(sv.icon || '')}" onchange="work.services[${si}].icon=this.value"></div>
-        <div><label>&nbsp;</label><button class="danger" onclick="delService(${si})">Delete category</button></div>
-      </div>
-      ${(sv.projects || []).map((p, pi) => projectHTML(si, pi, p)).join('')}
-      <button class="ghost" onclick="addProject(${si})">+ Add sub-category</button>
-    </div>`).join('');
-}
-
-function projectHTML(si, pi, p) {
-  return `
-    <div class="item" style="background:#fbfaff">
-      <div class="row">
-        <div><label>Sub-category title</label><input value="${esc(p.title)}" onchange="work.services[${si}].projects[${pi}].title=this.value"></div>
-        <div><label>Link (Drive/YouTube, optional)</label><input value="${esc(p.link || '')}" onchange="work.services[${si}].projects[${pi}].link=this.value"></div>
-        <div><label>&nbsp;</label><button class="danger" onclick="delProject(${si},${pi})">Delete sub-category</button></div>
-      </div>
-      <label>Images</label>
-      <div class="thumbs">${(p.images || []).map((u, ii) => `
-        <span><img src="${esc(u)}"><br><button class="danger" style="padding:4px 8px;margin:0" onclick="delImage(${si},${pi},${ii})">x</button></span>`).join('')}</div>
-      <input type="file" accept="image/*" multiple onchange="addImages(${si},${pi},this)">
-      <label>Videos (mp4, under 25 MB each)</label>
-      ${(p.videos || []).map((u, vi) => `
-        <div><small>${esc(u)}</small> <button class="danger" style="padding:4px 8px" onclick="delVideo(${si},${pi},${vi})">x</button></div>`).join('')}
-      <input type="file" accept="video/mp4" multiple onchange="addVideo(${si},${pi},this)">
-    </div>`;
-}
-
-function addService() { work.services.push({ name: 'New category', icon: '', projects: [] }); drawServices(); }
-function delService(si) { if (confirm('Delete this category?')) { work.services.splice(si, 1); drawServices(); } }
-function addProject(si) { const sv = work.services[si]; (sv.projects = sv.projects || []).push({ title: 'New sub-category', link: '', images: [], videos: [] }); drawServices(); }
-function delProject(si, pi) { if (confirm('Delete this sub-category?')) { work.services[si].projects.splice(pi, 1); drawServices(); } }
-function delImage(si, pi, ii) { work.services[si].projects[pi].images.splice(ii, 1); drawServices(); }
-function delVideo(si, pi, vi) { work.services[si].projects[pi].videos.splice(vi, 1); drawServices(); }
-
-async function addImages(si, pi, input) {
-  const files = [...input.files];
-  if (!files.length) return;
-  flash('Uploading images...', true);
-  try {
-    const p = work.services[si].projects[pi];
-    p.images = p.images || [];
-    for (const f of files) {
-      const path = 'uploads/' + Date.now() + '-' + f.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-      await uploadBinary(path, f, 'Upload project image');
-      p.images.push('/' + path);
+  document.getElementById('servicesEditor').addEventListener('click', e => {
+    const up = e.target.closest('[data-srv-up]');
+    const dn = e.target.closest('[data-srv-down]');
+    const del = e.target.closest('[data-srv-del]');
+    if (up) {
+      const i = +up.dataset.srvUp;
+      if (i > 0) { const t = siteData.servicesList[i]; siteData.servicesList[i] = siteData.servicesList[i - 1]; siteData.servicesList[i - 1] = t; renderServicesEditor(); saveDraftLocal(); }
+    } else if (dn) {
+      const i = +dn.dataset.srvDown;
+      if (i < siteData.servicesList.length - 1) { const t = siteData.servicesList[i]; siteData.servicesList[i] = siteData.servicesList[i + 1]; siteData.servicesList[i + 1] = t; renderServicesEditor(); saveDraftLocal(); }
+    } else if (del) {
+      siteData.servicesList.splice(+del.dataset.srvDel, 1);
+      renderServicesEditor(); saveDraftLocal();
     }
-    drawServices();
-    flash(files.length + ' image(s) uploaded. Now click "Save selected work".', true);
-  } catch (e) {
-    flash('Upload failed: ' + e.message, false);
-  }
-}
+  });
 
-async function addVideo(si, pi, input) {
-  const files = [...input.files];
-  if (!files.length) return;
-  const big = files.find(f => f.size > 25 * 1024 * 1024);
-  if (big) { flash('"' + big.name + '" is over 25 MB. Use a YouTube or Drive link instead.', false); input.value = ''; return; }
-  flash('Uploading ' + files.length + ' video(s)...', true);
-  try {
-    const p = work.services[si].projects[pi];
-    p.videos = p.videos || [];
-    for (const f of files) {
-      const path = 'uploads/' + Date.now() + '-' + f.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-      await uploadBinary(path, f, 'Upload project video');
-      p.videos.push('/' + path);
+  // Render Stats Editor
+  function renderStatsEditor() {
+    document.getElementById('statsEditor').innerHTML = siteData.stats.map((st, idx) =>
+      '<div class="item-box">' +
+        '<div class="grid-3">' +
+          '<div class="field"><label>Number</label><input class="input" type="number" data-st-idx="' + idx + '" data-k="number" value="' + esc(st.number) + '" /></div>' +
+          '<div class="field"><label>Suffix (e.g. + or + Years)</label><input class="input" data-st-idx="' + idx + '" data-k="suffix" value="' + esc(st.suffix) + '" /></div>' +
+          '<div class="field"><label>Label</label><div class="row"><input class="input" style="flex:1" data-st-idx="' + idx + '" data-k="label" value="' + esc(st.label) + '" /><button type="button" class="btn btn-sm btn-danger" data-st-del="' + idx + '">✕</button></div></div>' +
+        '</div>' +
+      '</div>'
+    ).join('');
+  }
+
+  document.getElementById('addStatBtn').addEventListener('click', () => {
+    siteData.stats.push({ number: 50, suffix: '+', label: 'Happy Clients' });
+    renderStatsEditor(); saveDraftLocal();
+  });
+
+  document.getElementById('statsEditor').addEventListener('input', e => {
+    const i = e.target.dataset.stIdx, k = e.target.dataset.k;
+    if (i == null || !k) return;
+    siteData.stats[i][k] = k === 'number' ? Number(e.target.value || 0) : e.target.value;
+    saveDraftLocal();
+  });
+
+  document.getElementById('statsEditor').addEventListener('click', e => {
+    const del = e.target.closest('[data-st-del]');
+    if (del) { siteData.stats.splice(+del.dataset.stDel, 1); renderStatsEditor(); saveDraftLocal(); }
+  });
+
+  // Render Selected Work Editor
+  function renderWorkEditor() {
+    const wrap = document.getElementById('workEditor');
+    wrap.innerHTML = workData.services.map((cat, ci) =>
+      '<div class="item-box">' +
+        '<div class="item-top">' +
+          '<div class="row" style="flex:1">' +
+            '<strong style="color:var(--sky);font-family:JetBrains Mono,monospace">0' + (ci + 1) + '</strong>' +
+            '<input class="input" style="max-width:280px;font-weight:700" data-cat-name="' + ci + '" value="' + esc(cat.name) + '" />' +
+          '</div>' +
+          '<div class="row">' +
+            '<button type="button" class="btn btn-sm" data-add-proj="' + ci + '">+ Sub-category</button>' +
+            '<button type="button" class="btn btn-sm" data-cat-up="' + ci + '">↑</button>' +
+            '<button type="button" class="btn btn-sm" data-cat-dn="' + ci + '">↓</button>' +
+            '<button type="button" class="btn btn-sm btn-danger" data-cat-del="' + ci + '">Delete Category</button>' +
+          '</div>' +
+        '</div>' +
+        ((cat.projects || []).length === 0
+          ? '<p style="font-size:0.82rem;color:var(--muted)">No sub-categories yet. Click "+ Sub-category" to add photos or videos.</p>'
+          : (cat.projects || []).map((p, pi) =>
+              '<div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:12px">' +
+                '<div class="item-top">' +
+                  '<div class="grid-2" style="flex:1">' +
+                    '<div class="field"><label>Sub-category Title</label><input class="input" data-p-ci="' + ci + '" data-p-pi="' + pi + '" data-pk="title" value="' + esc(p.title) + '" /></div>' +
+                    '<div class="field"><label>External Link (optional)</label><input class="input" data-p-ci="' + ci + '" data-p-pi="' + pi + '" data-pk="link" value="' + esc(p.link || '') + '" placeholder="https://..." /></div>' +
+                  '</div>' +
+                  '<button type="button" class="btn btn-sm btn-danger" data-proj-del="' + ci + ':' + pi + '">Remove</button>' +
+                '</div>' +
+                '<div class="field">' +
+                  '<div class="item-top">' +
+                    '<label>Images (' + (p.images || []).length + ')</label>' +
+                    '<div class="row">' +
+                      '<label class="btn btn-sm upload-lbl">+ Upload Images<input type="file" accept="image/*" multiple data-up-img="' + ci + ':' + pi + '" /></label>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="row">' +
+                    '<input class="input" style="flex:1;min-width:180px" placeholder="Or paste image URL (https://...)" data-url-img-in="' + ci + ':' + pi + '" />' +
+                    '<button type="button" class="btn btn-sm" data-add-img-url="' + ci + ':' + pi + '">Add URL</button>' +
+                  '</div>' +
+                  ((p.images || []).length ? '<div class="media-grid">' + p.images.map((img, ii) =>
+                    '<div class="media-tile"><img src="' + esc(resolveThumbUrl(img)) + '" alt="" loading="lazy" /><button type="button" class="media-del" data-del-img="' + ci + ':' + pi + ':' + ii + '" title="Remove image">✕</button></div>'
+                  ).join('') + '</div>' : '') +
+                '</div>' +
+                '<div class="field">' +
+                  '<div class="item-top">' +
+                    '<label>Videos (' + (p.videos || []).length + ')</label>' +
+                    '<div class="row">' +
+                      '<label class="btn btn-sm upload-lbl">+ Upload MP4 Video<input type="file" accept="video/mp4,video/*" data-up-vid="' + ci + ':' + pi + '" /></label>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="row">' +
+                    '<input class="input" style="flex:1;min-width:180px" placeholder="Or paste video MP4 URL (https://...)" data-url-vid-in="' + ci + ':' + pi + '" />' +
+                    '<button type="button" class="btn btn-sm" data-add-vid-url="' + ci + ':' + pi + '">Add URL</button>' +
+                  '</div>' +
+                  ((p.videos || []).length ? '<div style="display:flex;flex-direction:column;gap:6px">' + p.videos.map((v, vi) =>
+                    '<div class="video-chip"><span>▶ ' + esc(v) + '</span><button type="button" class="btn btn-sm btn-danger" data-del-vid="' + ci + ':' + pi + ':' + vi + '">Remove</button></div>'
+                  ).join('') + '</div>' : '') +
+                '</div>' +
+              '</div>'
+            ).join('')) +
+      '</div>'
+    ).join('');
+  }
+
+  document.getElementById('addCatBtn').addEventListener('click', () => {
+    workData.services.push({ name: 'New Category', projects: [] });
+    renderWorkEditor(); saveDraftLocal();
+  });
+
+  const workEl = document.getElementById('workEditor');
+  workEl.addEventListener('input', e => {
+    if (e.target.dataset.catName != null) {
+      workData.services[+e.target.dataset.catName].name = e.target.value;
+      saveDraftLocal();
+    } else if (e.target.dataset.pk) {
+      const ci = +e.target.dataset.pCi, pi = +e.target.dataset.pPi;
+      workData.services[ci].projects[pi][e.target.dataset.pk] = e.target.value;
+      saveDraftLocal();
     }
-    input.value = '';
-    drawServices();
-    flash(files.length + ' video(s) uploaded. Now click "Save selected work".', true);
-  } catch (e) {
-    flash('Upload failed: ' + e.message, false);
-  }
-}
+  });
 
-async function saveWork() {
-  try {
-    await writeText('content/work.json', JSON.stringify(work, null, 2) + '\n', 'Update selected work');
-    flash('Saved. The site updates in 1-2 minutes.', true);
-  } catch (e) {
-    flash('Not saved: ' + e.message, false);
-  }
-}
+  workEl.addEventListener('click', e => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.addProj != null) {
+      workData.services[+t.dataset.addProj].projects.push({ title: 'New Sub-category', link: '', images: [], videos: [] });
+      renderWorkEditor(); saveDraftLocal();
+    } else if (t.dataset.catUp != null) {
+      const i = +t.dataset.catUp;
+      if (i > 0) { const tmp = workData.services[i]; workData.services[i] = workData.services[i - 1]; workData.services[i - 1] = tmp; renderWorkEditor(); saveDraftLocal(); }
+    } else if (t.dataset.catDn != null) {
+      const i = +t.dataset.catDn;
+      if (i < workData.services.length - 1) { const tmp = workData.services[i]; workData.services[i] = workData.services[i + 1]; workData.services[i + 1] = tmp; renderWorkEditor(); saveDraftLocal(); }
+    } else if (t.dataset.catDel != null) {
+      workData.services.splice(+t.dataset.catDel, 1); renderWorkEditor(); saveDraftLocal();
+    } else if (t.dataset.projDel) {
+      const [ci, pi] = t.dataset.projDel.split(':').map(Number);
+      workData.services[ci].projects.splice(pi, 1); renderWorkEditor(); saveDraftLocal();
+    } else if (t.dataset.delImg) {
+      const [ci, pi, ii] = t.dataset.delImg.split(':').map(Number);
+      workData.services[ci].projects[pi].images.splice(ii, 1); renderWorkEditor(); saveDraftLocal();
+    } else if (t.dataset.delVid) {
+      const [ci, pi, vi] = t.dataset.delVid.split(':').map(Number);
+      workData.services[ci].projects[pi].videos.splice(vi, 1); renderWorkEditor(); saveDraftLocal();
+    } else if (t.dataset.addImgUrl) {
+      const key = t.dataset.addImgUrl;
+      const [ci, pi] = key.split(':').map(Number);
+      const inp = workEl.querySelector('[data-url-img-in="' + key + '"]');
+      const url = inp ? inp.value.trim() : '';
+      if (url) { workData.services[ci].projects[pi].images.push(url); renderWorkEditor(); saveDraftLocal(); }
+    } else if (t.dataset.addVidUrl) {
+      const key = t.dataset.addVidUrl;
+      const [ci, pi] = key.split(':').map(Number);
+      const inp = workEl.querySelector('[data-url-vid-in="' + key + '"]');
+      const url = inp ? inp.value.trim() : '';
+      if (url) { workData.services[ci].projects[pi].videos.push(url); renderWorkEditor(); saveDraftLocal(); }
+    }
+  });
 
-if (TOKEN) { $('token').value = TOKEN; saveToken(); }
+  workEl.addEventListener('change', async e => {
+    if (e.target.dataset.upImg) {
+      const [ci, pi] = e.target.dataset.upImg.split(':').map(Number);
+      const files = Array.from(e.target.files || []);
+      for (const f of files) {
+        try {
+          const url = await queueFileUpload(f, 'uploads/' + sanitizeFilename(f.name));
+          workData.services[ci].projects[pi].images.push(url);
+        } catch (err) { showStatus(err.message, 'err'); }
+      }
+      renderWorkEditor(); saveDraftLocal();
+      if (files.length) showStatus(files.length + ' image(s) queued! Click "Save & Publish Live" when ready.', 'ok');
+      e.target.value = '';
+    } else if (e.target.dataset.upVid) {
+      const [ci, pi] = e.target.dataset.upVid.split(':').map(Number);
+      const files = Array.from(e.target.files || []);
+      for (const f of files) {
+        try {
+          const url = await queueFileUpload(f, 'uploads/' + sanitizeFilename(f.name));
+          workData.services[ci].projects[pi].videos.push(url);
+        } catch (err) { showStatus(err.message, 'err'); }
+      }
+      renderWorkEditor(); saveDraftLocal();
+      if (files.length) showStatus('Video queued! Click "Save & Publish Live" when ready.', 'ok');
+      e.target.value = '';
+    }
+  });
+
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
+    });
+  });
+
+  // Preview trigger
+  document.getElementById('previewBtn').addEventListener('click', () => { saveDraftLocal(); });
+
+  // GitHub API Helpers
+  function getCreds() {
+    return {
+      owner: document.getElementById('ghOwner').value.trim(),
+      repo: document.getElementById('ghRepo').value.trim(),
+      branch: document.getElementById('ghBranch').value.trim(),
+      token: document.getElementById('ghToken').value.trim()
+    };
+  }
+
+  function saveCredsToLocal(c) {
+    try { localStorage.setItem('nakibus_gh_admin_creds', JSON.stringify(c)); } catch (e) {}
+  }
+
+  async function ghRequest(path, token, opts = {}) {
+    const res = await fetch('https://api.github.com' + path, {
+      ...opts,
+      headers: {
+        'Accept': 'application/vnd.github+json',
+        'Authorization': 'Bearer ' + token,
+        'Content-Type': 'application/json',
+        ...(opts.headers || {})
+      }
+    });
+    const text = await res.text();
+    let json = {};
+    try { json = text ? JSON.parse(text) : {}; } catch (e) {}
+    if (!res.ok) throw new Error(json.message || ('GitHub HTTP ' + res.status));
+    return json;
+  }
+
+  async function ghGetFile(c, filePath) {
+    return ghRequest('/repos/' + encodeURIComponent(c.owner) + '/' + encodeURIComponent(c.repo) + '/contents/' + filePath + '?ref=' + encodeURIComponent(c.branch), c.token);
+  }
+
+  async function ghPutFile(c, filePath, base64Content, message) {
+    let sha;
+    try {
+      const existing = await ghGetFile(c, filePath);
+      sha = existing.sha;
+    } catch (e) { /* new file */ }
+    return ghRequest('/repos/' + encodeURIComponent(c.owner) + '/' + encodeURIComponent(c.repo) + '/contents/' + filePath, c.token, {
+      method: 'PUT',
+      body: JSON.stringify({ message, content: base64Content, branch: c.branch, ...(sha ? { sha } : {}) })
+    });
+  }
+
+  async function connectAndLoad(c) {
+    if (!c.token || !c.owner || !c.repo || !c.branch) {
+      showStatus('Please enter GitHub Username, Repository, Branch, and Token first.', 'err');
+      return;
+    }
+    showStatus('Connecting to GitHub and loading live site files...');
+    try {
+      const [siteFile, workFile] = await Promise.all([
+        ghGetFile(c, 'content/site.json').catch(() => null),
+        ghGetFile(c, 'content/work.json').catch(() => null)
+      ]);
+      if (siteFile && siteFile.content) siteData = mergeSite(JSON.parse(base64ToUtf8(siteFile.content)));
+      if (workFile && workFile.content) workData = mergeWork(JSON.parse(base64ToUtf8(workFile.content)));
+      saveCredsToLocal(c);
+      renderAll();
+      saveDraftLocal();
+      const badge = document.getElementById('connBadge');
+      badge.textContent = 'Connected: ' + c.owner + '/' + c.repo + ' (' + c.branch + ')';
+      badge.className = 'badge-status ok';
+      showStatus('Connected! Loaded live content from ' + c.branch + '.', 'ok');
+    } catch (err) {
+      showStatus('GitHub Error: ' + err.message, 'err');
+    }
+  }
+
+  document.getElementById('connectBtn').addEventListener('click', () => connectAndLoad(getCreds()));
+  document.getElementById('disconnectBtn').addEventListener('click', () => {
+    localStorage.removeItem('nakibus_gh_admin_creds');
+    document.getElementById('ghToken').value = '';
+    const badge = document.getElementById('connBadge');
+    badge.textContent = 'Local Draft Mode';
+    badge.className = 'badge-status';
+    showStatus('Saved GitHub token cleared from this browser.');
+  });
+
+  document.getElementById('publishBtn').addEventListener('click', async () => {
+    const c = getCreds();
+    if (!c.token) {
+      document.querySelector('[data-tab="connect"]').click();
+      showStatus('Connect your GitHub Token first in Tab 1 so changes can publish live.', 'err');
+      return;
+    }
+    const btn = document.getElementById('publishBtn');
+    btn.disabled = true;
+    try {
+      const uploads = Array.from(pendingUploads.entries());
+      for (let i = 0; i < uploads.length; i++) {
+        const [repoPath, item] = uploads[i];
+        showStatus('Uploading media ' + (i + 1) + '/' + uploads.length + ': ' + repoPath + '...');
+        await ghPutFile(c, repoPath, item.base64, 'Upload media from Admin: ' + repoPath);
+        pendingUploads.delete(repoPath);
+      }
+      showStatus('Publishing content/work.json...');
+      await ghPutFile(c, 'content/work.json', utf8ToBase64(JSON.stringify(workData, null, 2)), 'Update work.json via Portfolio Admin');
+      showStatus('Publishing content/site.json...');
+      await ghPutFile(c, 'content/site.json', utf8ToBase64(JSON.stringify(siteData, null, 2)), 'Update site.json via Portfolio Admin');
+      saveCredsToLocal(c);
+      saveDraftLocal();
+      showStatus('Published! Your live Cloudflare site will update within ~20 seconds.', 'ok');
+    } catch (err) {
+      showStatus('Publish failed: ' + err.message, 'err');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  function downloadJson(filename, obj) {
+    const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  document.getElementById('dlSiteBtn').addEventListener('click', () => downloadJson('site.json', siteData));
+  document.getElementById('dlWorkBtn').addEventListener('click', () => downloadJson('work.json', workData));
+  document.getElementById('loadDefaultsBtn').addEventListener('click', () => {
+    siteData = structuredClone(DEFAULT_SITE);
+    workData = structuredClone(DEFAULT_WORK);
+    renderAll(); saveDraftLocal();
+    showStatus('Loaded full curated portfolio defaults (including Voice Over, Video Editing & Graphics Design).', 'ok');
+  });
+
+  function renderAll() {
+    renderSimpleInputs();
+    renderServicesEditor();
+    renderStatsEditor();
+    renderWorkEditor();
+  }
+
+  async function boot() {
+    try {
+      const savedCreds = JSON.parse(localStorage.getItem('nakibus_gh_admin_creds') || 'null');
+      if (savedCreds && savedCreds.token) {
+        document.getElementById('ghOwner').value = savedCreds.owner || 'salehin4234';
+        document.getElementById('ghRepo').value = savedCreds.repo || 'nakibus-portfolio';
+        document.getElementById('ghBranch').value = savedCreds.branch || 'patch-2';
+        document.getElementById('ghToken').value = savedCreds.token;
+        await connectAndLoad(savedCreds);
+        return;
+      }
+    } catch (e) {}
+
+    // Otherwise try fetching relative ../content/*.json if hosted on Cloudflare Pages
+    try {
+      const [sRes, wRes] = await Promise.all([
+        fetch('../content/site.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null),
+        fetch('../content/work.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null)
+      ]);
+      if (sRes) siteData = mergeSite(sRes);
+      if (wRes) workData = mergeWork(wRes);
+    } catch (e) {}
+    renderAll();
+  }
+  boot();
 </script>
 </body>
 </html>
