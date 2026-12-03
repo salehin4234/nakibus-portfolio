@@ -8,7 +8,7 @@
 </script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Nakibus Salehin | Creative Designer, Video Editor &amp; Meta Marketer</title>
+<title>Nakibus Salehin | Creative Designer, Video Editor & Meta Marketer</title>
 <meta name="description" content="I help brands stand out with graphics design, video editing, Bangla voice over, and Meta marketing that brings real results." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,19 +30,19 @@
   html { scroll-behavior: smooth; }
   body {
     font-family: var(--font-body);
-    background: radial-gradient(50% 40% at 80% 10%, rgba(37, 99, 235, 0.14), transparent 70%), var(--bg);
+    background: radial-gradient(65% 45% at 86% 6%, rgba(37, 99, 235, 0.14), transparent 70%), var(--bg);
     color: var(--text);
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; text-decoration: none; }
   img { display: block; max-width: 100%; }
-  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
 
   header {
     position: sticky; top: 0; z-index: 50;
     background: rgba(7, 11, 25, 0.88);
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
   }
   .nav-inner { height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
@@ -52,18 +52,20 @@
     white-space: nowrap; flex-shrink: 0;
   }
   .brand-mark {
-    width: 38px; height: 38px; border-radius: 8px;
+    width: 40px; height: 40px; border-radius: 8px;
     background: #0B1226; border: 1px solid rgba(56, 189, 248, 0.25);
     display: inline-flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
   }
   .brand-mark img { width: 100%; height: 100%; object-fit: contain; transform: scale(1.55); }
-  .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+  .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
   .nav-links a { font-size: 0.94rem; font-weight: 500; color: var(--muted); transition: color 0.15s; white-space: nowrap; }
   .nav-links a:hover { color: var(--text); }
   .nav-cta {
+    display: inline-flex; align-items: center; gap: 6px;
     padding: 9px 18px; border-radius: 8px; background: var(--accent); color: #fff;
-    font-size: 0.875rem; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+    font-size: 0.875rem; font-weight: 600; white-space: nowrap; flex-shrink: 0; transition: opacity 0.15s;
   }
+  .nav-cta:hover { opacity: 0.9; }
   .menu-btn {
     display: none; background: transparent; border: 1px solid var(--border);
     color: var(--text); padding: 8px 12px; border-radius: 8px; font: inherit; cursor: pointer;
@@ -72,27 +74,29 @@
   .mobile-nav.open { display: flex; flex-direction: column; gap: 12px; }
 
   /* Hero */
-  .hero { padding: 64px 0 56px; }
-  .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
-  .kicker { font-size: 0.9rem; font-weight: 600; color: var(--sky); margin-bottom: 16px; }
+  .hero { padding: 64px 0 64px; }
+  .hero-grid { display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 44px; align-items: center; }
+  .kicker { font-size: 0.88rem; font-weight: 600; letter-spacing: 0.02em; color: var(--sky); margin-bottom: 16px; }
   .hero h1 {
-    font-family: var(--font-display); font-size: clamp(2.25rem, 4.3vw, 3.6rem);
-    line-height: 1.1; letter-spacing: -0.015em; font-weight: 600; text-wrap: balance; margin-bottom: 20px;
+    font-family: var(--font-display); font-size: clamp(2.2rem, 4.3vw, 3.4rem);
+    line-height: 1.12; letter-spacing: -0.015em; font-weight: 600; text-wrap: balance; margin-bottom: 20px;
   }
   .hero p { font-size: 1.06rem; line-height: 1.7; color: var(--muted); max-width: 54ch; margin-bottom: 28px; }
   .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
   .btn-primary {
-    padding: 13px 26px; border-radius: 8px; background: var(--accent); color: #fff;
-    font-weight: 600; font-size: 0.94rem; transition: opacity 0.15s;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 24px; border-radius: 8px; background: var(--accent); color: #fff;
+    font-weight: 600; font-size: 0.9rem; transition: opacity 0.15s;
+    box-shadow: 0 10px 26px rgba(37, 99, 235, 0.25);
   }
   .btn-primary:hover { opacity: 0.9; }
   .btn-outline {
-    padding: 12px 22px; border-radius: 8px; border: 1px solid var(--border);
-    font-weight: 500; font-size: 0.94rem; transition: border-color 0.15s;
+    padding: 12px 24px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border);
+    font-weight: 600; font-size: 0.9rem; transition: border-color 0.15s;
   }
   .btn-outline:hover { border-color: var(--sky); }
 
-  .arch-wrap { display: flex; justify-content: center; }
+  .arch-wrap { display: flex; justify-content: flex-end; }
   .arch {
     width: min(296px, 100%);
     border-radius: 160px 160px 24px 24px;
@@ -100,10 +104,12 @@
     border: 1px solid rgba(56, 189, 248, 0.24);
     display: flex; align-items: center; justify-content: center; padding: 14px;
     box-shadow: 0 24px 52px rgba(3, 7, 18, 0.6);
+    transition: transform 0.3s ease;
   }
+  .arch:hover { transform: translateY(-4px); }
   .arch-inner {
     width: 100%; aspect-ratio: 1 / 1; border-radius: 999px;
-    background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(56, 189, 248, 0.22);
+    background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(56, 189, 248, 0.24);
     overflow: hidden; display: flex; align-items: center; justify-content: center;
   }
   .arch-inner img { width: 100%; height: 100%; object-fit: contain; transform: scale(1.08) translateY(2%); transition: transform 0.5s ease; }
@@ -112,69 +118,101 @@
   /* Sections */
   section { padding: 72px 0; border-top: 1px solid var(--border); }
   .sec-head { margin-bottom: 36px; }
-  .sec-head h2 { font-family: var(--font-display); font-size: clamp(1.85rem, 3vw, 2.5rem); font-weight: 600; margin-bottom: 8px; }
-  .sec-head p { color: var(--muted); font-size: 1rem; }
+  .sec-head h2 { font-family: var(--font-display); font-size: clamp(1.85rem, 3vw, 2.35rem); font-weight: 600; letter-spacing: -0.01em; margin-bottom: 8px; }
+  .sec-head p { color: var(--muted); font-size: 0.98rem; }
 
   /* Services 4 cards */
-  .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
   .service-card {
     background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-    padding: 24px; display: flex; flex-direction: column; gap: 12px;
+    padding: 24px; display: flex; flex-direction: column; gap: 14px;
     transition: transform 0.2s ease, border-color 0.2s ease;
   }
-  .service-card:hover { transform: translateY(-3px); border-color: var(--sky); }
-  .service-idx { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; font-weight: 600; color: var(--sky); }
-  .service-card h3 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; }
-  .service-card p { font-size: 0.92rem; color: var(--muted); flex: 1; }
-  .service-card small { font-size: 0.8rem; color: var(--text); opacity: 0.8; padding-top: 10px; border-top: 1px solid var(--border); }
+  .service-card:hover { transform: translateY(-3px); border-color: rgba(56, 189, 248, 0.55); }
+  .service-top { display: flex; align-items: center; justify-content: space-between; }
+  .service-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--elevated); border: 1px solid var(--border);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .service-idx { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 600; color: var(--sky); }
+  .service-card h3 { font-family: var(--font-display); font-size: 1.22rem; font-weight: 600; letter-spacing: -0.01em; }
+  .service-card p { font-size: 0.88rem; line-height: 1.6; color: var(--muted); flex: 1; }
+  .service-list {
+    list-style: none; padding-top: 14px; border-top: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 6px; font-size: 0.76rem; font-weight: 500; color: var(--muted);
+  }
+  .service-list li { display: flex; align-items: center; gap: 8px; }
+  .srv-dot { width: 4px; height: 4px; border-radius: 999px; flex-shrink: 0; }
 
-  /* Selected Work 4 category cards */
-  .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  /* Selected Work 4 category cards with 16:10 covers */
+  .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
   .cat-card {
     text-align: left; font: inherit; color: var(--text); cursor: pointer;
     background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-    padding: 26px 22px; display: flex; flex-direction: column; gap: 14px;
-    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    overflow: hidden; display: flex; flex-direction: column;
+    transition: transform 0.2s ease, border-color 0.2s ease;
   }
-  .cat-card:hover { transform: translateY(-3px); border-color: var(--cat-color, var(--sky)); background: var(--elevated); }
+  .cat-card:hover { transform: translateY(-4px); border-color: var(--sky); }
+  .cat-cover { position: relative; aspect-ratio: 16 / 10; width: 100%; overflow: hidden; background: #091024; }
+  .cat-cover img, .cat-cover video, .cat-cover svg.meta-svg { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+  .cat-card:hover .cat-cover img, .cat-card:hover .cat-cover svg.meta-svg { transform: scale(1.05); }
+  .cat-cover::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to top, rgba(7, 11, 25, 0.9) 0%, rgba(7, 11, 25, 0.3) 50%, transparent 100%);
+  }
   .cat-badge {
-    width: 44px; height: 44px; border-radius: 10px;
+    position: absolute; top: 12px; left: 12px; z-index: 2;
+    width: 32px; height: 32px; border-radius: 8px;
     display: inline-flex; align-items: center; justify-content: center;
-    font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; font-weight: 700; color: #fff;
-    background: var(--cat-color, var(--accent));
+    color: #fff; background: var(--cat-color, var(--accent));
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
   }
-  .cat-card h3 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; }
-  .cat-card small { font-size: 0.88rem; color: var(--muted); }
+  .cat-body { padding: 18px 20px 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+  .cat-meta { display: flex; align-items: center; justify-content: space-between; font-size: 0.76rem; margin-bottom: 6px; }
+  .cat-idx { font-family: 'JetBrains Mono', monospace; font-weight: 600; color: var(--sky); }
+  .cat-count { color: var(--muted); font-weight: 500; }
+  .cat-card h3 { font-family: var(--font-display); font-size: 1.22rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 6px; transition: color 0.15s; }
+  .cat-card:hover h3 { color: var(--sky); }
+  .cat-sub {
+    font-size: 0.78rem; line-height: 1.5; color: var(--muted);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .cat-explore { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 600; color: var(--sky); }
 
   /* Stats */
   .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .stat-card {
-    text-align: center; padding: 28px 20px; border-radius: 14px;
+    text-align: center; padding: 32px 24px; border-radius: 14px;
     background: var(--surface); border: 1px solid var(--border);
   }
   .stat-card strong {
-    display: block; font-family: var(--font-display); font-size: 2.3rem; font-weight: 600;
-    color: var(--sky); font-variant-numeric: tabular-nums;
+    display: block; font-family: var(--font-display); font-size: 2.6rem; font-weight: 600;
+    color: var(--text); font-variant-numeric: tabular-nums; line-height: 1.15; margin-bottom: 6px;
   }
-  .stat-card span { color: var(--muted); font-size: 0.92rem; }
+  .stat-card span { color: var(--muted); font-size: 0.9rem; font-weight: 500; }
 
   /* Contact */
   .contact-box {
-    max-width: 720px; margin: 0 auto; text-align: center;
-    padding: 44px 32px; border-radius: 18px;
+    max-width: 760px; margin: 0 auto; text-align: center;
+    padding: 48px 32px; border-radius: 18px;
     background: var(--surface); border: 1px solid var(--border);
+    box-shadow: 0 24px 48px rgba(3, 7, 18, 0.35);
   }
-  .contact-box h2 { font-family: var(--font-display); font-size: 2rem; font-weight: 600; margin-bottom: 10px; }
-  .contact-box p { color: var(--muted); margin-bottom: 26px; }
-  .contact-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .contact-box h2 { font-family: var(--font-display); font-size: clamp(1.85rem, 3vw, 2.3rem); font-weight: 600; margin-bottom: 12px; }
+  .contact-box p { color: var(--muted); max-width: 50ch; margin: 0 auto 28px; }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 18px; }
   .contact-btn {
-    padding: 12px 22px; border-radius: 8px; font-size: 0.92rem; font-weight: 600;
-    background: var(--elevated); color: #fff; border: 1px solid var(--border); transition: border-color 0.15s;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 22px; border-radius: 8px; font-size: 0.9rem; font-weight: 600;
+    background: var(--elevated); color: #fff; border: 1px solid var(--border); transition: opacity 0.15s, border-color 0.15s;
   }
+  .contact-btn.wa { background: #16A34A; border-color: #16A34A; }
   .contact-btn.primary { background: var(--accent); border-color: var(--accent); }
-  .contact-btn:hover { border-color: var(--sky); }
+  .contact-btn:hover { border-color: var(--sky); opacity: 0.92; }
+  .contact-email-note { font-size: 0.85rem; color: var(--muted); }
 
-  footer { text-align: center; padding: 28px 24px; color: var(--muted); font-size: 0.86rem; border-top: 1px solid var(--border); }
+  footer { text-align: center; padding: 30px 24px; color: var(--muted); font-size: 0.86rem; border-top: 1px solid var(--border); }
 
   /* Modal & Lightbox */
   .modal[hidden], .lightbox[hidden] { display: none; }
@@ -186,15 +224,20 @@
   .m-btn { padding: 7px 14px; border-radius: 8px; border: 1px solid #24365E; background: #111B36; color: var(--text); cursor: pointer; font: inherit; font-size: 0.84rem; font-weight: 500; }
   .m-btn:hover { border-color: var(--sky); }
   #modal-body { padding: 22px; }
-  .proj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .proj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
   .proj-tile {
     position: relative; aspect-ratio: 4/3; border-radius: 12px; overflow: hidden;
     border: 1px solid #1E2E52; background: var(--surface); cursor: pointer; padding: 0; text-align: left;
     transition: transform 0.2s, border-color 0.2s;
   }
   .proj-tile:hover { transform: translateY(-2px); border-color: var(--sky); }
-  .proj-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .proj-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(5, 9, 20, 0.94), transparent 58%); }
+  .proj-tile img, .proj-tile video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .proj-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(5, 9, 20, 0.95), rgba(5, 9, 20, 0.35) 55%, transparent); }
+  .proj-vid-tag {
+    position: absolute; top: 10px; right: 10px; z-index: 2;
+    padding: 4px 10px; border-radius: 6px; background: var(--accent); color: #fff;
+    font-size: 0.7rem; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;
+  }
   .proj-name { position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 1; color: #fff; font-weight: 600; font-size: 0.96rem; }
   .proj-ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; color: var(--muted); padding: 16px; text-align: center; }
   .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
@@ -208,6 +251,7 @@
   @media (max-width: 980px) { .services-grid, .cat-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 820px) {
     .hero-grid, .stats-grid { grid-template-columns: 1fr; }
+    .arch-wrap { justify-content: center; }
     .nav-links, .nav-cta { display: none; }
     .menu-btn { display: inline-flex; }
   }
@@ -227,7 +271,7 @@
         <li><a href="#stats">Stats</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <a href="#contact" class="nav-cta">Contact Me</a>
+      <a href="#contact" class="nav-cta">Contact Me ↗</a>
       <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-label="Toggle menu">Menu</button>
     </div>
     <div class="mobile-nav" id="mobileNav">
@@ -243,10 +287,10 @@
       <div class="hero-grid">
         <div>
           <p class="kicker">Available for new projects</p>
-          <h1>Hi, I’m Nakibus Salehin — Creative Designer, Video Editor &amp; Meta Marketer.</h1>
+          <h1>Hi, I’m <span style="color:var(--sky)">Nakibus Salehin</span> — Creative Designer, Video Editor &amp; Meta Marketer.</h1>
           <p>I help brands stand out with graphics design, video editing, Bangla voice over, and Meta marketing that brings real results.</p>
           <div class="hero-actions">
-            <a href="#work" class="btn-primary">View My Work</a>
+            <a href="#work" class="btn-primary">View My Work ↗</a>
             <a href="#contact" class="btn-outline">Contact Me</a>
           </div>
         </div>
@@ -263,39 +307,51 @@
     <section id="services">
       <div class="sec-head">
         <h2>My Services</h2>
-        <p>Everything your brand needs, in one place.</p>
+        <p>Creative execution tailored to help brands stand out and convert.</p>
       </div>
       <div class="services-grid">
       <div class="service-card">
-        <div class="service-idx">01</div>
+        <div class="service-top">
+          <span class="service-icon" style="color:#2563EB"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></span>
+          <span class="service-idx">01</span>
+        </div>
         <h3>Graphics Design</h3>
         <p>Logos, social media posts, product labels, web banners, and event posters prepared for print and feed.</p>
-        <small>Brand Identity · Social Posts · Packaging &amp; Print</small>
+        <ul class="service-list"><li><span class="srv-dot" style="background:#2563EB"></span><span>Brand Identity</span></li><li><span class="srv-dot" style="background:#2563EB"></span><span>Social Posts</span></li><li><span class="srv-dot" style="background:#2563EB"></span><span>Packaging &amp; Print</span></li></ul>
       </div>
       <div class="service-card">
-        <div class="service-idx">02</div>
+        <div class="service-top">
+          <span class="service-icon" style="color:#0284C7"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></svg></span>
+          <span class="service-idx">02</span>
+        </div>
         <h3>Video Editing</h3>
         <p>Talking-head videos, Reels, YouTube edits, and documentary cuts with clean pacing and balanced audio.</p>
-        <small>Talking Head · Documentary · Reels &amp; Shorts</small>
+        <ul class="service-list"><li><span class="srv-dot" style="background:#0284C7"></span><span>Talking Head</span></li><li><span class="srv-dot" style="background:#0284C7"></span><span>Documentary</span></li><li><span class="srv-dot" style="background:#0284C7"></span><span>Reels &amp; Shorts</span></li></ul>
       </div>
       <div class="service-card">
-        <div class="service-idx">03</div>
+        <div class="service-top">
+          <span class="service-icon" style="color:#0EA5E9"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></span>
+          <span class="service-idx">03</span>
+        </div>
         <h3>Bangla Voice Over</h3>
         <p>Clear, natural Bangla voice over recorded for TVCs, product explainers, and brand videos.</p>
-        <small>Commercial TVC · Narration · Clean Audio Mix</small>
+        <ul class="service-list"><li><span class="srv-dot" style="background:#0EA5E9"></span><span>Commercial TVC</span></li><li><span class="srv-dot" style="background:#0EA5E9"></span><span>Narration</span></li><li><span class="srv-dot" style="background:#0EA5E9"></span><span>Clean Audio Mix</span></li></ul>
       </div>
       <div class="service-card">
-        <div class="service-idx">04</div>
+        <div class="service-top">
+          <span class="service-icon" style="color:#10B981"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span>
+          <span class="service-idx">04</span>
+        </div>
         <h3>Meta Marketing</h3>
         <p>Facebook and Instagram ad setup, audience research, creative testing, and campaign management.</p>
-        <small>Meta Ads Setup · Audience Targeting · Reporting</small>
+        <ul class="service-list"><li><span class="srv-dot" style="background:#10B981"></span><span>Meta Ads Setup</span></li><li><span class="srv-dot" style="background:#10B981"></span><span>Audience Targeting</span></li><li><span class="srv-dot" style="background:#10B981"></span><span>Reporting</span></li></ul>
       </div></div>
     </section>
 
     <section id="work">
       <div class="sec-head">
         <h2>Selected Work</h2>
-        <p>Choose a category to explore projects and video reels.</p>
+        <p>Select a category below to browse sub-categories, galleries, and video reels.</p>
       </div>
       <div class="cat-grid" id="work-grid"></div>
     </section>
@@ -304,11 +360,12 @@
       <div class="stats-grid" id="stats-grid"></div>
     </section>
 
-    <section id="contact" style="border-top:0;padding-top:16px;padding-bottom:88px;">
+    <section id="contact">
       <div class="contact-box">
         <h2>Let's Work Together</h2>
-        <p>Send a message on WhatsApp or email and I'll reply quickly.</p>
+        <p>Need graphics design, video editing, Bangla voice over, or Meta marketing? Reach out directly to discuss your project.</p>
         <div class="contact-links" id="contact-links"></div>
+        <div class="contact-email-note" id="contact-email-note"></div>
       </div>
     </section>
   </main>
@@ -347,6 +404,24 @@
   let SERVICES = [];
   let view = null;
   const CAT_COLORS = ['#2563EB', '#0284C7', '#0EA5E9', '#10B981'];
+  const CAT_SVGS = {
+    graphic: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>',
+    video: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></svg>',
+    voice: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>',
+    meta: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>',
+    folder: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>'
+  };
+  const META_CARD_SVG = '<svg class="meta-svg" viewBox="0 0 800 500" width="800" height="500"><defs><linearGradient id="mbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0E3B2E"/><stop offset="100%" stop-color="#08241C"/></linearGradient></defs><rect width="800" height="500" fill="url(#mbg)"/><rect x="64" y="62" width="672" height="376" rx="14" fill="#114637" stroke="#246B55" stroke-width="1.5"/><text x="104" y="116" fill="#6EE7B7" font-family="system-ui,sans-serif" font-size="16" font-weight="600" letter-spacing="1">META ADS &amp; CAMPAIGN MANAGEMENT</text><text x="104" y="176" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="38" font-weight="700">20+ Campaigns Scaled</text><text x="104" y="210" fill="#D1FAE5" opacity="0.82" font-family="system-ui,sans-serif" font-size="18">Audience Targeting · Creative Testing · Pixel &amp; ROAS Tracking</text><rect x="104" y="256" width="186" height="142" rx="10" fill="#0B2E24" stroke="#246B55"/><text x="124" y="294" fill="#6EE7B7" font-family="system-ui,sans-serif" font-size="13" font-weight="600">CAMPAIGNS</text><text x="124" y="346" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="38" font-weight="700">20+</text><text x="124" y="376" fill="#A7F3D0" font-family="system-ui,sans-serif" font-size="13">Active &amp; Completed</text><rect x="308" y="256" width="186" height="142" rx="10" fill="#0B2E24" stroke="#246B55"/><text x="328" y="294" fill="#6EE7B7" font-family="system-ui,sans-serif" font-size="13" font-weight="600">PLATFORMS</text><text x="328" y="344" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="28" font-weight="700">FB + IG</text><text x="328" y="376" fill="#A7F3D0" font-family="system-ui,sans-serif" font-size="13">Meta Business Suite</text><rect x="512" y="256" width="186" height="142" rx="10" fill="#0B2E24" stroke="#246B55"/><text x="532" y="294" fill="#6EE7B7" font-family="system-ui,sans-serif" font-size="13" font-weight="600">FOCUS</text><text x="532" y="344" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="28" font-weight="700">Leads</text><text x="532" y="376" fill="#A7F3D0" font-family="system-ui,sans-serif" font-size="13">Sales &amp; Reach</text></svg>';
+
+  function catIcon(name) {
+    const n = (name || '').toLowerCase();
+    if (n.includes('video')) return CAT_SVGS.video;
+    if (n.includes('voice')) return CAT_SVGS.voice;
+    if (n.includes('meta') || n.includes('market')) return CAT_SVGS.meta;
+    if (n.includes('graphic')) return CAT_SVGS.graphic;
+    return CAT_SVGS.folder;
+  }
+
   const modal = document.getElementById('modal');
   const mBody = document.getElementById('modal-body');
   const mTitle = document.getElementById('modal-title');
@@ -418,7 +493,8 @@
         : firstVid
           ? '<div class="video-poster" style="width:100%;height:100%" data-video-src="' + esc(firstVid) + '" data-video-title="' + esc(p.title) + '"><span class="proj-ph">' + esc(p.title) + '</span></div>'
           : '<span class="proj-ph">' + esc(p.title) + '</span>';
-      return '<button class="proj-tile" data-proj="' + j + '">' + thumb + '<span class="proj-name">' + esc(p.title) + '</span></button>';
+      const vidTag = firstVid ? '<span class="proj-vid-tag">▶ Video</span>' : '';
+      return '<button class="proj-tile" data-proj="' + j + '">' + thumb + vidTag + '<span class="proj-name">' + esc(p.title) + '</span></button>';
     }).join('') + '</div>';
     mBody.querySelectorAll('.video-poster[data-video-src]').forEach(captureVideoPoster);
     showModal();
@@ -491,14 +567,43 @@
         fetch('content/site.json').then(r => r.json())
       ]);
       SERVICES = (work.services || []).map(sv => ({ ...sv, projects: sv.projects || [] }));
-      document.getElementById('work-grid').innerHTML = SERVICES.map((sv, i) => {
+      const workGrid = document.getElementById('work-grid');
+      workGrid.innerHTML = SERVICES.map((sv, i) => {
         const color = CAT_COLORS[i % CAT_COLORS.length];
+        const projects = sv.projects || [];
+        let firstImg = '';
+        let firstVid = '';
+        for (const p of projects) {
+          if (!firstImg && p.images && p.images.length) firstImg = p.images.find(Boolean) || '';
+          if (!firstVid && p.videos && p.videos.length) firstVid = p.videos.find(Boolean) || '';
+        }
+        const isMeta = /meta|market|ads?/i.test(sv.name || '');
+        const coverMarkup = firstImg
+          ? '<img src="' + esc(firstImg) + '" alt="' + esc(sv.name) + '">'
+          : firstVid
+            ? '<div class="video-poster" style="width:100%;height:100%" data-video-src="' + esc(firstVid) + '" data-video-title="' + esc(sv.name) + '"></div>'
+            : isMeta
+              ? META_CARD_SVG
+              : '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:' + color + '">' + catIcon(sv.name) + '</div>';
+        const subNames = projects.map(p => p.title).filter(Boolean).slice(0, 3).join(' · ') || 'View projects';
+        const countText = projects.length
+          ? projects.length + (projects.length === 1 ? ' project' : ' sub-categories')
+          : 'Coming soon';
+
         return '<button class="cat-card" style="--cat-color:' + color + '" data-cat="' + i + '">' +
-          '<span class="cat-badge">0' + (i + 1) + '</span>' +
-          '<h3>' + esc(sv.name) + '</h3>' +
-          '<small>' + (sv.projects.length ? sv.projects.length + (sv.projects.length === 1 ? ' project' : ' projects') : 'Coming soon') + '</small>' +
+          '<div class="cat-cover">' + coverMarkup + '<span class="cat-badge">' + catIcon(sv.name) + '</span></div>' +
+          '<div class="cat-body">' +
+            '<div>' +
+              '<div class="cat-meta"><span class="cat-idx">0' + (i + 1) + '</span><span class="cat-count">' + esc(countText) + '</span></div>' +
+              '<h3>' + esc(sv.name) + '</h3>' +
+              '<p class="cat-sub">' + esc(subNames) + '</p>' +
+            '</div>' +
+            '<span class="cat-explore">Explore ' + esc(sv.name) + ' ↗</span>' +
+          '</div>' +
         '</button>';
       }).join('');
+      workGrid.querySelectorAll('.video-poster[data-video-src]').forEach(captureVideoPoster);
+
       const hp = document.getElementById('heroPhoto');
       if (hp && site.hero_photo) hp.src = site.hero_photo;
       document.getElementById('stats-grid').innerHTML = (site.stats || []).map(s =>
@@ -506,14 +611,17 @@
       ).join('');
       document.querySelectorAll('[data-count]').forEach(countUp);
       const links = [
-        { href: site.whatsapp ? 'https://wa.me/' + site.whatsapp : '', text: 'WhatsApp', cls: 'primary' },
-        { href: site.email ? 'mailto:' + site.email : '', text: 'Email', cls: '' },
+        { href: site.whatsapp ? 'https://wa.me/' + site.whatsapp : '', text: 'WhatsApp', cls: 'wa' },
+        { href: site.email ? 'mailto:' + site.email : '', text: 'Email Me', cls: 'primary' },
         { href: site.facebook, text: 'Facebook', cls: '' },
         { href: site.instagram, text: 'Instagram', cls: '' }
       ].filter(l => l.href && !l.href.endsWith('/') && !l.href.includes('YOUR_'));
       document.getElementById('contact-links').innerHTML = links.map(l =>
-        '<a class="contact-btn ' + l.cls + '" href="' + esc(l.href) + '"' + (l.href.startsWith('http') ? ' target="_blank" rel="noopener"' : '') + '>' + esc(l.text) + ' ↗</a>'
+        '<a class="contact-btn ' + l.cls + '" href="' + esc(l.href) + '"' + (l.href.startsWith('http') ? ' target="_blank" rel="noopener"' : '') + '>' + esc(l.text) + '</a>'
       ).join('');
+      if (site.email) {
+        document.getElementById('contact-email-note').textContent = site.email;
+      }
     } catch (err) {
       document.getElementById('work-grid').innerHTML = '<p style="color:var(--muted)">Load site via web server to view content/work.json.</p>';
     }
