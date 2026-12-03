@@ -5,6 +5,7 @@
       "projects": [
         {
           "title": "Social Media Post",
+          "link": "",
           "images": [
             "https://nakibus-portfolio.pages.dev/uploads/promotional-1-.png",
             "https://nakibus-portfolio.pages.dev/uploads/promotional-.png",
@@ -16,20 +17,25 @@
             "https://nakibus-portfolio.pages.dev/uploads/1000089060.png",
             "https://nakibus-portfolio.pages.dev/uploads/1000084672.png",
             "https://nakibus-portfolio.pages.dev/uploads/1000029880.png",
-            "https://nakibus-portfolio.pages.dev/uploads/1000015257.jpg"
-          ]
+            "https://nakibus-portfolio.pages.dev/uploads/1000015257.jpg",
+            "/uploads/1796306683302-1000129692.jpg"
+          ],
+          "videos": []
         },
         {
           "title": "Banner",
+          "link": "",
           "images": [
             "https://nakibus-portfolio.pages.dev/uploads/img-20260421-wa0023.jpg",
             "https://nakibus-portfolio.pages.dev/uploads/banner-design.jpg",
             "https://nakibus-portfolio.pages.dev/uploads/banner-design-1-.jpg",
             "https://nakibus-portfolio.pages.dev/uploads/banner-design-.jpg"
-          ]
+          ],
+          "videos": []
         },
         {
           "title": "Logo",
+          "link": "",
           "images": [
             "https://nakibus-portfolio.pages.dev/uploads/1000003564.jpg",
             "https://nakibus-portfolio.pages.dev/uploads/1000009408.jpg",
@@ -38,10 +44,12 @@
             "https://nakibus-portfolio.pages.dev/uploads/1000019095.jpg",
             "https://nakibus-portfolio.pages.dev/uploads/1000069718.png",
             "https://nakibus-portfolio.pages.dev/uploads/1000010353.jpg"
-          ]
+          ],
+          "videos": []
         },
         {
           "title": "Label Design",
+          "link": "",
           "images": [
             "https://nakibus-portfolio.pages.dev/uploads/1000009793.png",
             "https://nakibus-portfolio.pages.dev/uploads/1000009794.png",
@@ -49,10 +57,12 @@
             "https://nakibus-portfolio.pages.dev/uploads/1000009797.png",
             "https://nakibus-portfolio.pages.dev/uploads/1000009341.jpg",
             "https://nakibus-portfolio.pages.dev/uploads/1000009342.jpg"
-          ]
+          ],
+          "videos": []
         },
         {
           "title": "Poster",
+          "link": "",
           "images": [
             "https://nakibus-portfolio.pages.dev/uploads/1000114843.png",
             "https://nakibus-portfolio.pages.dev/uploads/1000092641.png",
@@ -60,7 +70,8 @@
             "https://nakibus-portfolio.pages.dev/uploads/1000116007.png",
             "https://nakibus-portfolio.pages.dev/uploads/1000115214.png",
             "https://nakibus-portfolio.pages.dev/uploads/1000115706.jpg"
-          ]
+          ],
+          "videos": []
         }
       ]
     },
@@ -69,6 +80,8 @@
       "projects": [
         {
           "title": "Talking Head",
+          "link": "",
+          "images": [],
           "videos": [
             "https://nakibus-portfolio.pages.dev/uploads/talking-head-2-1-.mp4",
             "https://nakibus-portfolio.pages.dev/uploads/talking-head-1-1-1-1-1-.mp4",
@@ -78,6 +91,8 @@
         },
         {
           "title": "Documentary",
+          "link": "",
+          "images": [],
           "videos": [
             "https://nakibus-portfolio.pages.dev/uploads/vid-20261124-wa0023-1-.mp4"
           ]
@@ -89,6 +104,8 @@
       "projects": [
         {
           "title": "TVC",
+          "link": "",
+          "images": [],
           "videos": [
             "https://nakibus-portfolio.pages.dev/uploads/video_20261124_195223-1-.mp4",
             "https://nakibus-portfolio.pages.dev/uploads/voice-over-remake.mp4"
