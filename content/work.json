@@ -4,27 +4,63 @@
       "name": "Graphics Design",
       "projects": [
         {
-          "title": "Poster Design",
-          "link": "",
+          "title": "Social Media Post",
           "images": [
-            "/uploads/1795253530157-1000125290.jpg"
-          ],
-          "videos": []
-        },
-        {
-          "title": "Social Media Post Design ",
-          "link": "",
-          "images": [],
-          "videos": []
+            "https://nakibus-portfolio.pages.dev/uploads/promotional-1-.png",
+            "https://nakibus-portfolio.pages.dev/uploads/promotional-.png",
+            "https://nakibus-portfolio.pages.dev/uploads/social-media-design.jpg",
+            "https://nakibus-portfolio.pages.dev/uploads/03.jpg",
+            "https://nakibus-portfolio.pages.dev/uploads/file_000000008c7881f8a1583e70e29e5e25.png",
+            "https://nakibus-portfolio.pages.dev/uploads/1000122523.png",
+            "https://nakibus-portfolio.pages.dev/uploads/1000091174.png",
+            "https://nakibus-portfolio.pages.dev/uploads/1000089060.png",
+            "https://nakibus-portfolio.pages.dev/uploads/1000084672.png",
+            "https://nakibus-portfolio.pages.dev/uploads/1000029880.png",
+            "https://nakibus-portfolio.pages.dev/uploads/1000015257.jpg"
+          ]
         },
         {
           "title": "Banner",
-          "link": "",
           "images": [
-            "/uploads/1795254380113-1000125417.jpg",
-            "/uploads/1795254384260-1000123636.jpg"
-          ],
-          "videos": []
+            "https://nakibus-portfolio.pages.dev/uploads/img-20260421-wa0023.jpg",
+            "https://nakibus-portfolio.pages.dev/uploads/banner-design.jpg",
+            "https://nakibus-portfolio.pages.dev/uploads/banner-design-1-.jpg",
+            "https://nakibus-portfolio.pages.dev/uploads/banner-design-.jpg"
+          ]
+        },
+        {
+          "title": "Logo",
+          "images": [
+            "https://nakibus-portfolio.pages.dev/uploads/1000003564.jpg",
+            "https://nakibus-portfolio.pages.dev/uploads/1000009408.jpg",
+            "https://nakibus-portfolio.pages.dev/uploads/1000010511.png",
+            "https://nakibus-portfolio.pages.dev/uploads/1000014019.png",
+            "https://nakibus-portfolio.pages.dev/uploads/1000019095.jpg",
+            "https://nakibus-portfolio.pages.dev/uploads/1000069718.png",
+            "https://nakibus-portfolio.pages.dev/uploads/1000010353.jpg"
+          ]
+        },
+        {
+          "title": "Label Design",
+          "images": [
+            "https://nakibus-portfolio.pages.dev/uploads/1000009793.png",
+            "https://nakibus-portfolio.pages.dev/uploads/1000009794.png",
+            "https://nakibus-portfolio.pages.dev/uploads/1000009795.png",
+            "https://nakibus-portfolio.pages.dev/uploads/1000009797.png",
+            "https://nakibus-portfolio.pages.dev/uploads/1000009341.jpg",
+            "https://nakibus-portfolio.pages.dev/uploads/1000009342.jpg"
+          ]
+        },
+        {
+          "title": "Poster",
+          "images": [
+            "https://nakibus-portfolio.pages.dev/uploads/1000114843.png",
+            "https://nakibus-portfolio.pages.dev/uploads/1000092641.png",
+            "https://nakibus-portfolio.pages.dev/uploads/1000015267.jpg",
+            "https://nakibus-portfolio.pages.dev/uploads/1000116007.png",
+            "https://nakibus-portfolio.pages.dev/uploads/1000115214.png",
+            "https://nakibus-portfolio.pages.dev/uploads/1000115706.jpg"
+          ]
         }
       ]
     },
@@ -32,16 +68,33 @@
       "name": "Video Editing",
       "projects": [
         {
-          "title": "Talking head",
-          "link": "",
-          "images": [],
-          "videos": []
+          "title": "Talking Head",
+          "videos": [
+            "https://nakibus-portfolio.pages.dev/uploads/talking-head-2-1-.mp4",
+            "https://nakibus-portfolio.pages.dev/uploads/talking-head-1-1-1-1-1-.mp4",
+            "https://nakibus-portfolio.pages.dev/uploads/vid-20261124-wa0012.mp4",
+            "https://nakibus-portfolio.pages.dev/uploads/vid-20261124-wa0021.mp4"
+          ]
+        },
+        {
+          "title": "Documentary",
+          "videos": [
+            "https://nakibus-portfolio.pages.dev/uploads/vid-20261124-wa0023-1-.mp4"
+          ]
         }
       ]
     },
     {
       "name": "Voice Over",
-      "projects": []
+      "projects": [
+        {
+          "title": "TVC",
+          "videos": [
+            "https://nakibus-portfolio.pages.dev/uploads/video_20261124_195223-1-.mp4",
+            "https://nakibus-portfolio.pages.dev/uploads/voice-over-remake.mp4"
+          ]
+        }
+      ]
     },
     {
       "name": "Meta Marketing",
