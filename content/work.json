@@ -30,7 +30,12 @@
         {
           "title": "Banner",
           "link": "",
-          "images": [],
+          "images": [
+            "https://nakibus-portfolio.pages.dev/uploads/img-20260421-wa0023.jpg",
+            "https://nakibus-portfolio.pages.dev/uploads/banner-design.jpg",
+            "https://nakibus-portfolio.pages.dev/uploads/banner-design-1-.jpg",
+            "https://nakibus-portfolio.pages.dev/uploads/banner-design-.jpg"
+          ],
           "videos": []
         },
         {
@@ -77,7 +82,8 @@
           "link": "",
           "images": [],
           "videos": [
-            "/uploads/1797696708351-1000126553.mp4"
+            "/uploads/1797696708351-1000126553.mp4",
+            "/uploads/1797697252925-1000126533.mp4"
           ]
         },
         {
