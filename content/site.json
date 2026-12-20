@@ -2,7 +2,6 @@
   "brandName": "Nakibus Salehin",
   "logo": "logo.png",
   "navCtaLabel": "Contact Me",
-  "navServices": "Services",
   "navWork": "Work",
   "navStats": "Stats",
   "navContact": "Contact",
@@ -13,38 +12,6 @@
   "heroCtaWork": "View My Work",
   "heroCtaContact": "Contact Me",
   "hero_photo": "/hero-photo.png",
-  "servicesHeading": "My Services",
-  "servicesSubheading": "Creative execution tailored to help brands stand out and convert.",
-  "servicesList": [
-    {
-      "index": "01",
-      "title": "Graphics Design",
-      "description": "Logos, social media posts, product labels, web banners, and event posters prepared for print and feed.",
-      "deliverables": "Brand Identity · Social Posts · Packaging & Print",
-      "color": "#2563EB"
-    },
-    {
-      "index": "02",
-      "title": "Video Editing",
-      "description": "Talking-head videos, Reels, YouTube edits, and documentary cuts with clean pacing and balanced audio.",
-      "deliverables": "Talking Head · Documentary · Reels & Shorts",
-      "color": "#0284C7"
-    },
-    {
-      "index": "03",
-      "title": "Bangla Voice Over",
-      "description": "Clear, natural Bangla voice over recorded for TVCs, product explainers, and brand videos.",
-      "deliverables": "Commercial TVC · Narration · Clean Audio Mix",
-      "color": "#0EA5E9"
-    },
-    {
-      "index": "04",
-      "title": "Meta Marketing",
-      "description": "Facebook and Instagram ad setup, audience research, creative testing, and campaign management.",
-      "deliverables": "Meta Ads Setup · Audience Targeting · Reporting",
-      "color": "#10B981"
-    }
-  ],
   "workHeading": "Selected Work",
   "workSubheading": "Select a category below to browse sub-categories, galleries, and video reels.",
   "stats": [
@@ -81,5 +48,38 @@
     "accent": "#2563EB",
     "sky": "#38BDF8",
     "slideIntervalMs": 3200
-  }
+  },
+  "navServices": "Services",
+  "servicesHeading": "My Services",
+  "servicesSubheading": "Creative execution tailored to help brands stand out and convert.",
+  "servicesList": [
+    {
+      "index": "01",
+      "title": "Graphics Design",
+      "description": "Logos, social media posts, product labels, web banners, and event posters prepared for print and feed.",
+      "deliverables": "Brand Identity · Social Posts · Packaging & Print",
+      "color": "#2563EB"
+    },
+    {
+      "index": "02",
+      "title": "Video Editing",
+      "description": "Talking-head videos, Reels, YouTube edits, and documentary cuts with clean pacing and balanced audio.",
+      "deliverables": "Talking Head · Documentary · Reels & Shorts",
+      "color": "#0284C7"
+    },
+    {
+      "index": "03",
+      "title": "Bangla Voice Over",
+      "description": "Clear, natural Bangla voice over recorded for TVCs, product explainers, and brand videos.",
+      "deliverables": "Commercial TVC · Narration · Clean Audio Mix",
+      "color": "#0EA5E9"
+    },
+    {
+      "index": "04",
+      "title": "Meta Marketing",
+      "description": "Facebook and Instagram ad setup, audience research, creative testing, and campaign management.",
+      "deliverables": "Meta Ads Setup · Audience Targeting · Reporting",
+      "color": "#10B981"
+    }
+  ]
 }
