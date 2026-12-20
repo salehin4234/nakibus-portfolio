@@ -95,11 +95,23 @@
   .tab-btn {
     width: 100%; text-align: left; padding: 10px 12px; border-radius: 9px;
     border: 1px solid transparent; background: transparent; color: var(--muted);
-    font-size: 0.88rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.88rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
   .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.03); }
   .tab-btn.active { background: var(--elevated); border-color: rgba(56, 189, 248, 0.35); color: var(--text); }
   .tab-btn span.tag { font-size: 0.72rem; color: var(--sky); font-family: 'JetBrains Mono', monospace; }
+  .stat-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .stat-kpi {
+    background: var(--elevated); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .stat-kpi span { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+  .stat-kpi strong { font-family: 'Outfit', sans-serif; font-size: 1.85rem; color: var(--text); line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .bar-chart { display: flex; flex-direction: column; gap: 8px; }
+  .bar-row { display: grid; grid-template-columns: 96px 1fr 48px; gap: 10px; align-items: center; font-size: 0.82rem; }
+  .bar-track { height: 10px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--sky)); min-width: 2px; transition: width 0.35s ease; }
+  @media (max-width: 720px) { .stat-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
   .main { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
   .card {
@@ -145,7 +157,25 @@
     padding: 8px 12px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border);
     font-size: 0.8rem;
   }
-  .video-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+  .video-chip span.vid-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); flex: 1; min-width: 0; }
+  .upload-state {
+    font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border-radius: 5px;
+    white-space: nowrap; flex-shrink: 0; letter-spacing: 0.01em;
+  }
+  .upload-state.pending { background: rgba(245, 158, 11, 0.22); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.45); }
+  .upload-state.saved { background: rgba(22, 163, 74, 0.18); color: #86EFAC; border: 1px solid rgba(22, 163, 74, 0.45); }
+  .media-tile .upload-state { position: absolute; left: 4px; bottom: 4px; background: rgba(7, 11, 25, 0.88); }
+  .perm-note {
+    padding: 12px 14px; border-radius: 10px;
+    background: rgba(22, 163, 74, 0.1); border: 1px solid rgba(22, 163, 74, 0.35);
+    color: #DCFCE7; font-size: 0.82rem; line-height: 1.5;
+  }
+  .pending-bar {
+    padding: 10px 14px; border-radius: 10px;
+    background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45);
+    color: #FDE68A; font-size: 0.83rem; font-weight: 600;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
   .status-banner {
     padding: 12px 16px; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.35);
     background: rgba(37, 99, 235, 0.14); font-size: 0.86rem; display: none;
@@ -230,11 +260,11 @@
       </div>
       <button type="submit" class="btn btn-primary btn-block" id="setupBtn">Verify, Encrypt &amp; Unlock Admin</button>
       <details class="guide">
-        <summary>GitHub Token kivabe banabe? (1-bar 30 second step)</summary>
+        <summary>GitHub Token kivabe banabe? (1-bar 20 second step)</summary>
         <ol>
-          <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color:var(--sky);text-decoration:underline">github.com/settings/personal-access-tokens/new</a>.</li>
-          <li><strong>Repository access</strong> → <strong>Only select repositories</strong> → <strong>nakibus-portfolio</strong>।</li>
-          <li><strong>Permissions → Repository permissions → Contents</strong> → <strong>Read and write</strong> → <strong>Generate token</strong>।</li>
+          <li>Open <a href="https://github.com/settings/tokens/new?description=Portfolio%20Admin&scopes=repo" target="_blank" rel="noopener" style="color:var(--sky);text-decoration:underline">github.com/settings/tokens/new (pre-filled)</a>.</li>
+          <li>Expiration থেকে <strong>90 days</strong> বা <strong>No expiration</strong> দাও (<code>repo</code> আগে থেকেই টিক দেওয়া থাকবে)।</li>
+          <li>সবুজ <strong>Generate token</strong> ক্লিক করে <code>ghp_...</code> কোডটা Copy করে এখানে দাও।</li>
         </ol>
       </details>
       <div class="row" style="justify-content:space-between">
@@ -263,20 +293,57 @@
 
     <div class="shell">
       <aside class="sidebar" role="tablist">
-        <button type="button" class="tab-btn active" data-tab="hero"><span>1. Header &amp; Hero</span><span class="tag">TOP</span></button>
-        <button type="button" class="tab-btn" data-tab="services"><span>2. Services Cards</span><span class="tag">04</span></button>
-        <button type="button" class="tab-btn" data-tab="work"><span>3. Selected Work</span><span class="tag">MEDIA</span></button>
-        <button type="button" class="tab-btn" data-tab="contact"><span>4. Stats &amp; Contact</span><span class="tag">INFO</span></button>
-        <button type="button" class="tab-btn" data-tab="theme"><span>5. Colors &amp; Speed</span><span class="tag">STYLE</span></button>
-        <button type="button" class="tab-btn" data-tab="security"><span>6. Password &amp; Key</span><span class="tag">LOCK</span></button>
-        <button type="button" class="tab-btn" data-tab="backup"><span>7. Download / Reset</span><span class="tag">JSON</span></button>
+        <button type="button" class="tab-btn active" data-tab="analytics"><span>0. Visitors</span><span class="tag">LIVE</span></button>
+        <button type="button" class="tab-btn" data-tab="hero"><span>1. Header &amp; Hero</span><span class="tag">TOP</span></button>
+        <button type="button" class="tab-btn" data-tab="work"><span>2. Selected Work</span><span class="tag">MEDIA</span></button>
+        <button type="button" class="tab-btn" data-tab="contact"><span>3. Stats &amp; Contact</span><span class="tag">INFO</span></button>
+        <button type="button" class="tab-btn" data-tab="theme"><span>4. Colors &amp; Speed</span><span class="tag">STYLE</span></button>
+        <button type="button" class="tab-btn" data-tab="security"><span>5. Password &amp; Key</span><span class="tag">LOCK</span></button>
+        <button type="button" class="tab-btn" data-tab="backup"><span>6. Download / Reset</span><span class="tag">JSON</span></button>
       </aside>
 
       <main class="main">
         <div class="status-banner" id="statusBanner"></div>
+        <div class="pending-bar hidden" id="pendingBar">
+          <span id="pendingBarText">0 file(s) waiting to be saved permanently.</span>
+          <button type="button" class="btn btn-primary btn-sm" id="pendingPublishShortcut">Save &amp; Publish Live</button>
+        </div>
+
+        <!-- TAB 0: VISITOR ANALYTICS -->
+        <section class="card tab-panel" id="tab-analytics">
+          <div class="card-head">
+            <div>
+              <h2>Live Visitor Analytics</h2>
+              <p>Real-time traffic counts for your portfolio (unique visitors, total views, daily trend, and top clicked services).</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="refreshStatsBtn">Refresh Stats</button>
+          </div>
+          <div class="stat-kpi-grid">
+            <div class="stat-kpi"><span>Unique Visitors</span><strong id="kpiUnique">...</strong></div>
+            <div class="stat-kpi"><span>Total Page Views</span><strong id="kpiTotal">...</strong></div>
+            <div class="stat-kpi"><span>Today (Dhaka)</span><strong id="kpiToday">...</strong></div>
+            <div class="stat-kpi"><span>Last 7 Days</span><strong id="kpiWeek">...</strong></div>
+          </div>
+          <div class="grid-2">
+            <div class="item-box">
+              <strong>Last 7 Days (Daily Views)</strong>
+              <div class="bar-chart" id="dailyChart"><p style="font-size:0.82rem;color:var(--muted)">Loading daily visits...</p></div>
+            </div>
+            <div class="item-box">
+              <strong>Most Viewed Work Categories</strong>
+              <div class="bar-chart" id="categoryChart"><p style="font-size:0.82rem;color:var(--muted)">Loading category clicks...</p></div>
+            </div>
+          </div>
+          <div class="item-box">
+            <label class="row" style="cursor:pointer;font-size:0.86rem">
+              <input type="checkbox" id="ignoreMyVisitsChk" style="width:16px;height:16px;accent-color:var(--accent)" />
+              <span>Don&apos;t count my own visits from this browser when checking the site</span>
+            </label>
+          </div>
+        </section>
 
         <!-- TAB 1: HEADER & HERO -->
-        <section class="card tab-panel" id="tab-hero">
+        <section class="card tab-panel hidden" id="tab-hero">
           <div class="card-head">
             <div>
               <h2>Header, Logo &amp; Hero Section</h2>
@@ -316,38 +383,24 @@
             <div class="field"><label>Secondary Hero Button</label><input class="input" data-site="heroCtaContact" /></div>
           </div>
 
-          <div class="grid-2" style="padding-top:8px;border-top:1px solid var(--border)">
-            <div class="field"><label>Nav Link 1</label><input class="input" data-site="navServices" /></div>
-            <div class="field"><label>Nav Link 2</label><input class="input" data-site="navWork" /></div>
-            <div class="field"><label>Nav Link 3</label><input class="input" data-site="navStats" /></div>
-            <div class="field"><label>Nav Link 4</label><input class="input" data-site="navContact" /></div>
+          <div class="grid-3" style="padding-top:8px;border-top:1px solid var(--border)">
+            <div class="field"><label>Nav Link 1</label><input class="input" data-site="navWork" /></div>
+            <div class="field"><label>Nav Link 2</label><input class="input" data-site="navStats" /></div>
+            <div class="field"><label>Nav Link 3</label><input class="input" data-site="navContact" /></div>
           </div>
         </section>
 
-        <!-- TAB 2: SERVICES -->
-        <section class="card tab-panel hidden" id="tab-services">
-          <div class="card-head">
-            <div>
-              <h2>Services Section Cards</h2>
-              <p>Edit section heading, cards, deliverables, colors, or add/remove cards.</p>
-            </div>
-            <button type="button" class="btn btn-primary btn-sm" id="addServiceBtn">+ Add Service Card</button>
-          </div>
-          <div class="grid-2">
-            <div class="field"><label>Services Section Heading</label><input class="input" data-site="servicesHeading" /></div>
-            <div class="field"><label>Services Subheading</label><input class="input" data-site="servicesSubheading" /></div>
-          </div>
-          <div id="servicesEditor" style="display:flex;flex-direction:column;gap:14px"></div>
-        </section>
-
-        <!-- TAB 3: SELECTED WORK -->
+        <!-- TAB 2: SELECTED WORK -->
         <section class="card tab-panel hidden" id="tab-work">
           <div class="card-head">
             <div>
               <h2>Selected Work Categories, Photos &amp; Videos</h2>
-              <p>Customize every category, sub-category, photo gallery, and video reel. Cards auto-cycle all items added here.</p>
+              <p>Upload photos &amp; videos directly. They appear immediately in the main gallery with filters and full-screen preview.</p>
             </div>
             <button type="button" class="btn btn-primary btn-sm" id="addCatBtn">+ Add Category</button>
+          </div>
+          <div class="perm-note">
+            <strong>Permanent Cloud Storage:</strong> After uploading, click <strong>Save &amp; Publish Live</strong>. Every photo and video is saved permanently on GitHub &amp; Cloudflare — even if you delete the file from your phone later, it stays live on your website forever.
           </div>
           <div class="grid-2">
             <div class="field"><label>Selected Work Heading</label><input class="input" data-site="workHeading" /></div>
@@ -452,7 +505,7 @@
 
 <script>
   const VAULT_KEY = 'nakibus_admin_vault_v1';
-  const DEFAULT_SITE = {"brandName":"Nakibus Salehin","logo":"logo.png","navCtaLabel":"Contact Me","navServices":"Services","navWork":"Work","navStats":"Stats","navContact":"Contact","kicker":"Available for new projects","headline":"Hi, I’m Nakibus Salehin — Creative Designer, Video Editor & Meta Marketer.","highlightName":"Nakibus Salehin","bio":"I help brands stand out with graphics design, video editing, Bangla voice over, and Meta marketing that brings real results.","heroCtaWork":"View My Work","heroCtaContact":"Contact Me","hero_photo":"hero-photo.png","servicesHeading":"My Services","servicesSubheading":"Creative execution tailored to help brands stand out and convert.","servicesList":[{"index":"01","title":"Graphics Design","description":"Logos, social media posts, product labels, web banners, and event posters prepared for print and feed.","deliverables":"Brand Identity · Social Posts · Packaging & Print","color":"#2563EB"},{"index":"02","title":"Video Editing","description":"Talking-head videos, Reels, YouTube edits, and documentary cuts with clean pacing and balanced audio.","deliverables":"Talking Head · Documentary · Reels & Shorts","color":"#0284C7"},{"index":"03","title":"Bangla Voice Over","description":"Clear, natural Bangla voice over recorded for TVCs, product explainers, and brand videos.","deliverables":"Commercial TVC · Narration · Clean Audio Mix","color":"#0EA5E9"},{"index":"04","title":"Meta Marketing","description":"Facebook and Instagram ad setup, audience research, creative testing, and campaign management.","deliverables":"Meta Ads Setup · Audience Targeting · Reporting","color":"#10B981"}],"workHeading":"Selected Work","workSubheading":"Select a category below to browse sub-categories, galleries, and video reels.","stats":[{"number":1000,"suffix":"+","label":"Completed Projects"},{"number":3,"suffix":"+ Years","label":"Years of Experience"},{"number":20,"suffix":"+","label":"Ad Campaigns Managed"}],"contactHeading":"Let's Work Together","contactSubheading":"Need graphics design, video editing, Bangla voice over, or Meta marketing? Reach out directly to discuss your project.","whatsapp":"8801869922662","email":"salehin4234@gmail.com","facebook":"https://www.facebook.com/Nakibussalehin","instagram":"","footerText":"© 2026 Nakibus Salehin. All rights reserved.","theme":{"bg":"#070B19","surface":"#0E162B","elevated":"#131E3A","text":"#F1F5FF","muted":"#9FB0D1","border":"#1D2B4C","accent":"#2563EB","sky":"#38BDF8","slideIntervalMs":3200}};
+  const DEFAULT_SITE = {"brandName":"Nakibus Salehin","logo":"logo.png","navCtaLabel":"Contact Me","navWork":"Work","navStats":"Stats","navContact":"Contact","kicker":"Available for new projects","headline":"Hi, I’m Nakibus Salehin — Creative Designer, Video Editor & Meta Marketer.","highlightName":"Nakibus Salehin","bio":"I help brands stand out with graphics design, video editing, Bangla voice over, and Meta marketing that brings real results.","heroCtaWork":"View My Work","heroCtaContact":"Contact Me","hero_photo":"hero-photo.png","workHeading":"Selected Work","workSubheading":"Browse all designs, reels, and voice overs together. Filter by category or tap any item to view full size.","stats":[{"number":1000,"suffix":"+","label":"Completed Projects"},{"number":3,"suffix":"+ Years","label":"Years of Experience"},{"number":20,"suffix":"+","label":"Ad Campaigns Managed"}],"contactHeading":"Let's Work Together","contactSubheading":"Need graphics design, video editing, Bangla voice over, or Meta marketing? Reach out directly to discuss your project.","whatsapp":"8801869922662","email":"salehin4234@gmail.com","facebook":"https://www.facebook.com/Nakibussalehin","instagram":"","footerText":"© 2026 Nakibus Salehin. All rights reserved.","theme":{"bg":"#070B19","surface":"#0E162B","elevated":"#131E3A","text":"#F1F5FF","muted":"#9FB0D1","border":"#1D2B4C","accent":"#2563EB","sky":"#38BDF8","slideIntervalMs":3200}};
   const DEFAULT_WORK = {"services":[{"name":"Graphics Design","projects":[{"title":"Social Media Post","images":["https://nakibus-portfolio.pages.dev/uploads/promotional-1-.png","https://nakibus-portfolio.pages.dev/uploads/promotional-.png","https://nakibus-portfolio.pages.dev/uploads/social-media-design.jpg","https://nakibus-portfolio.pages.dev/uploads/03.jpg","https://nakibus-portfolio.pages.dev/uploads/file_000000008c7881f8a1583e70e29e5e25.png","https://nakibus-portfolio.pages.dev/uploads/1000122523.png","https://nakibus-portfolio.pages.dev/uploads/1000091174.png","https://nakibus-portfolio.pages.dev/uploads/1000089060.png","https://nakibus-portfolio.pages.dev/uploads/1000084672.png","https://nakibus-portfolio.pages.dev/uploads/1000029880.png","https://nakibus-portfolio.pages.dev/uploads/1000015257.jpg"],"videos":[]},{"title":"Banner","images":["https://nakibus-portfolio.pages.dev/uploads/img-20260421-wa0023.jpg","https://nakibus-portfolio.pages.dev/uploads/banner-design.jpg","https://nakibus-portfolio.pages.dev/uploads/banner-design-1-.jpg","https://nakibus-portfolio.pages.dev/uploads/banner-design-.jpg"],"videos":[]},{"title":"Logo","images":["https://nakibus-portfolio.pages.dev/uploads/1000003564.jpg","https://nakibus-portfolio.pages.dev/uploads/1000009408.jpg","https://nakibus-portfolio.pages.dev/uploads/1000010511.png","https://nakibus-portfolio.pages.dev/uploads/1000014019.png","https://nakibus-portfolio.pages.dev/uploads/1000019095.jpg","https://nakibus-portfolio.pages.dev/uploads/1000069718.png","https://nakibus-portfolio.pages.dev/uploads/1000010353.jpg"],"videos":[]},{"title":"Label Design","images":["https://nakibus-portfolio.pages.dev/uploads/1000009793.png","https://nakibus-portfolio.pages.dev/uploads/1000009794.png","https://nakibus-portfolio.pages.dev/uploads/1000009795.png","https://nakibus-portfolio.pages.dev/uploads/1000009797.png","https://nakibus-portfolio.pages.dev/uploads/1000009341.jpg","https://nakibus-portfolio.pages.dev/uploads/1000009342.jpg"],"videos":[]},{"title":"Poster","images":["https://nakibus-portfolio.pages.dev/uploads/1000114843.png","https://nakibus-portfolio.pages.dev/uploads/1000092641.png","https://nakibus-portfolio.pages.dev/uploads/1000015267.jpg","https://nakibus-portfolio.pages.dev/uploads/1000116007.png","https://nakibus-portfolio.pages.dev/uploads/1000115214.png","https://nakibus-portfolio.pages.dev/uploads/1000115706.jpg"],"videos":[]}]},{"name":"Video Editing","projects":[{"title":"Talking Head","images":[],"videos":["https://nakibus-portfolio.pages.dev/uploads/talking-head-2-1-.mp4","https://nakibus-portfolio.pages.dev/uploads/talking-head-1-1-1-1-1-.mp4","https://nakibus-portfolio.pages.dev/uploads/vid-20261124-wa0012.mp4","https://nakibus-portfolio.pages.dev/uploads/vid-20261124-wa0021.mp4"]},{"title":"Documentary","images":[],"videos":["https://nakibus-portfolio.pages.dev/uploads/vid-20261124-wa0023-1-.mp4"]}]},{"name":"Voice Over","projects":[{"title":"TVC","images":[],"videos":["https://nakibus-portfolio.pages.dev/uploads/video_20261124_195223-1-.mp4","https://nakibus-portfolio.pages.dev/uploads/voice-over-remake.mp4"]}]},{"name":"Meta Marketing","projects":[]}]};
   const THEME_PRESETS = {
     navy: { bg: '#070B19', surface: '#0E162B', elevated: '#131E3A', text: '#F1F5FF', muted: '#9FB0D1', border: '#1D2B4C', accent: '#2563EB', sky: '#38BDF8', slideIntervalMs: 3200 },
@@ -524,7 +577,6 @@
     return {
       ...structuredClone(DEFAULT_SITE),
       ...s,
-      servicesList: Array.isArray(s.servicesList) && s.servicesList.length ? s.servicesList : structuredClone(DEFAULT_SITE.servicesList),
       stats: Array.isArray(s.stats) && s.stats.length ? s.stats : structuredClone(DEFAULT_SITE.stats),
       theme: { ...DEFAULT_SITE.theme, ...(s.theme || {}) }
     };
@@ -560,6 +612,29 @@
     return '../' + clean;
   }
 
+  function isMediaPending(src) {
+    if (!src) return false;
+    return pendingUploads.has(src.replace(/^\//, ''));
+  }
+
+  function updatePendingBanner() {
+    const bar = document.getElementById('pendingBar');
+    const txt = document.getElementById('pendingBarText');
+    if (!bar || !txt) return;
+    const count = pendingUploads.size;
+    bar.classList.toggle('hidden', count === 0);
+    if (count > 0) {
+      txt.textContent = count + ' new file' + (count === 1 ? '' : 's') + ' not published yet — click "Save & Publish Live" to save permanently on your site.';
+    }
+  }
+
+  window.addEventListener('beforeunload', e => {
+    if (pendingUploads.size > 0) {
+      e.preventDefault();
+      e.returnValue = '';
+    }
+  });
+
   function queueFileUpload(file, targetPath) {
     return new Promise((resolve, reject) => {
       if (file.size > 24 * 1024 * 1024) {
@@ -572,6 +647,7 @@
         const b64 = res.split(',')[1] || '';
         const previewUrl = URL.createObjectURL(file);
         pendingUploads.set(targetPath, { base64: b64, previewUrl });
+        updatePendingBanner();
         resolve('/' + targetPath);
       };
       reader.onerror = () => reject(new Error('Could not read file ' + file.name));
@@ -644,6 +720,58 @@
     document.getElementById('demoPreviewBtn').classList.toggle('hidden', !isDev);
   }
 
+  function getAnalyticsNs() {
+    const h = (location.hostname || 'nakibus-portfolio').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, '');
+    return h || 'nakibus-portfolio';
+  }
+  function getDhakaDayOffset(daysAgo) {
+    const d = new Date(Date.now() - daysAgo * 86400000);
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka' }).format(d); }
+    catch (e) { return d.toISOString().slice(0, 10); }
+  }
+  async function fetchCounterVal(ns, key) {
+    try {
+      const r = await fetch('https://abacus.jasoncameron.dev/info/' + ns + '/' + encodeURIComponent(key));
+      if (!r.ok) return 0;
+      const d = await r.json();
+      return d && d.exists && Number(d.value) > 0 ? Number(d.value) : 0;
+    } catch (e) { return 0; }
+  }
+  async function loadAnalytics() {
+    const ns = getAnalyticsNs();
+    const days = Array.from({ length: 7 }, (_, i) => getDhakaDayOffset(i));
+    const cats = (workData.services || []).map(s => s.name).filter(Boolean);
+    const [uniqueVal, totalVal, dayVals, catVals] = await Promise.all([
+      fetchCounterVal(ns, 'unique-visitors'),
+      fetchCounterVal(ns, 'total-views'),
+      Promise.all(days.map(d => fetchCounterVal(ns, 'day-' + d))),
+      Promise.all(cats.map(c => fetchCounterVal(ns, 'cat-' + c.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''))))
+    ]);
+    const todayVal = dayVals[0] || 0;
+    const weekVal = dayVals.reduce((a, b) => a + b, 0);
+    document.getElementById('kpiUnique').textContent = uniqueVal.toLocaleString('en-US');
+    document.getElementById('kpiTotal').textContent = totalVal.toLocaleString('en-US');
+    document.getElementById('kpiToday').textContent = todayVal.toLocaleString('en-US');
+    document.getElementById('kpiWeek').textContent = weekVal.toLocaleString('en-US');
+
+    const maxDay = Math.max(1, ...dayVals);
+    document.getElementById('dailyChart').innerHTML = days.map((d, idx) => {
+      const v = dayVals[idx] || 0;
+      const pct = v > 0 ? Math.max(6, Math.round((v / maxDay) * 100)) : 0;
+      const label = idx === 0 ? 'Today' : idx === 1 ? 'Yesterday' : d.slice(5);
+      return '<div class="bar-row"><span style="color:var(--muted)">' + esc(label) + '</span><div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div><strong style="text-align:right">' + v + '</strong></div>';
+    }).join('');
+
+    const maxCat = Math.max(1, ...catVals);
+    document.getElementById('categoryChart').innerHTML = cats.length
+      ? cats.map((name, idx) => {
+          const v = catVals[idx] || 0;
+          const pct = v > 0 ? Math.max(6, Math.round((v / maxCat) * 100)) : 0;
+          return '<div class="bar-row"><span style="color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(name) + '</span><div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div><strong style="text-align:right">' + v + '</strong></div>';
+        }).join('')
+      : '<p style="font-size:0.82rem;color:var(--muted)">No categories yet.</p>';
+  }
+
   function enterWorkspace(creds) {
     activeCreds = creds;
     document.getElementById('authGate').classList.add('hidden');
@@ -659,6 +787,9 @@
       badge.className = 'badge-status';
       summary.textContent = 'Local preview mode (connect GitHub token to publish live).';
     }
+    const chk = document.getElementById('ignoreMyVisitsChk');
+    if (chk) chk.checked = localStorage.getItem('nakibus_ignore_my_visits') === '1';
+    loadAnalytics();
   }
 
   document.getElementById('setupForm').addEventListener('submit', async e => {
@@ -828,54 +959,6 @@
     e.target.value = '';
   });
 
-  function renderServicesEditor() {
-    document.getElementById('servicesEditor').innerHTML = siteData.servicesList.map((srv, idx) =>
-      '<div class="item-box">' +
-        '<div class="item-top">' +
-          '<strong>Service Card #' + (idx + 1) + '</strong>' +
-          '<div class="row">' +
-            '<button type="button" class="btn btn-sm" data-srv-up="' + idx + '">↑</button>' +
-            '<button type="button" class="btn btn-sm" data-srv-down="' + idx + '">↓</button>' +
-            '<button type="button" class="btn btn-sm btn-danger" data-srv-del="' + idx + '">Delete</button>' +
-          '</div>' +
-        '</div>' +
-        '<div class="grid-3">' +
-          '<div class="field"><label>Index (e.g. 01)</label><input class="input" data-srv-idx="' + idx + '" data-k="index" value="' + esc(srv.index) + '" /></div>' +
-          '<div class="field"><label>Title</label><input class="input" data-srv-idx="' + idx + '" data-k="title" value="' + esc(srv.title) + '" /></div>' +
-          '<div class="field"><label>Accent Color</label><div class="color-row"><input type="color" data-srv-idx="' + idx + '" data-k="color" value="' + esc(srv.color || '#2563EB') + '" /><input class="input" data-srv-idx="' + idx + '" data-k="colorText" value="' + esc(srv.color || '#2563EB') + '" /></div></div>' +
-        '</div>' +
-        '<div class="field"><label>Description</label><textarea rows="2" data-srv-idx="' + idx + '" data-k="description">' + esc(srv.description) + '</textarea></div>' +
-        '<div class="field"><label>Deliverable Bullets (separate with ·)</label><input class="input" data-srv-idx="' + idx + '" data-k="deliverables" value="' + esc(srv.deliverables) + '" /></div>' +
-      '</div>'
-    ).join('');
-  }
-
-  document.getElementById('addServiceBtn').addEventListener('click', () => {
-    const n = siteData.servicesList.length + 1;
-    siteData.servicesList.push({ index: (n < 10 ? '0' : '') + n, title: 'New Service', description: 'Describe what this service delivers.', deliverables: 'Point 1 · Point 2 · Point 3', color: '#2563EB' });
-    renderServicesEditor(); saveDraftLocal();
-  });
-
-  document.getElementById('servicesEditor').addEventListener('input', e => {
-    const i = e.target.dataset.srvIdx, k = e.target.dataset.k;
-    if (i == null || !k) return;
-    siteData.servicesList[i][k === 'colorText' ? 'color' : k] = e.target.value;
-    saveDraftLocal();
-  });
-
-  document.getElementById('servicesEditor').addEventListener('click', e => {
-    const up = e.target.closest('[data-srv-up]'), dn = e.target.closest('[data-srv-down]'), del = e.target.closest('[data-srv-del]');
-    if (up) {
-      const i = +up.dataset.srvUp;
-      if (i > 0) { const t = siteData.servicesList[i]; siteData.servicesList[i] = siteData.servicesList[i - 1]; siteData.servicesList[i - 1] = t; renderServicesEditor(); saveDraftLocal(); }
-    } else if (dn) {
-      const i = +dn.dataset.srvDown;
-      if (i < siteData.servicesList.length - 1) { const t = siteData.servicesList[i]; siteData.servicesList[i] = siteData.servicesList[i + 1]; siteData.servicesList[i + 1] = t; renderServicesEditor(); saveDraftLocal(); }
-    } else if (del) {
-      siteData.servicesList.splice(+del.dataset.srvDel, 1); renderServicesEditor(); saveDraftLocal();
-    }
-  });
-
   function renderStatsEditor() {
     document.getElementById('statsEditor').innerHTML = siteData.stats.map((st, idx) =>
       '<div class="item-box">' +
@@ -934,16 +1017,18 @@
                 '<div class="field">' +
                   '<div class="item-top"><label>Images (' + (p.images || []).length + ')</label><label class="btn btn-sm upload-lbl">+ Upload Images<input type="file" accept="image/*" multiple data-up-img="' + ci + ':' + pi + '" /></label></div>' +
                   '<div class="row"><input class="input" style="flex:1;min-width:180px" placeholder="Or paste image URL (https://...)" data-url-img-in="' + ci + ':' + pi + '" /><button type="button" class="btn btn-sm" data-add-img-url="' + ci + ':' + pi + '">Add URL</button></div>' +
-                  ((p.images || []).length ? '<div class="media-grid">' + p.images.map((img, ii) =>
-                    '<div class="media-tile"><img src="' + esc(resolveThumbUrl(img)) + '" alt="" loading="lazy" /><button type="button" class="media-del" data-del-img="' + ci + ':' + pi + ':' + ii + '" title="Remove image">✕</button></div>'
-                  ).join('') + '</div>' : '') +
+                  ((p.images || []).length ? '<div class="media-grid">' + p.images.map((img, ii) => {
+                    const pend = isMediaPending(img);
+                    return '<div class="media-tile"><img src="' + esc(resolveThumbUrl(img)) + '" alt="" loading="lazy" /><span class="upload-state ' + (pend ? 'pending' : 'saved') + '">' + (pend ? 'Pending' : 'Saved') + '</span><button type="button" class="media-del" data-del-img="' + ci + ':' + pi + ':' + ii + '" title="Remove image">✕</button></div>';
+                  }).join('') + '</div>' : '') +
                 '</div>' +
                 '<div class="field">' +
                   '<div class="item-top"><label>Videos (' + (p.videos || []).length + ')</label><label class="btn btn-sm upload-lbl">+ Upload MP4 Video<input type="file" accept="video/mp4,video/*" data-up-vid="' + ci + ':' + pi + '" /></label></div>' +
                   '<div class="row"><input class="input" style="flex:1;min-width:180px" placeholder="Or paste video MP4 URL (https://...)" data-url-vid-in="' + ci + ':' + pi + '" /><button type="button" class="btn btn-sm" data-add-vid-url="' + ci + ':' + pi + '">Add URL</button></div>' +
-                  ((p.videos || []).length ? '<div style="display:flex;flex-direction:column;gap:6px">' + p.videos.map((v, vi) =>
-                    '<div class="video-chip"><span>▶ ' + esc(v) + '</span><button type="button" class="btn btn-sm btn-danger" data-del-vid="' + ci + ':' + pi + ':' + vi + '">Remove</button></div>'
-                  ).join('') + '</div>' : '') +
+                  ((p.videos || []).length ? '<div style="display:flex;flex-direction:column;gap:6px">' + p.videos.map((v, vi) => {
+                    const pend = isMediaPending(v);
+                    return '<div class="video-chip"><span class="vid-name">▶ ' + esc(v) + '</span><span class="upload-state ' + (pend ? 'pending' : 'saved') + '">' + (pend ? 'Pending' : 'Saved') + '</span><button type="button" class="btn btn-sm btn-danger" data-del-vid="' + ci + ':' + pi + ':' + vi + '">Remove</button></div>';
+                  }).join('') + '</div>' : '') +
                 '</div>' +
               '</div>'
             ).join('')) +
@@ -983,10 +1068,14 @@
       workData.services[ci].projects.splice(pi, 1); renderWorkEditor(); saveDraftLocal();
     } else if (t.dataset.delImg) {
       const [ci, pi, ii] = t.dataset.delImg.split(':').map(Number);
-      workData.services[ci].projects[pi].images.splice(ii, 1); renderWorkEditor(); saveDraftLocal();
+      const removed = workData.services[ci].projects[pi].images.splice(ii, 1)[0];
+      if (removed) pendingUploads.delete(removed.replace(/^\//, ''));
+      updatePendingBanner(); renderWorkEditor(); saveDraftLocal();
     } else if (t.dataset.delVid) {
       const [ci, pi, vi] = t.dataset.delVid.split(':').map(Number);
-      workData.services[ci].projects[pi].videos.splice(vi, 1); renderWorkEditor(); saveDraftLocal();
+      const removed = workData.services[ci].projects[pi].videos.splice(vi, 1)[0];
+      if (removed) pendingUploads.delete(removed.replace(/^\//, ''));
+      updatePendingBanner(); renderWorkEditor(); saveDraftLocal();
     } else if (t.dataset.addImgUrl) {
       const key = t.dataset.addImgUrl, [ci, pi] = key.split(':').map(Number);
       const inp = workEl.querySelector('[data-url-img-in="' + key + '"]');
@@ -1028,10 +1117,22 @@
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
       btn.classList.add('active');
       document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
+      if (btn.dataset.tab === 'analytics') loadAnalytics();
     });
   });
 
+  document.getElementById('refreshStatsBtn').addEventListener('click', loadAnalytics);
+  document.getElementById('ignoreMyVisitsChk').addEventListener('change', e => {
+    if (e.target.checked) localStorage.setItem('nakibus_ignore_my_visits', '1');
+    else localStorage.removeItem('nakibus_ignore_my_visits');
+    showStatus(e.target.checked ? 'Your visits from this browser will not be counted.' : 'Visits from this browser will now be counted.', 'ok');
+  });
+
   document.getElementById('previewBtn').addEventListener('click', () => { saveDraftLocal(); });
+
+  document.getElementById('pendingPublishShortcut').addEventListener('click', () => {
+    document.getElementById('publishBtn').click();
+  });
 
   document.getElementById('publishBtn').addEventListener('click', async () => {
     if (!activeCreds || !activeCreds.token) {
@@ -1047,13 +1148,16 @@
         showStatus('Uploading media ' + (i + 1) + '/' + uploads.length + ': ' + repoPath + '...');
         await ghPutFile(activeCreds, repoPath, item.base64, 'Upload media from Admin: ' + repoPath);
         pendingUploads.delete(repoPath);
+        updatePendingBanner();
       }
       showStatus('Publishing content/work.json...');
       await ghPutFile(activeCreds, 'content/work.json', utf8ToBase64(JSON.stringify(workData, null, 2)), 'Update work.json via Portfolio Admin');
       showStatus('Publishing content/site.json...');
       await ghPutFile(activeCreds, 'content/site.json', utf8ToBase64(JSON.stringify(siteData, null, 2)), 'Update site.json via Portfolio Admin');
+      updatePendingBanner();
+      renderWorkEditor();
       saveDraftLocal();
-      showStatus('Published! Your live Cloudflare site will update within ~20 seconds.', 'ok');
+      showStatus('Published permanently! Even if you delete these files from your phone, they stay live on your website.', 'ok');
     } catch (err) {
       showStatus('Publish failed: ' + err.message, 'err');
     } finally {
@@ -1078,9 +1182,9 @@
 
   function renderAll() {
     renderSimpleInputs();
-    renderServicesEditor();
     renderStatsEditor();
     renderWorkEditor();
+    updatePendingBanner();
   }
 
   // Clean up old plaintext token storage from previous admin versions
