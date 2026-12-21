@@ -47,7 +47,7 @@
     "border": "#1D2B4C",
     "accent": "#2563EB",
     "sky": "#38BDF8",
-    "slideIntervalMs": 3200
+    "slideIntervalMs": 3500
   },
   "navServices": "Services",
   "servicesHeading": "My Services",
