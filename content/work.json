@@ -1,6 +1,48 @@
 {
   "services": [
     {
+      "name": "SBMC",
+      "projects": [
+        {
+          "title": "Thumbnail ",
+          "link": "",
+          "images": [
+            "/uploads/1798688708879-1000138093.png",
+            "/uploads/1798688709030-1000133580.png"
+          ],
+          "videos": []
+        },
+        {
+          "title": "Typography ",
+          "link": "",
+          "images": [
+            "/uploads/1798688754206-1000138114.png",
+            "/uploads/1798688754328-1000138113.png",
+            "/uploads/1798688754479-1000138112.png",
+            "/uploads/1798688754617-1000138111.png",
+            "/uploads/1798688754744-1000138110.png",
+            "/uploads/1798688755154-1000138109.png",
+            "/uploads/1798688755315-1000138108.png",
+            "/uploads/1798688755613-1000138107.png",
+            "/uploads/1798688755761-1000138106.png",
+            "/uploads/1798688755939-1000138105.png",
+            "/uploads/1798688756100-1000134977.png"
+          ],
+          "videos": []
+        },
+        {
+          "title": "Social media post",
+          "link": "",
+          "images": [
+            "/uploads/1798688806969-1000138095.png",
+            "/uploads/1798688807094-1000138094.png",
+            "/uploads/1798688807288-1000130095.png"
+          ],
+          "videos": []
+        }
+      ]
+    },
+    {
       "name": "Video Editing",
       "projects": [
         {
