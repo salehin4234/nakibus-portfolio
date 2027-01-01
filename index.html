@@ -12,6 +12,8 @@
 <meta name="description" content="I help brands stand out with graphics design, video editing, Bangla voice over, and Meta marketing that brings real results." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://nakibus-portfolio.pages.dev" crossorigin />
+<link rel="dns-prefetch" href="https://nakibus-portfolio.pages.dev" />
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root {
@@ -128,11 +130,18 @@
     background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
     overflow: hidden; display: flex; flex-direction: column;
     transition: transform 0.2s ease, border-color 0.2s ease;
+    contain: layout paint;
   }
   .cat-card:hover { transform: translateY(-3px); border-color: var(--sky); }
   .cat-card.selected { border-color: var(--sky); }
-  .cat-cover { position: relative; aspect-ratio: 16 / 10; width: 100%; overflow: hidden; background: #091024; }
-  .cat-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.7s ease-in-out; pointer-events: none; }
+  @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+  .cat-cover {
+    position: relative; aspect-ratio: 16 / 10; width: 100%; overflow: hidden;
+    background: linear-gradient(110deg, #091024 30%, #13203E 50%, #091024 70%);
+    background-size: 200% 100%; animation: shimmer 1.6s linear infinite;
+  }
+  .cat-cover.ready { animation: none; background: #091024; }
+  .cat-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.65s ease-in-out; pointer-events: none; will-change: opacity; }
   .cat-slide.active { opacity: 1; pointer-events: auto; }
   .cat-cover img, .cat-cover video, .cat-cover svg.meta-svg { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
   .cat-card:hover .cat-cover img, .cat-card:hover .cat-cover svg.meta-svg { transform: scale(1.05); }
@@ -183,10 +192,16 @@
     background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
     overflow: hidden; display: flex; flex-direction: column;
     transition: transform 0.2s ease, border-color 0.2s ease;
+    contain: layout paint;
   }
   .work-tile:hover { transform: translateY(-2px); border-color: var(--sky); }
-  .work-media { position: relative; aspect-ratio: 4 / 3; width: 100%; overflow: hidden; background: #091024; }
-  .work-media img, .work-media video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+  .work-media {
+    position: relative; aspect-ratio: 4 / 3; width: 100%; overflow: hidden;
+    background: linear-gradient(110deg, #091024 30%, #13203E 50%, #091024 70%);
+    background-size: 200% 100%; animation: shimmer 1.6s linear infinite;
+  }
+  .work-media.ready { animation: none; background: #091024; }
+  .work-media img, .work-media video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease, opacity 0.25s ease; }
   .work-tile:hover .work-media img { transform: scale(1.05); }
   .work-play {
     position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
@@ -353,7 +368,7 @@
         <div class="arch-wrap">
           <div class="arch">
             <div class="arch-inner">
-              <img id="heroPhoto" src="hero-photo.png" alt="Nakibus Salehin" />
+              <img id="heroPhoto" src="hero-photo.png" alt="Nakibus Salehin" loading="eager" fetchpriority="high" decoding="async" />
             </div>
           </div>
         </div>
@@ -393,7 +408,7 @@
     </section>
   </main>
 
-  <footer id="footerText">© 2026 Nakibus Salehin. All rights reserved.</footer>
+  <footer id="footerText">© 2027 Nakibus Salehin. All rights reserved.</footer>
 
   <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Media preview">
     <div class="lb-top" id="lb-top">
@@ -470,6 +485,40 @@
     document.body.style.overflow = '';
   }
 
+  let slideTimers = [];
+  const CACHE_SITE_KEY = 'nakibus_live_cache_site_v1';
+  const CACHE_WORK_KEY = 'nakibus_live_cache_work_v1';
+  const POSTER_CACHE_PREFIX = 'nakibus_vp_v1:';
+  const videoQueue = [];
+  let activeVideoJobs = 0;
+  const MAX_VIDEO_JOBS = 1;
+  let videoObserver = null;
+
+  function markMediaReady(el) {
+    const box = el && el.closest ? el.closest('.work-media, .cat-cover') : null;
+    if (box) box.classList.add('ready');
+  }
+
+  function getCachedPoster(src) {
+    try { return src ? localStorage.getItem(POSTER_CACHE_PREFIX + src) : null; } catch (e) { return null; }
+  }
+  function setCachedPoster(src, dataUrl) {
+    try { if (src && dataUrl && dataUrl.length < 90000) localStorage.setItem(POSTER_CACHE_PREFIX + src, dataUrl); } catch (e) {}
+  }
+
+  function preloadAdjacent(idx) {
+    const len = DISPLAYED_ITEMS.length;
+    if (len < 2) return;
+    [idx - 1, idx + 1].forEach(raw => {
+      const it = DISPLAYED_ITEMS[(raw + len) % len];
+      if (it && it.type === 'img' && it.src) {
+        const img = new Image();
+        img.referrerPolicy = 'no-referrer';
+        img.src = it.src;
+      }
+    });
+  }
+
   function openLightbox(idx) {
     if (!DISPLAYED_ITEMS.length) return;
     lbIdx = (idx + DISPLAYED_ITEMS.length) % DISPLAYED_ITEMS.length;
@@ -482,35 +531,107 @@
     document.getElementById('lb-next').style.display = multi ? '' : 'none';
     document.getElementById('lb-mob-bar').style.visibility = multi ? 'visible' : 'hidden';
     if (item.type === 'vid') {
-      lbBody.innerHTML = '<video src="' + esc(item.src) + '" controls autoplay playsinline preload="metadata"></video>';
+      const poster = item.poster || getCachedPoster(item.src) || '';
+      const posterAttr = poster ? ' poster="' + esc(poster) + '"' : '';
+      lbBody.innerHTML = '<video src="' + esc(item.src) + '"' + posterAttr + ' controls autoplay playsinline preload="auto"></video>';
     } else {
-      lbBody.innerHTML = '<img src="' + esc(item.src) + '" alt="' + esc(item.sub || item.cat) + '" referrerpolicy="no-referrer">';
+      lbBody.innerHTML = '<img src="' + esc(item.src) + '" alt="' + esc(item.sub || item.cat) + '" referrerpolicy="no-referrer" decoding="async">';
     }
     lb.hidden = false;
     document.body.style.overflow = 'hidden';
+    preloadAdjacent(lbIdx);
   }
 
-  function captureVideoPoster(container) {
+  function processVideoQueue() {
+    while (activeVideoJobs < MAX_VIDEO_JOBS && videoQueue.length) {
+      const container = videoQueue.shift();
+      if (!container || !document.body.contains(container) || container.dataset.posterDone === '1') continue;
+      activeVideoJobs++;
+      extractVideoPoster(container, () => {
+        activeVideoJobs = Math.max(0, activeVideoJobs - 1);
+        setTimeout(processVideoQueue, 60);
+      });
+    }
+  }
+
+  function queueVideoPoster(container) {
+    if (!container || container.dataset.posterQueued === '1' || container.dataset.posterDone === '1') return;
     const src = container.dataset.videoSrc;
     const title = container.dataset.videoTitle || '';
     if (!src) return;
+    const presetPoster = container.dataset.videoPoster || getCachedPoster(src);
+    if (presetPoster) {
+      container.dataset.posterDone = '1';
+      container.innerHTML = '<img src="' + esc(presetPoster) + '" alt="' + esc(title) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.closest(\'.work-media,.cat-cover\')?.classList.add(\'ready\')">';
+      return;
+    }
+    container.dataset.posterQueued = '1';
+    videoQueue.push(container);
+    processVideoQueue();
+  }
+
+  function observeVideoPosters(root) {
+    const els = (root || document).querySelectorAll('.video-poster[data-video-src]');
+    if (!els.length) return;
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(queueVideoPoster);
+      return;
+    }
+    if (!videoObserver) {
+      videoObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            videoObserver.unobserve(entry.target);
+            queueVideoPoster(entry.target);
+          }
+        });
+      }, { rootMargin: '220px 0px' });
+    }
+    els.forEach(el => {
+      if (el.dataset.posterDone === '1') return;
+      const preset = el.dataset.videoPoster || getCachedPoster(el.dataset.videoSrc);
+      if (preset) {
+        queueVideoPoster(el);
+      } else {
+        videoObserver.observe(el);
+      }
+    });
+  }
+
+  function extractVideoPoster(container, onDone) {
+    const src = container.dataset.videoSrc;
+    const title = container.dataset.videoTitle || '';
+    if (!src) { onDone(); return; }
     const v = document.createElement('video');
-    v.muted = true; v.playsInline = true; v.preload = 'auto'; v.crossOrigin = 'anonymous';
-    let attempt = 0, done = false;
-    const cleanup = () => { v.pause(); v.removeAttribute('src'); v.load(); };
+    v.muted = true; v.playsInline = true; v.preload = 'metadata'; v.crossOrigin = 'anonymous';
+    let attempt = 0, done = false, settled = false;
+    const finish = () => { if (!settled) { settled = true; clearTimeout(timeoutId); onDone(); } };
+    const cleanup = () => { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} };
+    const showFallbackIcon = () => {
+      if (done) return;
+      done = true; container.dataset.posterDone = '1';
+      container.innerHTML = '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--sky);background:#0B132B">' + CAT_SVGS.video + '</div>';
+      markMediaReady(container);
+      cleanup();
+      finish();
+    };
     const showFallbackVideo = () => {
-      if (done) return; done = true;
+      if (done) return;
+      done = true; container.dataset.posterDone = '1';
       v.style.width = '100%'; v.style.height = '100%'; v.style.objectFit = 'cover';
       container.innerHTML = ''; container.appendChild(v);
+      markMediaReady(container);
+      finish();
     };
+    const timeoutId = setTimeout(() => { if (!done) showFallbackIcon(); }, 9000);
     v.addEventListener('loadeddata', () => {
       const dur = isFinite(v.duration) && v.duration > 0 ? v.duration : 8;
-      try { v.currentTime = Math.min(5, Math.max(1.5, dur * 0.25)); } catch (e) {}
+      try { v.currentTime = Math.min(4, Math.max(1.2, dur * 0.22)); } catch (e) {}
     });
     v.addEventListener('seeked', () => {
       if (done || !v.videoWidth || !v.videoHeight) return;
       try {
-        const w = Math.min(720, v.videoWidth);
+        const w = Math.min(420, v.videoWidth);
         const h = Math.round((v.videoHeight / v.videoWidth) * w);
         const canvas = document.createElement('canvas');
         canvas.width = w; canvas.height = h;
@@ -523,16 +644,33 @@
         for (let i = 0; i < data.length; i += step) { sum += (data[i] + data[i + 1] + data[i + 2]) / 3; samples++; }
         const avg = samples ? sum / samples : 255;
         if (avg < 16 && attempt < 2 && isFinite(v.duration) && v.duration > 3) {
-          attempt++; v.currentTime = Math.min(v.duration - 0.4, v.currentTime + Math.max(2, v.duration * 0.2)); return;
+          attempt++; v.currentTime = Math.min(v.duration - 0.4, v.currentTime + Math.max(1.8, v.duration * 0.2)); return;
         }
-        const url = canvas.toDataURL('image/jpeg', 0.85);
-        done = true;
-        container.innerHTML = '<img src="' + url + '" alt="' + esc(title) + '">';
+        const url = canvas.toDataURL('image/jpeg', 0.65);
+        setCachedPoster(src, url);
+        done = true; container.dataset.posterDone = '1';
+        container.innerHTML = '<img src="' + url + '" alt="' + esc(title) + '" decoding="async">';
+        markMediaReady(container);
         cleanup();
+        finish();
       } catch (err) { showFallbackVideo(); }
     });
-    v.addEventListener('error', () => { if (v.hasAttribute('crossorigin')) { v.removeAttribute('crossorigin'); v.src = src; v.load(); } });
+    v.addEventListener('error', () => {
+      if (v.hasAttribute('crossorigin')) { v.removeAttribute('crossorigin'); v.src = src; v.load(); }
+      else showFallbackIcon();
+    });
     v.src = src;
+  }
+
+  function hydrateSlide(slideEl) {
+    if (!slideEl) return;
+    const lazyImg = slideEl.querySelector('img[data-src]');
+    if (lazyImg) {
+      lazyImg.src = lazyImg.dataset.src;
+      lazyImg.removeAttribute('data-src');
+    }
+    const vp = slideEl.querySelector('.video-poster[data-video-src]');
+    if (vp) queueVideoPoster(vp);
   }
 
   function getAnalyticsNs() {
@@ -620,11 +758,14 @@
     }
 
     gridEl.innerHTML = DISPLAYED_ITEMS.map((it, idx) => {
+      const poster = it.type === 'vid' ? (it.poster || getCachedPoster(it.src) || '') : '';
       const media = it.type === 'vid'
-        ? '<div class="video-poster" style="width:100%;height:100%" data-video-src="' + esc(it.src) + '" data-video-title="' + esc(it.sub || it.cat) + '"></div><span class="work-play"><span class="work-play-dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></span></span>'
-        : '<img src="' + esc(it.src) + '" alt="' + esc(it.sub || it.cat) + '" loading="lazy" referrerpolicy="no-referrer">';
+        ? (poster
+            ? '<img src="' + esc(poster) + '" alt="' + esc(it.sub || it.cat) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.closest(\'.work-media\')?.classList.add(\'ready\')"><span class="work-play"><span class="work-play-dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></span></span>'
+            : '<div class="video-poster" style="width:100%;height:100%" data-video-src="' + esc(it.src) + '" data-video-title="' + esc(it.sub || it.cat) + '"></div><span class="work-play"><span class="work-play-dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></span></span>')
+        : '<img src="' + esc(it.src) + '" alt="' + esc(it.sub || it.cat) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.closest(\'.work-media\')?.classList.add(\'ready\')">';
       return '<button type="button" class="work-tile" data-lb-idx="' + idx + '">' +
-        '<div class="work-media">' + media + '</div>' +
+        '<div class="work-media' + (poster ? ' ready' : '') + '">' + media + '</div>' +
         '<div class="work-meta">' +
           '<div class="work-title">' + esc(it.sub || it.cat) + '</div>' +
           '<div class="work-sub">' + esc(it.cat) + (it.type === 'vid' ? ' · <span class="vid-lbl">Video</span>' : '') + '</div>' +
@@ -632,7 +773,7 @@
       '</button>';
     }).join('');
 
-    gridEl.querySelectorAll('.video-poster[data-video-src]').forEach(captureVideoPoster);
+    observeVideoPosters(gridEl);
 
     if (filtered.length > INITIAL_COUNT && activeSub === 'All') {
       moreWrap.hidden = false;
@@ -770,136 +911,202 @@
     setText('footerText', site.footerText);
   }
 
+  function renderFromData(site, work) {
+    applySiteCustomization(site);
+    slideTimers.forEach(t => clearInterval(t));
+    slideTimers = [];
+
+    SERVICES = (work.services || [])
+      .filter(sv => !sv.hidden)
+      .map(sv => ({
+        ...sv,
+        projects: (sv.projects || []).filter(p => !p.hidden)
+      }));
+
+    if (activeCat !== 'All' && !SERVICES.some(sv => sv.name === activeCat)) {
+      activeCat = 'All';
+      activeSub = 'All';
+    }
+
+    ALL_ITEMS = [];
+    const seenAll = new Set();
+    SERVICES.forEach(sv => {
+      (sv.projects || []).forEach(p => {
+        const hiddenSet = new Set(Array.isArray(p.hiddenMedia) ? p.hiddenMedia : []);
+        const posters = p.videoPosters && typeof p.videoPosters === 'object' ? p.videoPosters : {};
+        (p.images || []).filter(src => src && !hiddenSet.has(src)).forEach(src => {
+          if (seenAll.has(src)) return;
+          seenAll.add(src);
+          ALL_ITEMS.push({ type: 'img', src, cat: sv.name, sub: p.title || sv.name });
+        });
+        (p.videos || []).filter(src => src && !hiddenSet.has(src)).forEach(src => {
+          if (seenAll.has(src)) return;
+          seenAll.add(src);
+          ALL_ITEMS.push({ type: 'vid', src, poster: posters[src] || '', cat: sv.name, sub: p.title || sv.name });
+        });
+      });
+    });
+
+    const workGrid = document.getElementById('work-grid');
+    workGrid.innerHTML = SERVICES.map((sv, i) => {
+      const color = CAT_COLORS[i % CAT_COLORS.length];
+      const projects = sv.projects || [];
+
+      const perProjSlides = projects.map(p => {
+        const hiddenSet = new Set(Array.isArray(p.hiddenMedia) ? p.hiddenMedia : []);
+        const posters = p.videoPosters && typeof p.videoPosters === 'object' ? p.videoPosters : {};
+        const list = [];
+        (p.images || []).filter(src => src && !hiddenSet.has(src)).forEach(src => list.push({ type: 'img', src }));
+        (p.videos || []).filter(src => src && !hiddenSet.has(src)).forEach(src => list.push({ type: 'vid', src, poster: posters[src] || '' }));
+        return list;
+      });
+      const slides = [];
+      const seen = new Set();
+      const maxRound = perProjSlides.reduce((m, l) => Math.max(m, l.length), 0);
+      for (let r = 0; r < maxRound && slides.length < 10; r++) {
+        for (const list of perProjSlides) {
+          const item = list[r];
+          if (item && !seen.has(item.src)) {
+            seen.add(item.src);
+            slides.push(item);
+            if (slides.length >= 10) break;
+          }
+        }
+      }
+
+      const isMeta = /meta|market|ads?\b/i.test(sv.name || '');
+      const coverMarkup = slides.length
+        ? slides.map((s, idx) => {
+            const poster = s.type === 'vid' ? (s.poster || getCachedPoster(s.src) || '') : '';
+            let inner;
+            if (s.type === 'img') {
+              inner = idx === 0
+                ? '<img src="' + esc(s.src) + '" alt="' + esc(sv.name) + '" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onload="this.closest(\'.cat-cover\')?.classList.add(\'ready\')">'
+                : '<img data-src="' + esc(s.src) + '" alt="' + esc(sv.name) + '" decoding="async" referrerpolicy="no-referrer" onload="this.closest(\'.cat-cover\')?.classList.add(\'ready\')">';
+            } else if (poster) {
+              inner = idx === 0
+                ? '<img src="' + esc(poster) + '" alt="' + esc(sv.name) + '" loading="eager" decoding="async" referrerpolicy="no-referrer" onload="this.closest(\'.cat-cover\')?.classList.add(\'ready\')">'
+                : '<img data-src="' + esc(poster) + '" alt="' + esc(sv.name) + '" decoding="async" referrerpolicy="no-referrer" onload="this.closest(\'.cat-cover\')?.classList.add(\'ready\')">';
+            } else {
+              inner = '<div class="video-poster" style="width:100%;height:100%" data-video-src="' + esc(s.src) + '" data-video-title="' + esc(sv.name) + '"></div>';
+            }
+            return '<div class="cat-slide' + (idx === 0 ? ' active' : '') + '">' + inner + '</div>';
+          }).join('')
+        : isMeta
+          ? META_CARD_SVG
+          : '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:' + color + '">' + catIcon(sv.name) + '</div>';
+
+      const totalWorks = ALL_ITEMS.filter(it => it.cat === sv.name).length;
+      const countText = totalWorks ? totalWorks + (totalWorks === 1 ? ' work' : ' works') : 'Coming soon';
+
+      return '<button type="button" class="cat-card" style="--cat-color:' + color + '" data-cat-name="' + esc(sv.name) + '">' +
+        '<div class="cat-cover' + (!slides.length ? ' ready' : '') + '">' + coverMarkup + '<span class="cat-badge">' + catIcon(sv.name) + '</span></div>' +
+        '<div class="cat-body">' +
+          '<div class="cat-meta"><span class="cat-idx">0' + (i + 1) + '</span><span class="cat-count">' + esc(countText) + '</span></div>' +
+          '<h3>' + esc(sv.name) + '</h3>' +
+        '</div>' +
+      '</button>';
+    }).join('');
+
+    workGrid.querySelectorAll('.cat-slide.active .video-poster[data-video-src]').forEach(queueVideoPoster);
+    renderGallery();
+
+    const slideInterval = Number((site.theme && site.theme.slideIntervalMs) || 3200);
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceMotion) {
+      workGrid.querySelectorAll('.cat-card').forEach((card, cardIdx) => {
+        const slideEls = card.querySelectorAll('.cat-slide');
+        if (slideEls.length <= 1) return;
+        let cur = 0, paused = false;
+        card.addEventListener('mouseenter', () => { paused = true; });
+        card.addEventListener('mouseleave', () => { paused = false; });
+        const timer = setInterval(() => {
+          if (paused) return;
+          const next = (cur + 1) % slideEls.length;
+          hydrateSlide(slideEls[next]);
+          hydrateSlide(slideEls[(next + 1) % slideEls.length]);
+          slideEls[cur].classList.remove('active');
+          cur = next;
+          slideEls[cur].classList.add('active');
+        }, slideInterval + cardIdx * 450);
+        slideTimers.push(timer);
+      });
+    }
+
+    document.getElementById('stats-grid').innerHTML = (site.stats || []).map(s =>
+      '<div class="stat-card"><strong data-count="' + esc(s.number) + '" data-suffix="' + esc(s.suffix || '') + '">0' + esc(s.suffix || '') + '</strong><span>' + esc(s.label) + '</span></div>'
+    ).join('');
+    document.querySelectorAll('[data-count]').forEach(countUp);
+    const links = [
+      { href: site.whatsapp ? 'https://wa.me/' + site.whatsapp : '', text: 'WhatsApp', cls: 'wa' },
+      { href: site.email ? 'mailto:' + site.email : '', text: 'Email Me', cls: 'primary' },
+      { href: site.facebook, text: 'Facebook', cls: '' },
+      { href: site.instagram, text: 'Instagram', cls: '' }
+    ].filter(l => l.href && !l.href.endsWith('/') && !l.href.includes('YOUR_'));
+    document.getElementById('contact-links').innerHTML = links.map(l =>
+      '<a class="contact-btn ' + l.cls + '" href="' + esc(l.href) + '"' + (l.href.startsWith('http') ? ' target="_blank" rel="noopener"' : '') + '>' + esc(l.text) + '</a>'
+    ).join('');
+    if (site.email) {
+      document.getElementById('contact-email-note').textContent = site.email;
+    }
+  }
+
   async function init() {
     try {
       const isPreview = new URLSearchParams(location.search).has('preview');
-      let work = null, site = null;
       if (isPreview) {
+        let work = null, site = null;
         try {
           const ps = localStorage.getItem('nakibus_cms_preview_site');
           const pw = localStorage.getItem('nakibus_cms_preview_work');
           if (ps) site = JSON.parse(ps);
           if (pw) work = JSON.parse(pw);
         } catch (e) {}
-      }
-      if (!work || !site) {
-        const bust = '?v=' + Date.now();
-        const [fWork, fSite] = await Promise.all([
-          work ? Promise.resolve(work) : fetch('content/work.json' + bust, { cache: 'no-store' }).then(r => r.json()),
-          site ? Promise.resolve(site) : fetch('content/site.json' + bust, { cache: 'no-store' }).then(r => r.json())
-        ]);
-        work = fWork;
-        site = fSite;
-      }
-
-      applySiteCustomization(site);
-
-      SERVICES = (work.services || []).map(sv => ({ ...sv, projects: sv.projects || [] }));
-      ALL_ITEMS = [];
-      const seenAll = new Set();
-      SERVICES.forEach(sv => {
-        (sv.projects || []).forEach(p => {
-          (p.images || []).filter(Boolean).forEach(src => {
-            if (seenAll.has(src)) return;
-            seenAll.add(src);
-            ALL_ITEMS.push({ type: 'img', src, cat: sv.name, sub: p.title || sv.name });
-          });
-          (p.videos || []).filter(Boolean).forEach(src => {
-            if (seenAll.has(src)) return;
-            seenAll.add(src);
-            ALL_ITEMS.push({ type: 'vid', src, cat: sv.name, sub: p.title || sv.name });
-          });
-        });
-      });
-
-      const workGrid = document.getElementById('work-grid');
-      workGrid.innerHTML = SERVICES.map((sv, i) => {
-        const color = CAT_COLORS[i % CAT_COLORS.length];
-        const projects = sv.projects || [];
-
-        const perProjSlides = projects.map(p => {
-          const list = [];
-          (p.images || []).filter(Boolean).forEach(src => list.push({ type: 'img', src }));
-          (p.videos || []).filter(Boolean).forEach(src => list.push({ type: 'vid', src }));
-          return list;
-        });
-        const slides = [];
-        const seen = new Set();
-        const maxRound = perProjSlides.reduce((m, l) => Math.max(m, l.length), 0);
-        for (let r = 0; r < maxRound && slides.length < 10; r++) {
-          for (const list of perProjSlides) {
-            const item = list[r];
-            if (item && !seen.has(item.src)) {
-              seen.add(item.src);
-              slides.push(item);
-              if (slides.length >= 10) break;
-            }
-          }
+        if (!work || !site) {
+          const bust = '?v=' + Date.now();
+          const [fWork, fSite] = await Promise.all([
+            work ? Promise.resolve(work) : fetch('content/work.json' + bust, { cache: 'no-store' }).then(r => r.json()),
+            site ? Promise.resolve(site) : fetch('content/site.json' + bust, { cache: 'no-store' }).then(r => r.json())
+          ]);
+          work = fWork; site = fSite;
         }
-
-        const isMeta = /meta|market|ads?\b/i.test(sv.name || '');
-        const coverMarkup = slides.length
-          ? slides.map((s, idx) => {
-              const inner = s.type === 'img'
-                ? '<img src="' + esc(s.src) + '" alt="' + esc(sv.name) + '" referrerpolicy="no-referrer">'
-                : '<div class="video-poster" style="width:100%;height:100%" data-video-src="' + esc(s.src) + '" data-video-title="' + esc(sv.name) + '"></div>';
-              return '<div class="cat-slide' + (idx === 0 ? ' active' : '') + '">' + inner + '</div>';
-            }).join('')
-          : isMeta
-            ? META_CARD_SVG
-            : '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:' + color + '">' + catIcon(sv.name) + '</div>';
-
-        const totalWorks = ALL_ITEMS.filter(it => it.cat === sv.name).length;
-        const countText = totalWorks ? totalWorks + (totalWorks === 1 ? ' work' : ' works') : 'Coming soon';
-
-        return '<button type="button" class="cat-card" style="--cat-color:' + color + '" data-cat-name="' + esc(sv.name) + '">' +
-          '<div class="cat-cover">' + coverMarkup + '<span class="cat-badge">' + catIcon(sv.name) + '</span></div>' +
-          '<div class="cat-body">' +
-            '<div class="cat-meta"><span class="cat-idx">0' + (i + 1) + '</span><span class="cat-count">' + esc(countText) + '</span></div>' +
-            '<h3>' + esc(sv.name) + '</h3>' +
-          '</div>' +
-        '</button>';
-      }).join('');
-
-      workGrid.querySelectorAll('.video-poster[data-video-src]').forEach(captureVideoPoster);
-      renderGallery();
-
-      const slideInterval = Number((site.theme && site.theme.slideIntervalMs) || 3200);
-      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!reduceMotion) {
-        workGrid.querySelectorAll('.cat-card').forEach((card, cardIdx) => {
-          const slideEls = card.querySelectorAll('.cat-slide');
-          if (slideEls.length <= 1) return;
-          let cur = 0, paused = false;
-          card.addEventListener('mouseenter', () => { paused = true; });
-          card.addEventListener('mouseleave', () => { paused = false; });
-          setInterval(() => {
-            if (paused) return;
-            slideEls[cur].classList.remove('active');
-            cur = (cur + 1) % slideEls.length;
-            slideEls[cur].classList.add('active');
-          }, slideInterval + cardIdx * 450);
-        });
+        renderFromData(site, work);
+        return;
       }
 
-      document.getElementById('stats-grid').innerHTML = (site.stats || []).map(s =>
-        '<div class="stat-card"><strong data-count="' + esc(s.number) + '" data-suffix="' + esc(s.suffix || '') + '">0' + esc(s.suffix || '') + '</strong><span>' + esc(s.label) + '</span></div>'
-      ).join('');
-      document.querySelectorAll('[data-count]').forEach(countUp);
-      const links = [
-        { href: site.whatsapp ? 'https://wa.me/' + site.whatsapp : '', text: 'WhatsApp', cls: 'wa' },
-        { href: site.email ? 'mailto:' + site.email : '', text: 'Email Me', cls: 'primary' },
-        { href: site.facebook, text: 'Facebook', cls: '' },
-        { href: site.instagram, text: 'Instagram', cls: '' }
-      ].filter(l => l.href && !l.href.endsWith('/') && !l.href.includes('YOUR_'));
-      document.getElementById('contact-links').innerHTML = links.map(l =>
-        '<a class="contact-btn ' + l.cls + '" href="' + esc(l.href) + '"' + (l.href.startsWith('http') ? ' target="_blank" rel="noopener"' : '') + '>' + esc(l.text) + '</a>'
-      ).join('');
-      if (site.email) {
-        document.getElementById('contact-email-note').textContent = site.email;
+      let renderedFromCache = false;
+      let prevSig = '';
+      try {
+        const cs = localStorage.getItem(CACHE_SITE_KEY);
+        const cw = localStorage.getItem(CACHE_WORK_KEY);
+        if (cs && cw) {
+          const parsedSite = JSON.parse(cs);
+          const parsedWork = JSON.parse(cw);
+          prevSig = cs + '|' + cw;
+          renderFromData(parsedSite, parsedWork);
+          renderedFromCache = true;
+        }
+      } catch (e) {}
+
+      const bust = '?v=' + Date.now();
+      const [fWork, fSite] = await Promise.all([
+        fetch('content/work.json' + bust, { cache: 'no-store' }).then(r => r.json()),
+        fetch('content/site.json' + bust, { cache: 'no-store' }).then(r => r.json())
+      ]);
+      const freshSiteStr = JSON.stringify(fSite);
+      const freshWorkStr = JSON.stringify(fWork);
+      const freshSig = freshSiteStr + '|' + freshWorkStr;
+      try {
+        localStorage.setItem(CACHE_SITE_KEY, freshSiteStr);
+        localStorage.setItem(CACHE_WORK_KEY, freshWorkStr);
+      } catch (e) {}
+      if (!renderedFromCache || freshSig !== prevSig) {
+        renderFromData(fSite, fWork);
       }
     } catch (err) {
-      document.getElementById('work-grid').innerHTML = '<p style="color:var(--muted)">Load site via web server to view content/work.json.</p>';
+      if (!SERVICES.length) {
+        document.getElementById('work-grid').innerHTML = '<p style="color:var(--muted)">Load site via web server to view content/work.json.</p>';
+      }
     }
   }
   trackSiteVisit();
