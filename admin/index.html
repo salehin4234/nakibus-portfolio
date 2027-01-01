@@ -275,8 +275,8 @@
         <div class="field"><label for="suBranch">Branch</label><input class="input" id="suBranch" value="patch-2" required /></div>
       </div>
       <div class="field">
-        <label for="suToken">GitHub Token (github_pat_...)</label>
-        <input class="input" id="suToken" type="password" placeholder="Paste github_pat_..." autocomplete="off" required />
+        <label for="suToken">GitHub Token (ghp_... or github_pat_...)</label>
+        <input class="input" id="suToken" type="password" placeholder="Paste ghp_... or github_pat_..." autocomplete="off" required />
       </div>
       <div class="grid-2">
         <div class="field">
@@ -1129,7 +1129,7 @@
 
   async function verifyRepoWriteAccess(c) {
     const repoInfo = await ghRequest('/repos/' + encodeURIComponent(c.owner) + '/' + encodeURIComponent(c.repo), c.token);
-    if (!repoInfo.permissions || !repoInfo.permissions.push) {
+    if (repoInfo && repoInfo.permissions && repoInfo.permissions.push === false) {
       throw new Error('This token does not have Read & Write permission for ' + c.owner + '/' + c.repo + '.');
     }
   }
@@ -1174,11 +1174,12 @@
     activeCreds = null;
     document.getElementById('adminWorkspace').classList.add('hidden');
     document.getElementById('authGate').classList.remove('hidden');
-    const hasVault = Boolean(localStorage.getItem(VAULT_KEY));
+    let hasVault = false;
+    try { hasVault = Boolean(localStorage.getItem(VAULT_KEY)); } catch (e) {}
     document.getElementById('unlockForm').classList.toggle('hidden', !hasVault);
     document.getElementById('setupForm').classList.toggle('hidden', hasVault);
     document.getElementById('unlockPass').value = '';
-    const isDev = location.hostname === 'localhost' || location.hostname.endsWith('.run.app');
+    const isDev = location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.hostname.endsWith('.run.app');
     document.getElementById('demoPreviewBtn').classList.toggle('hidden', !isDev);
   }
 
@@ -1269,6 +1270,9 @@
     btn.disabled = true;
     showBanner('setupMsg', 'Verifying GitHub token and encrypting access...');
     try {
+      if (!window.crypto || !crypto.subtle) {
+        throw new Error('Secure encryption requires HTTPS (open your site with https:// or localhost).');
+      }
       const creds = { owner, repo, branch, token };
       await verifyRepoWriteAccess(creds);
       const vault = await encryptVault(creds, p1);
