@@ -87,15 +87,11 @@
             "/uploads/1797696708351-1000126553.mp4",
             "/uploads/1797697252925-1000126533.mp4",
             "/uploads/1797731602452-1000135305.mp4",
-            "/uploads/1797733534707-1000135306.mp4",
-            "/uploads/1798814236545-1000137368.mp4"
+            "/uploads/1797733534707-1000135306.mp4"
           ],
-          "hiddenMedia": [
-            "/uploads/1798814236545-1000137368.mp4"
-          ],
+          "hiddenMedia": [],
           "imageThumbs": {},
           "videoPosters": {
-            "/uploads/1798814236545-1000137368.mp4": "/uploads/1798814236545-1000137368-poster.jpg",
             "/uploads/1797696708351-1000126553.mp4": "/uploads/thumbs/1797696708351-1000126553-myd3mbfh-poster.jpg",
             "/uploads/1797697252925-1000126533.mp4": "/uploads/thumbs/1797697252925-1000126533-myd3mn7n-poster.jpg",
             "/uploads/1797731602452-1000135305.mp4": "/uploads/thumbs/1797731602452-1000135305-myd3mvvv-poster.jpg",
