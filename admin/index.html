@@ -1,30 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>
-  if (/(recovery|invite|confirmation)_token/.test(location.hash)) {
-    location.replace('/admin/' + location.hash);
-  }
-</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Nakibus Salehin | Creative Designer, Video Editor & Meta Marketer</title>
-<meta name="description" content="I help brands stand out with graphics design, video editing, Bangla voice over, and Meta marketing that brings real results." />
+<meta name="robots" content="noindex" />
+<title>Portfolio Admin — Nakibus Salehin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="preconnect" href="https://nakibus-portfolio.pages.dev" crossorigin />
-<link rel="dns-prefetch" href="https://nakibus-portfolio.pages.dev" />
-<script>
-  try {
-    if (!/[?&]preview(=|&|$)/.test(location.search)) {
-      var __b = '?v=' + Date.now();
-      window.__PREFETCH_WORK = fetch('content/work.json' + __b, { cache: 'no-store' }).then(function(r){ return r.json(); }).catch(function(){ return null; });
-      window.__PREFETCH_SITE = fetch('content/site.json' + __b, { cache: 'no-store' }).then(function(r){ return r.json(); }).catch(function(){ return null; });
-    }
-  } catch (e) {}
-</script>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-<noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root {
     --bg: #070B19;
@@ -35,1147 +18,1814 @@
     --border: #1D2B4C;
     --accent: #2563EB;
     --sky: #38BDF8;
-    --font-display: 'Outfit', sans-serif;
-    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --green: #16A34A;
+    --red: #EF4444;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
   body {
-    font-family: var(--font-body);
-    background: radial-gradient(65% 45% at 86% 6%, rgba(37, 99, 235, 0.14), transparent 70%), var(--bg);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background: radial-gradient(60% 45% at 85% 8%, rgba(37, 99, 235, 0.16), transparent 70%), var(--bg);
     color: var(--text);
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    line-height: 1.5;
   }
-  a { color: inherit; text-decoration: none; }
-  img { display: block; max-width: 100%; }
-  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3, .font-display { font-family: 'Outfit', system-ui, sans-serif; }
+  button, input, textarea, select { font: inherit; color: inherit; }
 
-  header {
-    position: sticky; top: 0; z-index: 50;
-    background: rgba(7, 11, 25, 0.88);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
+  /* Password Auth Gate */
+  .auth-wrap {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
   }
-  .nav-inner { height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-  .brand {
-    display: inline-flex; align-items: center; gap: 12px;
-    font-family: var(--font-display); font-weight: 600; font-size: 1.2rem;
-    white-space: nowrap; flex-shrink: 0;
+  .auth-card {
+    width: 100%; max-width: 480px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 18px; padding: 28px;
+    box-shadow: 0 28px 60px rgba(3, 7, 18, 0.6);
+    display: flex; flex-direction: column; gap: 18px;
   }
-  .brand-mark {
-    width: 40px; height: 40px; border-radius: 8px;
-    background: #0B1226; border: 1px solid rgba(56, 189, 248, 0.25);
-    display: inline-flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
-  }
-  .brand-mark img { width: 100%; height: 100%; object-fit: contain; transform: scale(1.55); }
-  .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
-  .nav-links a { font-size: 0.94rem; font-weight: 500; color: var(--muted); transition: color 0.15s; white-space: nowrap; }
-  .nav-links a:hover { color: var(--text); }
-  .nav-cta {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 9px 18px; border-radius: 8px; background: var(--accent); color: #fff;
-    font-size: 0.875rem; font-weight: 600; white-space: nowrap; flex-shrink: 0; transition: opacity 0.15s;
-  }
-  .nav-cta:hover { opacity: 0.9; }
-  .menu-btn {
-    display: none; background: transparent; border: 1px solid var(--border);
-    color: var(--text); padding: 8px 12px; border-radius: 8px; font: inherit; cursor: pointer;
-  }
-  .mobile-nav { display: none; border-top: 1px solid var(--border); padding: 14px 24px; background: var(--bg); }
-  .mobile-nav.open { display: flex; flex-direction: column; gap: 12px; }
-
-  /* Hero */
-  .hero { padding: 64px 0 64px; }
-  .hero-grid { display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 44px; align-items: center; }
-  .kicker { font-size: 0.88rem; font-weight: 600; letter-spacing: 0.02em; color: var(--sky); margin-bottom: 16px; }
-  .hero h1 {
-    font-family: var(--font-display); font-size: clamp(2.2rem, 4.3vw, 3.4rem);
-    line-height: 1.12; letter-spacing: -0.015em; font-weight: 600; text-wrap: balance; margin-bottom: 20px;
-  }
-  .hero p { font-size: 1.06rem; line-height: 1.7; color: var(--muted); max-width: 54ch; margin-bottom: 28px; }
-  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
-  .btn-primary {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 13px 24px; border-radius: 8px; background: var(--accent); color: #fff;
-    font-weight: 600; font-size: 0.9rem; transition: opacity 0.15s;
-    box-shadow: 0 10px 26px rgba(37, 99, 235, 0.25);
-  }
-  .btn-primary:hover { opacity: 0.9; }
-  .btn-outline {
-    padding: 12px 24px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border);
-    font-weight: 600; font-size: 0.9rem; transition: border-color 0.15s;
-  }
-  .btn-outline:hover { border-color: var(--sky); }
-
-  .arch-wrap { display: flex; justify-content: flex-end; }
-  .arch {
-    width: min(296px, 100%);
-    border-radius: 160px 160px 24px 24px;
-    background: linear-gradient(160deg, #1E3A8A 0%, #0F2359 52%, #09122B 100%);
-    border: 1px solid rgba(56, 189, 248, 0.24);
-    display: flex; align-items: center; justify-content: center; padding: 14px;
-    box-shadow: 0 24px 52px rgba(3, 7, 18, 0.6);
-    transition: transform 0.3s ease;
-  }
-  .arch:hover { transform: translateY(-4px); }
-  .arch-inner {
-    width: 100%; aspect-ratio: 1 / 1; border-radius: 999px;
-    background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(56, 189, 248, 0.24);
-    overflow: hidden; display: flex; align-items: center; justify-content: center;
-  }
-  .arch-inner img { width: 100%; height: 100%; object-fit: contain; transform: scale(1.08) translateY(2%); transition: transform 0.5s ease; }
-  .arch:hover .arch-inner img { transform: scale(1.11) translateY(2%); }
-
-  /* Sections */
-  section { padding: 72px 0; border-top: 1px solid var(--border); }
-  .sec-head { margin-bottom: 36px; }
-  .sec-head h2 { font-family: var(--font-display); font-size: clamp(1.85rem, 3vw, 2.35rem); font-weight: 600; letter-spacing: -0.01em; margin-bottom: 8px; }
-  .sec-head p { color: var(--muted); font-size: 0.98rem; }
-
-  /* Selected Work 4 category quick cards */
-  .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 32px; }
-  .cat-card {
-    text-align: left; font: inherit; color: var(--text); cursor: pointer;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-    overflow: hidden; display: flex; flex-direction: column;
-    transition: transform 0.2s ease, border-color 0.2s ease;
-    contain: layout paint;
-  }
-  .cat-card:hover { transform: translateY(-3px); border-color: var(--sky); }
-  .cat-card.selected { border-color: var(--sky); }
-  @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
-  .cat-cover {
-    position: relative; aspect-ratio: 16 / 10; width: 100%; overflow: hidden;
-    background: linear-gradient(110deg, #091024 30%, #13203E 50%, #091024 70%);
-    background-size: 200% 100%; animation: shimmer 1.6s linear infinite;
-  }
-  .cat-cover.ready { animation: none; background: #091024; }
-  .cat-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.65s ease-in-out; pointer-events: none; will-change: opacity; }
-  .cat-slide.active { opacity: 1; pointer-events: auto; }
-  .cat-cover img, .cat-cover video, .cat-cover svg.meta-svg { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
-  .cat-card:hover .cat-cover img, .cat-card:hover .cat-cover svg.meta-svg { transform: scale(1.05); }
-  .cat-cover::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
-    background: linear-gradient(to top, rgba(7, 11, 25, 0.9) 0%, rgba(7, 11, 25, 0.25) 50%, transparent 100%);
-  }
-  .cat-badge {
-    position: absolute; top: 10px; left: 10px; z-index: 2;
-    width: 30px; height: 30px; border-radius: 8px;
-    display: inline-flex; align-items: center; justify-content: center;
-    color: #fff; background: var(--cat-color, var(--accent));
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
-  }
-  .cat-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
-  .cat-meta { display: flex; align-items: center; justify-content: space-between; font-size: 0.74rem; gap: 8px; }
-  .cat-idx { font-family: 'JetBrains Mono', monospace; font-weight: 600; color: var(--sky); }
-  .cat-count { color: var(--muted); font-weight: 500; white-space: nowrap; }
-  .cat-card h3 { font-family: var(--font-display); font-size: 1.08rem; font-weight: 600; letter-spacing: -0.01em; transition: color 0.15s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .cat-card:hover h3 { color: var(--sky); }
-
-  /* Filter Toolbar + Dense Gallery */
-  .gallery-toolbar { padding-top: 24px; border-top: 1px solid var(--border); scroll-margin-top: 90px; display: flex; flex-direction: column; gap: 14px; margin-bottom: 22px; }
-  .toolbar-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
-  .filter-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .filter-btn {
-    display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px;
-    border: 1px solid var(--border); background: var(--surface); color: #D7E2F8;
-    font: inherit; font-size: 0.84rem; font-weight: 500; cursor: pointer; white-space: nowrap;
-    transition: border-color 0.15s, background 0.15s, color 0.15s;
-  }
-  .filter-btn:hover { border-color: var(--sky); }
-  .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .filter-btn .cnt { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; opacity: 0.78; }
-  .sub-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .sub-btn {
-    padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); background: transparent;
-    color: var(--muted); font: inherit; font-size: 0.78rem; font-weight: 500; cursor: pointer;
-    white-space: nowrap; transition: border-color 0.15s, color 0.15s, background 0.15s;
-  }
-  .sub-btn:hover { color: var(--text); }
-  .sub-btn.active { border-color: var(--sky); background: rgba(56, 189, 248, 0.14); color: var(--sky); }
-  .gallery-count { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
-
-  .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-  .work-tile {
-    text-align: left; font: inherit; color: var(--text); cursor: pointer; padding: 0;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-    overflow: hidden; display: flex; flex-direction: column;
-    transition: transform 0.2s ease, border-color 0.2s ease;
-    contain: layout paint;
-  }
-  .work-tile:hover { transform: translateY(-2px); border-color: var(--sky); }
-  .work-media {
-    position: relative; aspect-ratio: 4 / 3; width: 100%; overflow: hidden;
-    background: linear-gradient(110deg, #091024 30%, #13203E 50%, #091024 70%);
-    background-size: 200% 100%; animation: shimmer 1.6s linear infinite;
-  }
-  .work-media.ready { animation: none; background: #091024; }
-  .work-media img, .work-media video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease, opacity 0.25s ease; }
-  .work-tile:hover .work-media img { transform: scale(1.05); }
-  .work-play {
-    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    background: rgba(7, 11, 25, 0.26); pointer-events: none; transition: background 0.2s;
-  }
-  .work-tile:hover .work-play { background: rgba(7, 11, 25, 0.12); }
-  .work-play-dot {
-    width: 40px; height: 40px; border-radius: 999px; background: var(--accent); color: #fff;
-    display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-  }
-  .work-meta { padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .work-title { font-size: 0.82rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 0.15s; }
-  .work-tile:hover .work-title { color: var(--sky); }
-  .work-sub { font-size: 0.72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .work-sub .vid-lbl { color: var(--sky); }
-  .gallery-empty {
-    grid-column: 1 / -1; text-align: center; padding: 40px 24px; border-radius: 14px;
-    background: var(--surface); border: 1px solid var(--border);
-  }
-  .gallery-empty h3 { font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 8px; }
-  .gallery-empty p { color: var(--muted); font-size: 0.9rem; max-width: 46ch; margin: 0 auto 18px; }
-  .more-wrap { display: flex; justify-content: center; margin-top: 26px; }
-  .more-btn {
-    padding: 12px 24px; border-radius: 8px; border: 1px solid var(--border);
-    background: var(--surface); color: var(--text); font: inherit; font-size: 0.88rem;
-    font-weight: 600; cursor: pointer; transition: border-color 0.15s;
-  }
-  .more-btn:hover { border-color: var(--sky); }
-
-  /* Stats */
-  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .stat-card {
-    text-align: center; padding: 32px 24px; border-radius: 14px;
-    background: var(--surface); border: 1px solid var(--border);
-  }
-  .stat-card strong {
-    display: block; font-family: var(--font-display); font-size: 2.6rem; font-weight: 600;
-    color: var(--text); font-variant-numeric: tabular-nums; line-height: 1.15; margin-bottom: 6px;
-  }
-  .stat-card span { color: var(--muted); font-size: 0.9rem; font-weight: 500; }
-
-  /* Contact */
-  .contact-box {
-    max-width: 760px; margin: 0 auto; text-align: center;
-    padding: 48px 32px; border-radius: 18px;
-    background: var(--surface); border: 1px solid var(--border);
-    box-shadow: 0 24px 48px rgba(3, 7, 18, 0.35);
-  }
-  .contact-box h2 { font-family: var(--font-display); font-size: clamp(1.85rem, 3vw, 2.3rem); font-weight: 600; margin-bottom: 12px; }
-  .contact-box p { color: var(--muted); max-width: 50ch; margin: 0 auto 28px; }
-  .contact-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 18px; }
-  .contact-btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 12px 22px; border-radius: 8px; font-size: 0.9rem; font-weight: 600;
-    background: var(--elevated); color: #fff; border: 1px solid var(--border); transition: opacity 0.15s, border-color 0.15s;
-  }
-  .contact-btn.wa { background: #16A34A; border-color: #16A34A; }
-  .contact-btn.primary { background: var(--accent); border-color: var(--accent); }
-  .contact-btn:hover { border-color: var(--sky); opacity: 0.92; }
-  .contact-email-note { font-size: 0.85rem; color: var(--muted); }
-
-  footer { text-align: center; padding: 30px 24px; color: var(--muted); font-size: 0.86rem; border-top: 1px solid var(--border); }
-
-  /* Fullscreen Prev/Next Lightbox */
-  .lightbox[hidden] { display: none; }
-  .lightbox {
-    position: fixed; inset: 0; z-index: 300;
-    background: rgba(4, 7, 17, 0.96); backdrop-filter: blur(10px);
-    display: flex; flex-direction: column; color: var(--text);
-  }
-  .lb-top {
-    display: flex; align-items: center; justify-content: space-between; gap: 14px;
-    padding: 12px 20px; border-bottom: 1px solid rgba(30, 46, 82, 0.85);
-    background: rgba(7, 11, 25, 0.9); flex-shrink: 0;
-  }
-  .lb-info { min-width: 0; flex: 1; }
-  .lb-title { font-family: var(--font-display); font-size: 1rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .lb-meta { font-size: 0.76rem; color: var(--muted); display: flex; align-items: center; gap: 6px; }
-  .lb-meta .sky { color: var(--sky); font-weight: 500; }
-  .lb-meta .mono { font-family: 'JetBrains Mono', monospace; }
-  .lb-close {
-    width: 42px; height: 42px; border-radius: 8px; border: 1px solid #24365E;
-    background: #111B36; color: var(--text); cursor: pointer; font-size: 1.1rem;
+  .auth-head { display: flex; align-items: center; gap: 12px; }
+  .auth-icon {
+    width: 44px; height: 44px; border-radius: 12px; background: rgba(37, 99, 235, 0.18);
+    border: 1px solid rgba(56, 189, 248, 0.35); color: var(--sky);
     display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
-  .lb-close:hover { border-color: var(--sky); }
-  .lb-stage {
-    position: relative; flex: 1; min-height: 0;
-    display: flex; align-items: center; justify-content: center; padding: 16px 64px;
-  }
-  .lb-stage img, .lb-stage video {
-    max-width: 100%; max-height: 78vh; border-radius: 12px; object-fit: contain;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-  }
-  .lb-stage video { background: #000; border: 1px solid #1E2E52; }
-  .lb-nav {
-    position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
-    width: 46px; height: 46px; border-radius: 999px; border: 1px solid #2A3F6E;
-    background: rgba(11, 18, 36, 0.92); color: var(--text); cursor: pointer; font-size: 1.5rem;
-    display: inline-flex; align-items: center; justify-content: center; line-height: 1;
-  }
-  .lb-nav:hover { border-color: var(--sky); background: #131E3A; }
-  .lb-prev { left: 14px; }
-  .lb-next { right: 14px; }
-  .lb-mob-bar { display: none; padding: 10px 16px; border-top: 1px solid rgba(30, 46, 82, 0.85); background: rgba(7, 11, 25, 0.92); align-items: center; gap: 10px; }
-  .lb-mob-btn {
-    flex: 1; height: 42px; border-radius: 8px; border: 1px solid #24365E;
-    background: #111B36; color: var(--text); font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer;
-  }
+  .auth-head h1 { font-size: 1.35rem; font-weight: 700; }
+  .auth-head p { font-size: 0.84rem; color: var(--muted); }
 
-  @media (max-width: 980px) {
-    .cat-grid { grid-template-columns: repeat(2, 1fr); }
-    .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(7, 11, 25, 0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
   }
-  @media (max-width: 820px) {
-    .hero-grid, .stats-grid { grid-template-columns: 1fr; }
-    .arch-wrap { justify-content: center; }
-    .nav-links, .nav-cta { display: none; }
-    .menu-btn { display: inline-flex; }
+  .topbar-inner {
+    max-width: 1200px; margin: 0 auto; padding: 12px 20px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
   }
-  @media (max-width: 640px) {
-    .cat-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .lb-stage { padding: 14px; }
-    .lb-nav { display: none; }
-    .lb-mob-bar { display: flex; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
+  .badge-dot { width: 10px; height: 10px; border-radius: 999px; background: var(--sky); }
+  .badge-status {
+    font-size: 0.78rem; padding: 4px 10px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+  }
+  .badge-status.ok { border-color: rgba(22, 163, 74, 0.5); color: #86EFAC; background: rgba(22, 163, 74, 0.12); }
+  .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 9px 15px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; text-decoration: none; transition: border-color 0.15s, opacity 0.15s;
+    white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--sky); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-danger { color: #FCA5A5; border-color: rgba(239, 68, 68, 0.35); }
+  .btn-danger:hover { border-color: var(--red); background: rgba(239, 68, 68, 0.12); }
+  .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+  .btn-block { width: 100%; padding: 11px 16px; }
+
+  .shell {
+    max-width: 1200px; margin: 0 auto; padding: 24px 20px 64px;
+    display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: start;
+  }
+  .sidebar {
+    position: sticky; top: 82px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 10px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .tab-btn {
+    width: 100%; text-align: left; padding: 10px 12px; border-radius: 9px;
+    border: 1px solid transparent; background: transparent; color: var(--muted);
+    font-size: 0.88rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+  .tab-btn.active { background: var(--elevated); border-color: rgba(56, 189, 248, 0.35); color: var(--text); }
+  .tab-btn span.tag { font-size: 0.72rem; color: var(--sky); font-family: 'JetBrains Mono', monospace; }
+  .stat-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .stat-kpi {
+    background: var(--elevated); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .stat-kpi span { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+  .stat-kpi strong { font-family: 'Outfit', sans-serif; font-size: 1.85rem; color: var(--text); line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .bar-chart { display: flex; flex-direction: column; gap: 8px; }
+  .bar-row { display: grid; grid-template-columns: 96px 1fr 48px; gap: 10px; align-items: center; font-size: 0.82rem; }
+  .bar-track { height: 10px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--sky)); min-width: 2px; transition: width 0.35s ease; }
+  @media (max-width: 720px) { .stat-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .main { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 22px; display: flex; flex-direction: column; gap: 16px;
+  }
+  .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+  .card-head h2 { font-size: 1.25rem; font-weight: 600; }
+  .card-head p { font-size: 0.85rem; color: var(--muted); }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+  .input, textarea, select {
+    width: 100%; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 9px; padding: 9px 12px; font-size: 0.88rem; color: var(--text);
+  }
+  .input:focus, textarea:focus, select:focus { outline: none; border-color: var(--sky); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .item-box {
+    background: var(--elevated); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .item-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .thumb-preview {
+    width: 64px; height: 64px; border-radius: 10px; object-fit: contain;
+    background: #091024; border: 1px solid var(--border); flex-shrink: 0;
+  }
+  .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+  .media-tile {
+    position: relative; aspect-ratio: 4/3; border-radius: 8px; overflow: hidden;
+    border: 1px solid var(--border); background: #091024;
+  }
+  .media-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .media-del {
+    position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; border-radius: 6px;
+    border: none; background: rgba(7, 11, 25, 0.88); color: #FCA5A5; cursor: pointer;
+    font-size: 0.78rem; font-weight: 700; display: flex; align-items: center; justify-content: center;
+  }
+  .media-del:hover { background: var(--red); color: #fff; }
+  .media-hide {
+    position: absolute; top: 4px; left: 4px; height: 24px; padding: 0 7px; border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(7, 11, 25, 0.88); color: #FDE68A;
+    cursor: pointer; font-size: 0.68rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .media-hide:hover { border-color: #F59E0B; background: rgba(245, 158, 11, 0.28); }
+  .media-tile.is-hidden { border-color: rgba(245, 158, 11, 0.55); border-style: dashed; }
+  .media-tile.is-hidden img { opacity: 0.35; filter: grayscale(0.8); }
+  .video-chip {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding: 8px 12px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border);
+    font-size: 0.8rem;
+  }
+  .video-chip.is-hidden { border-color: rgba(245, 158, 11, 0.5); border-style: dashed; opacity: 0.78; }
+  .video-chip span.vid-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); flex: 1; min-width: 120px; }
+  .item-box.is-hidden-box, .sub-box.is-hidden-box { border-color: rgba(245, 158, 11, 0.55) !important; border-style: dashed !important; opacity: 0.86; }
+  .hidden-badge {
+    font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border-radius: 5px;
+    background: rgba(245, 158, 11, 0.2); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.45);
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .poster-badge {
+    font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border-radius: 5px;
+    background: rgba(56, 189, 248, 0.16); color: #7DD3FC; border: 1px solid rgba(56, 189, 248, 0.4);
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .btn-hide { color: #FDE68A; border-color: rgba(245, 158, 11, 0.4); }
+  .btn-hide:hover { border-color: #F59E0B; background: rgba(245, 158, 11, 0.14); }
+  .btn-show { color: #86EFAC; border-color: rgba(22, 163, 74, 0.45); background: rgba(22, 163, 74, 0.12); }
+  .btn-show:hover { border-color: var(--green); }
+  .hidden-summary {
+    padding: 10px 14px; border-radius: 10px;
+    background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.35);
+    color: #FDE68A; font-size: 0.82rem; font-weight: 500;
+  }
+  .upload-state {
+    font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border-radius: 5px;
+    white-space: nowrap; flex-shrink: 0; letter-spacing: 0.01em;
+  }
+  .upload-state.pending { background: rgba(245, 158, 11, 0.22); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.45); }
+  .upload-state.saved { background: rgba(22, 163, 74, 0.18); color: #86EFAC; border: 1px solid rgba(22, 163, 74, 0.45); }
+  .media-tile .upload-state { position: absolute; left: 4px; bottom: 4px; background: rgba(7, 11, 25, 0.88); }
+  .media-tile .hidden-badge { position: absolute; right: 4px; bottom: 4px; background: rgba(7, 11, 25, 0.9); }
+  .perm-note {
+    padding: 12px 14px; border-radius: 10px;
+    background: rgba(22, 163, 74, 0.1); border: 1px solid rgba(22, 163, 74, 0.35);
+    color: #DCFCE7; font-size: 0.82rem; line-height: 1.5;
+  }
+  .pending-bar {
+    padding: 10px 14px; border-radius: 10px;
+    background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45);
+    color: #FDE68A; font-size: 0.83rem; font-weight: 600;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .status-banner {
+    padding: 12px 16px; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(37, 99, 235, 0.14); font-size: 0.86rem; display: none;
+  }
+  .status-banner.show { display: block; }
+  .status-banner.err { border-color: rgba(239, 68, 68, 0.5); background: rgba(239, 68, 68, 0.14); color: #FECACA; }
+  .status-banner.ok { border-color: rgba(22, 163, 74, 0.5); background: rgba(22, 163, 74, 0.14); color: #BBF7D0; }
+  .color-row { display: flex; align-items: center; gap: 8px; }
+  .color-row input[type="color"] { width: 42px; height: 36px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); padding: 2px; cursor: pointer; }
+  details.guide { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; font-size: 0.82rem; color: var(--muted); }
+  details.guide summary { cursor: pointer; font-weight: 600; color: var(--sky); }
+  details.guide ol { padding-left: 18px; margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+  .upload-lbl { position: relative; overflow: hidden; cursor: pointer; }
+  .upload-lbl input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .text-link { background: none; border: 0; color: var(--muted); font-size: 0.8rem; text-decoration: underline; cursor: pointer; padding: 2px 0; }
+  .text-link:hover { color: var(--sky); }
+  .hidden { display: none !important; }
+  @media (max-width: 860px) {
+    .shell { grid-template-columns: 1fr; }
+    .sidebar { position: static; flex-direction: row; overflow-x: auto; }
+    .tab-btn { width: auto; white-space: nowrap; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
-  <header>
-    <div class="wrap nav-inner">
-      <a href="#" class="brand">
-        <span class="brand-mark" id="brandLogoWrap"><img id="brandLogo" src="logo.png" alt="" onerror="this.parentElement.style.display='none'" /></span>
-        <span id="brandName">Nakibus Salehin</span>
-      </a>
-      <ul class="nav-links">
-        <li><a href="#work" id="navWork">Work</a></li>
-        <li><a href="#stats" id="navStats">Stats</a></li>
-        <li><a href="#contact" id="navContact">Contact</a></li>
-      </ul>
-      <a href="#contact" class="nav-cta" id="navCta">Contact Me ↗</a>
-      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-label="Toggle menu">Menu</button>
-    </div>
-    <div class="mobile-nav" id="mobileNav">
-      <a href="#work" id="mobWork">Work</a>
-      <a href="#stats" id="mobStats">Stats</a>
-      <a href="#contact" id="mobContact">Contact</a>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <div class="hero">
-      <div class="hero-grid">
+  <!-- PASSWORD GATE (VISIBLE UNTIL UNLOCKED) -->
+  <div class="auth-wrap" id="authGate">
+    <!-- VIEW A: UNLOCK WITH PASSWORD (EXISTING DEVICE) -->
+    <form class="auth-card hidden" id="unlockForm">
+      <div class="auth-head">
+        <span class="auth-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </span>
         <div>
-          <p class="kicker" id="heroKicker">Available for new projects</p>
-          <h1 id="heroHeadline">Hi, I’m <span style="color:var(--sky)">Nakibus Salehin</span> — Creative Designer, Video Editor &amp; Meta Marketer.</h1>
-          <p id="heroBio">I help brands stand out with graphics design, video editing, Bangla voice over, and Meta marketing that brings real results.</p>
-          <div class="hero-actions">
-            <a href="#work" class="btn-primary" id="heroWorkBtn">View My Work ↗</a>
-            <a href="#contact" class="btn-outline" id="heroContactBtn">Contact Me</a>
+          <h1>Admin Access Locked</h1>
+          <p>Enter your Admin Password to decrypt access and manage your site.</p>
+        </div>
+      </div>
+      <div class="status-banner" id="unlockMsg"></div>
+      <div class="field">
+        <label for="unlockPass">Admin Password</label>
+        <input class="input" id="unlockPass" type="password" autocomplete="current-password" placeholder="Enter your admin password" required />
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="unlockBtn">Unlock Admin</button>
+      <div class="row" style="justify-content:space-between">
+        <a href="../" class="text-link">← Back to Portfolio</a>
+        <button type="button" class="text-link" id="resetVaultBtn">Forgot password / New token</button>
+      </div>
+    </form>
+
+    <!-- VIEW B: FIRST-TIME PASSWORD & GITHUB SETUP (NEW DEVICE) -->
+    <form class="auth-card hidden" id="setupForm">
+      <div class="auth-head">
+        <span class="auth-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </span>
+        <div>
+          <h1>Set Up Admin Password</h1>
+          <p>Verify your GitHub token once and lock it behind your personal password (AES-256 encrypted on this device).</p>
+        </div>
+      </div>
+      <div class="status-banner" id="setupMsg"></div>
+      <div class="grid-3">
+        <div class="field"><label for="suOwner">Username</label><input class="input" id="suOwner" value="salehin4234" required /></div>
+        <div class="field"><label for="suRepo">Repo</label><input class="input" id="suRepo" value="nakibus-portfolio" required /></div>
+        <div class="field"><label for="suBranch">Branch</label><input class="input" id="suBranch" value="patch-2" required /></div>
+      </div>
+      <div class="field">
+        <label for="suToken">GitHub Token (github_pat_...)</label>
+        <input class="input" id="suToken" type="password" placeholder="Paste github_pat_..." autocomplete="off" required />
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="suPass">Create Admin Password</label>
+          <input class="input" id="suPass" type="password" minlength="6" placeholder="Min 6 characters" autocomplete="new-password" required />
+        </div>
+        <div class="field">
+          <label for="suPass2">Confirm Password</label>
+          <input class="input" id="suPass2" type="password" minlength="6" placeholder="Repeat password" autocomplete="new-password" required />
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="setupBtn">Verify, Encrypt &amp; Unlock Admin</button>
+      <details class="guide">
+        <summary>GitHub Token kivabe banabe? (1-bar 20 second step)</summary>
+        <ol>
+          <li>Open <a href="https://github.com/settings/tokens/new?description=Portfolio%20Admin&scopes=repo" target="_blank" rel="noopener" style="color:var(--sky);text-decoration:underline">github.com/settings/tokens/new (pre-filled)</a>.</li>
+          <li>Expiration থেকে <strong>90 days</strong> বা <strong>No expiration</strong> দাও (<code>repo</code> আগে থেকেই টিক দেওয়া থাকবে)।</li>
+          <li>সবুজ <strong>Generate token</strong> ক্লিক করে <code>ghp_...</code> কোডটা Copy করে এখানে দাও।</li>
+        </ol>
+      </details>
+      <div class="row" style="justify-content:space-between">
+        <a href="../" class="text-link">← Back to Portfolio</a>
+        <button type="button" class="text-link hidden" id="demoPreviewBtn">Preview Editor (Local Demo)</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ADMIN WORKSPACE (ONLY SHOWN AFTER UNLOCK) -->
+  <div id="adminWorkspace" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="badge-dot"></span>
+          <span>Portfolio Admin</span>
+          <span class="badge-status" id="connBadge">Locked</span>
+        </div>
+        <div class="top-actions">
+          <a href="../?preview=1" target="_blank" rel="noopener" class="btn" id="previewBtn">Preview Site ↗</a>
+          <button type="button" class="btn btn-primary" id="publishBtn">Save &amp; Publish Live</button>
+          <button type="button" class="btn" id="lockNowBtn" title="Lock admin screen">🔒 Lock</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="shell">
+      <aside class="sidebar" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="analytics"><span>0. Visitors</span><span class="tag">LIVE</span></button>
+        <button type="button" class="tab-btn" data-tab="hero"><span>1. Header &amp; Hero</span><span class="tag">TOP</span></button>
+        <button type="button" class="tab-btn" data-tab="work"><span>2. Selected Work</span><span class="tag">MEDIA</span></button>
+        <button type="button" class="tab-btn" data-tab="contact"><span>3. Stats &amp; Contact</span><span class="tag">INFO</span></button>
+        <button type="button" class="tab-btn" data-tab="theme"><span>4. Colors &amp; Speed</span><span class="tag">STYLE</span></button>
+        <button type="button" class="tab-btn" data-tab="security"><span>5. Password &amp; Key</span><span class="tag">LOCK</span></button>
+        <button type="button" class="tab-btn" data-tab="backup"><span>6. Download / Reset</span><span class="tag">JSON</span></button>
+      </aside>
+
+      <main class="main">
+        <div class="status-banner" id="statusBanner"></div>
+        <div class="item-box hidden" id="compressBox" style="background:rgba(37,99,235,0.12);border-color:rgba(56,189,248,0.45);gap:8px">
+          <div class="item-top" style="font-size:0.84rem">
+            <strong id="compressLabel" style="color:#E0F2FE">Auto-compressing file...</strong>
+            <span id="compressPct" style="font-family:JetBrains Mono,monospace;color:var(--sky);font-weight:700">0%</span>
+          </div>
+          <div class="bar-track" style="height:10px">
+            <div class="bar-fill" id="compressFill" style="width:0%"></div>
           </div>
         </div>
-        <div class="arch-wrap">
-          <div class="arch">
-            <div class="arch-inner">
-              <img id="heroPhoto" src="hero-photo.png" alt="Nakibus Salehin" loading="eager" fetchpriority="high" decoding="async" />
+        <div class="pending-bar hidden" id="pendingBar">
+          <span id="pendingBarText">0 file(s) waiting to be saved permanently.</span>
+          <button type="button" class="btn btn-primary btn-sm" id="pendingPublishShortcut">Save &amp; Publish Live</button>
+        </div>
+
+        <!-- TAB 0: VISITOR ANALYTICS -->
+        <section class="card tab-panel" id="tab-analytics">
+          <div class="card-head">
+            <div>
+              <h2>Live Visitor Analytics</h2>
+              <p>Real-time traffic counts for your portfolio (unique visitors, total views, daily trend, and top clicked services).</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="refreshStatsBtn">Refresh Stats</button>
+          </div>
+          <div class="stat-kpi-grid">
+            <div class="stat-kpi"><span>Unique Visitors</span><strong id="kpiUnique">...</strong></div>
+            <div class="stat-kpi"><span>Total Page Views</span><strong id="kpiTotal">...</strong></div>
+            <div class="stat-kpi"><span>Today (Dhaka)</span><strong id="kpiToday">...</strong></div>
+            <div class="stat-kpi"><span>Last 7 Days</span><strong id="kpiWeek">...</strong></div>
+          </div>
+          <div class="grid-2">
+            <div class="item-box">
+              <strong>Last 7 Days (Daily Views)</strong>
+              <div class="bar-chart" id="dailyChart"><p style="font-size:0.82rem;color:var(--muted)">Loading daily visits...</p></div>
+            </div>
+            <div class="item-box">
+              <strong>Most Viewed Work Categories</strong>
+              <div class="bar-chart" id="categoryChart"><p style="font-size:0.82rem;color:var(--muted)">Loading category clicks...</p></div>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
+          <div class="item-box">
+            <label class="row" style="cursor:pointer;font-size:0.86rem">
+              <input type="checkbox" id="ignoreMyVisitsChk" style="width:16px;height:16px;accent-color:var(--accent)" />
+              <span>Don&apos;t count my own visits from this browser when checking the site</span>
+            </label>
+          </div>
+        </section>
 
-    <section id="work">
-      <div class="sec-head">
-        <h2 id="workHeading">Selected Work</h2>
-        <p id="workSubheading">Browse all designs, reels, and voice overs together. Filter by category or tap any item to view full size.</p>
-      </div>
-      <div class="cat-grid" id="work-grid"></div>
-      <div class="gallery-toolbar" id="gallery-toolbar">
-        <div class="toolbar-top">
-          <div class="filter-tabs" id="cat-filters" role="tablist" aria-label="Filter by category"></div>
-          <div class="gallery-count" id="gallery-count"></div>
-        </div>
-        <div class="sub-filters" id="sub-filters" hidden></div>
-      </div>
-      <div class="gallery-grid" id="gallery-grid"></div>
-      <div class="more-wrap" id="more-wrap" hidden>
-        <button type="button" class="more-btn" id="gallery-more"></button>
-      </div>
-    </section>
+        <!-- TAB 1: HEADER & HERO -->
+        <section class="card tab-panel hidden" id="tab-hero">
+          <div class="card-head">
+            <div>
+              <h2>Header, Logo &amp; Hero Section</h2>
+              <p>Customize navigation bar, logo, main headline, highlight name, bio, and portrait photo.</p>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="field"><label>Brand / Header Name</label><input class="input" data-site="brandName" /></div>
+            <div class="field"><label>Top Right CTA Button</label><input class="input" data-site="navCtaLabel" /></div>
+            <div class="field"><label>Highlighted Name (Sky Blue)</label><input class="input" data-site="highlightName" /></div>
+          </div>
 
-    <section id="stats">
-      <div class="stats-grid" id="stats-grid"></div>
-    </section>
+          <div class="grid-2">
+            <div class="item-box">
+              <div class="row">
+                <img class="thumb-preview" id="logoPreview" src="../logo.png" alt="Logo preview" />
+                <div class="field" style="flex:1"><label>Header Logo Path / URL</label><input class="input" data-site="logo" id="logoInput" /></div>
+              </div>
+              <label class="btn btn-sm upload-lbl">Upload New Logo (PNG)<input type="file" accept="image/*" id="logoUpload" /></label>
+            </div>
 
-    <section id="contact">
-      <div class="contact-box">
-        <h2 id="contactHeading">Let's Work Together</h2>
-        <p id="contactSubheading">Need graphics design, video editing, Bangla voice over, or Meta marketing? Reach out directly to discuss your project.</p>
-        <div class="contact-links" id="contact-links"></div>
-        <div class="contact-email-note" id="contact-email-note"></div>
-      </div>
-    </section>
-  </main>
+            <div class="item-box">
+              <div class="row">
+                <img class="thumb-preview" id="heroPhotoPreview" src="../hero-photo.png" alt="Hero photo preview" />
+                <div class="field" style="flex:1"><label>Hero Portrait Path / URL</label><input class="input" data-site="hero_photo" id="heroPhotoInput" /></div>
+              </div>
+              <label class="btn btn-sm upload-lbl">Upload New Portrait Photo<input type="file" accept="image/*" id="heroPhotoUpload" /></label>
+            </div>
+          </div>
 
-  <footer id="footerText">© 2027 Nakibus Salehin. All rights reserved.</footer>
+          <div class="field"><label>Top Availability Line (Kicker)</label><input class="input" data-site="kicker" /></div>
+          <div class="field"><label>Hero Main Headline</label><textarea rows="2" data-site="headline"></textarea></div>
+          <div class="field"><label>Hero Bio Paragraph</label><textarea rows="3" data-site="bio"></textarea></div>
 
-  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Media preview">
-    <div class="lb-top" id="lb-top">
-      <div class="lb-info">
-        <div class="lb-title" id="lb-title"></div>
-        <div class="lb-meta" id="lb-meta"></div>
-      </div>
-      <button type="button" class="lb-close" id="lb-close" aria-label="Close preview">✕</button>
-    </div>
-    <div class="lb-stage" id="lb-stage">
-      <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Previous work">‹</button>
-      <div id="lb-body" style="display:flex;align-items:center;justify-content:center;max-width:100%;max-height:100%"></div>
-      <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Next work">›</button>
-    </div>
-    <div class="lb-mob-bar" id="lb-mob-bar">
-      <button type="button" class="lb-mob-btn" id="lb-prev-mob">‹ Prev</button>
-      <span id="lb-counter-mob" style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--muted)"></span>
-      <button type="button" class="lb-mob-btn" id="lb-next-mob">Next ›</button>
+          <div class="grid-2">
+            <div class="field"><label>Primary Hero Button</label><input class="input" data-site="heroCtaWork" /></div>
+            <div class="field"><label>Secondary Hero Button</label><input class="input" data-site="heroCtaContact" /></div>
+          </div>
+
+          <div class="grid-3" style="padding-top:8px;border-top:1px solid var(--border)">
+            <div class="field"><label>Nav Link 1</label><input class="input" data-site="navWork" /></div>
+            <div class="field"><label>Nav Link 2</label><input class="input" data-site="navStats" /></div>
+            <div class="field"><label>Nav Link 3</label><input class="input" data-site="navContact" /></div>
+          </div>
+        </section>
+
+        <!-- TAB 2: SELECTED WORK -->
+        <section class="card tab-panel hidden" id="tab-work">
+          <div class="card-head">
+            <div>
+              <h2>Selected Work Categories, Photos &amp; Videos</h2>
+              <p>Upload photos &amp; videos directly. They appear immediately in the main gallery with filters and full-screen preview.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="addCatBtn">+ Add Category</button>
+          </div>
+          <div class="perm-note">
+            <strong>Auto-Resize &amp; Permanent Cloud Storage:</strong> Upload large photos or videos directly — Admin automatically shrinks oversized files safely under the <strong>25 MB</strong> limit right in your browser. Then click <strong>Save &amp; Publish Live</strong> to store them permanently on GitHub &amp; Cloudflare.
+          </div>
+          <div class="item-box" style="background:rgba(37,99,235,0.1);border-color:rgba(56,189,248,0.35)">
+            <div class="item-top">
+              <div>
+                <strong style="color:#E0F2FE">Super Speed Optimizer (Auto-Thumbnails &amp; Video Posters)</strong>
+                <p id="optSummaryText" style="font-size:0.8rem;color:var(--muted);margin-top:2px">Converts large photos &amp; videos into tiny instant-loading previews (originals stay HD in fullscreen).</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="optimizeAllBtn">Speed Up All Existing Files</button>
+            </div>
+            <div id="optProgressText" style="font-size:0.8rem;color:#7DD3FC;display:none"></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Selected Work Heading</label><input class="input" data-site="workHeading" /></div>
+            <div class="field"><label>Selected Work Subheading</label><input class="input" data-site="workSubheading" /></div>
+          </div>
+          <div id="workEditor" style="display:flex;flex-direction:column;gap:16px"></div>
+        </section>
+
+        <!-- TAB 4: STATS & CONTACT & FOOTER -->
+        <section class="card tab-panel hidden" id="tab-contact">
+          <div class="card-head">
+            <div>
+              <h2>Stats Strip, Contact Details &amp; Footer</h2>
+              <p>Edit animated counters, WhatsApp, Email, Facebook, Instagram, and footer copyright text.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="addStatBtn">+ Add Stat</button>
+          </div>
+          <div id="statsEditor" style="display:flex;flex-direction:column;gap:12px"></div>
+          <div class="grid-2" style="padding-top:10px;border-top:1px solid var(--border)">
+            <div class="field"><label>Contact Heading</label><input class="input" data-site="contactHeading" /></div>
+            <div class="field"><label>Email Address</label><input class="input" data-site="email" /></div>
+          </div>
+          <div class="field"><label>Contact Description Paragraph</label><textarea rows="2" data-site="contactSubheading"></textarea></div>
+          <div class="grid-3">
+            <div class="field"><label>WhatsApp Number (with 880, no +)</label><input class="input" data-site="whatsapp" /></div>
+            <div class="field"><label>Facebook URL</label><input class="input" data-site="facebook" /></div>
+            <div class="field"><label>Instagram URL (optional)</label><input class="input" data-site="instagram" /></div>
+          </div>
+          <div class="field"><label>Footer Copyright Text</label><input class="input" data-site="footerText" /></div>
+        </section>
+
+        <!-- TAB 5: THEME & SLIDESHOW -->
+        <section class="card tab-panel hidden" id="tab-theme">
+          <div class="card-head">
+            <div>
+              <h2>Colors, Theme Presets &amp; Slideshow Speed</h2>
+              <p>Pick a preset palette or fine-tune every background, card, text, and accent color.</p>
+            </div>
+          </div>
+          <div class="row">
+            <button type="button" class="btn btn-sm" data-preset="navy">Deep Navy (Default)</button>
+            <button type="button" class="btn btn-sm" data-preset="obsidian">Obsidian Copper</button>
+            <button type="button" class="btn btn-sm" data-preset="emerald">Forest Dark</button>
+            <button type="button" class="btn btn-sm" data-preset="ivory">Studio Light</button>
+          </div>
+          <div class="grid-3">
+            <div class="field"><label>Page Background</label><div class="color-row"><input type="color" data-theme="bg" /><input class="input" data-theme="bg" /></div></div>
+            <div class="field"><label>Card Surface</label><div class="color-row"><input type="color" data-theme="surface" /><input class="input" data-theme="surface" /></div></div>
+            <div class="field"><label>Elevated Surface</label><div class="color-row"><input type="color" data-theme="elevated" /><input class="input" data-theme="elevated" /></div></div>
+            <div class="field"><label>Primary Text</label><div class="color-row"><input type="color" data-theme="text" /><input class="input" data-theme="text" /></div></div>
+            <div class="field"><label>Muted Text</label><div class="color-row"><input type="color" data-theme="muted" /><input class="input" data-theme="muted" /></div></div>
+            <div class="field"><label>Border Color</label><div class="color-row"><input type="color" data-theme="border" /><input class="input" data-theme="border" /></div></div>
+            <div class="field"><label>Primary Button Accent</label><div class="color-row"><input type="color" data-theme="accent" /><input class="input" data-theme="accent" /></div></div>
+            <div class="field"><label>Highlight Accent</label><div class="color-row"><input type="color" data-theme="sky" /><input class="input" data-theme="sky" /></div></div>
+            <div class="field"><label>Cover Slideshow Speed (ms)</label><input class="input" type="number" min="1200" max="12000" step="200" data-theme="slideIntervalMs" /></div>
+          </div>
+        </section>
+
+        <!-- TAB 6: PASSWORD & SECURITY -->
+        <section class="card tab-panel hidden" id="tab-security">
+          <div class="card-head">
+            <div>
+              <h2>Admin Password &amp; GitHub Vault</h2>
+              <p>Your GitHub token is AES-256-GCM encrypted using your Admin Password on this device only.</p>
+            </div>
+          </div>
+          <form class="item-box" id="changePassForm">
+            <strong>Change Admin Password</strong>
+            <div class="grid-2">
+              <div class="field"><label for="newPass1">New Password (min 6 chars)</label><input class="input" id="newPass1" type="password" minlength="6" required /></div>
+              <div class="field"><label for="newPass2">Confirm New Password</label><input class="input" id="newPass2" type="password" minlength="6" required /></div>
+            </div>
+            <div><button type="submit" class="btn btn-primary btn-sm">Update Admin Password</button></div>
+          </form>
+          <div class="item-box">
+            <strong>Connected Repository</strong>
+            <p style="font-size:0.84rem;color:var(--muted)" id="repoSummaryText">Not connected</p>
+            <div class="row">
+              <button type="button" class="btn btn-sm" id="reloadLiveBtn">Reload Live Data from GitHub</button>
+              <button type="button" class="btn btn-sm btn-danger" id="wipeDeviceBtn">Log Out &amp; Forget This Device</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 7: BACKUP / DOWNLOAD -->
+        <section class="card tab-panel hidden" id="tab-backup">
+          <div class="card-head">
+            <div>
+              <h2>Download JSON Files or Reset Defaults</h2>
+              <p>Export content/site.json &amp; content/work.json manually anytime, or reset to the full default portfolio.</p>
+            </div>
+          </div>
+          <div class="row">
+            <button type="button" class="btn btn-primary" id="dlSiteBtn">Download site.json</button>
+            <button type="button" class="btn btn-primary" id="dlWorkBtn">Download work.json</button>
+            <button type="button" class="btn" id="loadDefaultsBtn">Load Full Curated Portfolio Preset</button>
+          </div>
+        </section>
+      </main>
     </div>
   </div>
 
 <script>
-  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const menuBtn = document.getElementById('menuBtn');
-  const mobileNav = document.getElementById('mobileNav');
-  if (menuBtn && mobileNav) {
-    menuBtn.addEventListener('click', () => {
-      const open = mobileNav.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', String(open));
-    });
-    mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      mobileNav.classList.remove('open');
-      menuBtn.setAttribute('aria-expanded', 'false');
-    }));
-  }
-
-  let SERVICES = [];
-  let ALL_ITEMS = [];
-  let DISPLAYED_ITEMS = [];
-  let activeCat = 'All';
-  let activeSub = 'All';
-  let showAllWorks = false;
-  let lbIdx = -1;
-  const INITIAL_COUNT = 16;
-  const CAT_COLORS = ['#2563EB', '#0284C7', '#0EA5E9', '#10B981'];
-  const CAT_SVGS = {
-    graphic: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>',
-    video: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></svg>',
-    voice: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>',
-    meta: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>',
-    folder: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>'
+  const VAULT_KEY = 'nakibus_admin_vault_v1';
+  const DEFAULT_SITE = {"brandName":"Nakibus Salehin","logo":"logo.png","navCtaLabel":"Contact Me","navWork":"Work","navStats":"Stats","navContact":"Contact","kicker":"Available for new projects","headline":"Hi, I’m Nakibus Salehin — Creative Designer, Video Editor & Meta Marketer.","highlightName":"Nakibus Salehin","bio":"I help brands stand out with graphics design, video editing, Bangla voice over, and Meta marketing that brings real results.","heroCtaWork":"View My Work","heroCtaContact":"Contact Me","hero_photo":"hero-photo.png","workHeading":"Selected Work","workSubheading":"Browse all designs, reels, and voice overs together. Filter by category or tap any item to view full size.","stats":[{"number":1000,"suffix":"+","label":"Completed Projects"},{"number":3,"suffix":"+ Years","label":"Years of Experience"},{"number":20,"suffix":"+","label":"Ad Campaigns Managed"}],"contactHeading":"Let's Work Together","contactSubheading":"Need graphics design, video editing, Bangla voice over, or Meta marketing? Reach out directly to discuss your project.","whatsapp":"8801869922662","email":"salehin4234@gmail.com","facebook":"https://www.facebook.com/Nakibussalehin","instagram":"","footerText":"© 2027 Nakibus Salehin. All rights reserved.","theme":{"bg":"#070B19","surface":"#0E162B","elevated":"#131E3A","text":"#F1F5FF","muted":"#9FB0D1","border":"#1D2B4C","accent":"#2563EB","sky":"#38BDF8","slideIntervalMs":3200}};
+  const DEFAULT_WORK = {"services":[{"name":"Video Editing","projects":[{"title":"Talking Head","images":[],"videos":["https://nakibus-portfolio.pages.dev/uploads/talking-head-2-1-.mp4","https://nakibus-portfolio.pages.dev/uploads/talking-head-1-1-1-1-1-.mp4","https://nakibus-portfolio.pages.dev/uploads/vid-20261124-wa0012.mp4","https://nakibus-portfolio.pages.dev/uploads/vid-20261124-wa0021.mp4"]},{"title":"Documentary","images":[],"videos":["https://nakibus-portfolio.pages.dev/uploads/vid-20261124-wa0023-1-.mp4"]}]},{"name":"Graphics Design","projects":[{"title":"Social Media Post","images":["https://nakibus-portfolio.pages.dev/uploads/promotional-1-.png","https://nakibus-portfolio.pages.dev/uploads/promotional-.png","https://nakibus-portfolio.pages.dev/uploads/social-media-design.jpg","https://nakibus-portfolio.pages.dev/uploads/03.jpg","https://nakibus-portfolio.pages.dev/uploads/file_000000008c7881f8a1583e70e29e5e25.png","https://nakibus-portfolio.pages.dev/uploads/1000122523.png","https://nakibus-portfolio.pages.dev/uploads/1000091174.png","https://nakibus-portfolio.pages.dev/uploads/1000089060.png","https://nakibus-portfolio.pages.dev/uploads/1000084672.png","https://nakibus-portfolio.pages.dev/uploads/1000029880.png","https://nakibus-portfolio.pages.dev/uploads/1000015257.jpg"],"videos":[]},{"title":"Banner","images":["https://nakibus-portfolio.pages.dev/uploads/img-20260421-wa0023.jpg","https://nakibus-portfolio.pages.dev/uploads/banner-design.jpg","https://nakibus-portfolio.pages.dev/uploads/banner-design-1-.jpg","https://nakibus-portfolio.pages.dev/uploads/banner-design-.jpg"],"videos":[]},{"title":"Logo","images":["https://nakibus-portfolio.pages.dev/uploads/1000003564.jpg","https://nakibus-portfolio.pages.dev/uploads/1000009408.jpg","https://nakibus-portfolio.pages.dev/uploads/1000010511.png","https://nakibus-portfolio.pages.dev/uploads/1000014019.png","https://nakibus-portfolio.pages.dev/uploads/1000019095.jpg","https://nakibus-portfolio.pages.dev/uploads/1000069718.png","https://nakibus-portfolio.pages.dev/uploads/1000010353.jpg"],"videos":[]},{"title":"Label Design","images":["https://nakibus-portfolio.pages.dev/uploads/1000009793.png","https://nakibus-portfolio.pages.dev/uploads/1000009794.png","https://nakibus-portfolio.pages.dev/uploads/1000009795.png","https://nakibus-portfolio.pages.dev/uploads/1000009797.png","https://nakibus-portfolio.pages.dev/uploads/1000009341.jpg","https://nakibus-portfolio.pages.dev/uploads/1000009342.jpg"],"videos":[]},{"title":"Poster","images":["https://nakibus-portfolio.pages.dev/uploads/1000114843.png","https://nakibus-portfolio.pages.dev/uploads/1000092641.png","https://nakibus-portfolio.pages.dev/uploads/1000015267.jpg","https://nakibus-portfolio.pages.dev/uploads/1000116007.png","https://nakibus-portfolio.pages.dev/uploads/1000115214.png","https://nakibus-portfolio.pages.dev/uploads/1000115706.jpg"],"videos":[]}]},{"name":"Voice Over","projects":[{"title":"TVC","images":[],"videos":["https://nakibus-portfolio.pages.dev/uploads/video_20261124_195223-1-.mp4","https://nakibus-portfolio.pages.dev/uploads/voice-over-remake.mp4"]}]},{"name":"Meta Marketing","projects":[]}]};
+  const THEME_PRESETS = {
+    navy: { bg: '#070B19', surface: '#0E162B', elevated: '#131E3A', text: '#F1F5FF', muted: '#9FB0D1', border: '#1D2B4C', accent: '#2563EB', sky: '#38BDF8', slideIntervalMs: 3200 },
+    obsidian: { bg: '#0D0D0C', surface: '#151513', elevated: '#1C1B18', text: '#F3EFE6', muted: '#B8B0A2', border: '#262420', accent: '#D68846', sky: '#EAB308', slideIntervalMs: 3200 },
+    emerald: { bg: '#071410', surface: '#0D221B', elevated: '#133027', text: '#ECFDF5', muted: '#9CA3AF', border: '#1E4538', accent: '#10B981', sky: '#34D399', slideIntervalMs: 3200 },
+    ivory: { bg: '#F6F2EA', surface: '#FFFFFF', elevated: '#EFEAE0', text: '#141413', muted: '#4E4A43', border: '#DED7C8', accent: '#2563EB', sky: '#0284C7', slideIntervalMs: 3200 }
   };
-  const META_CARD_SVG = '<svg class="meta-svg" viewBox="0 0 800 500" width="800" height="500"><defs><linearGradient id="mbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0E3B2E"/><stop offset="100%" stop-color="#08241C"/></linearGradient></defs><rect width="800" height="500" fill="url(#mbg)"/><rect x="64" y="62" width="672" height="376" rx="14" fill="#114637" stroke="#246B55" stroke-width="1.5"/><text x="104" y="116" fill="#6EE7B7" font-family="system-ui,sans-serif" font-size="16" font-weight="600" letter-spacing="1">META ADS &amp; CAMPAIGN MANAGEMENT</text><text x="104" y="176" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="38" font-weight="700">20+ Campaigns Scaled</text><text x="104" y="210" fill="#D1FAE5" opacity="0.82" font-family="system-ui,sans-serif" font-size="18">Audience Targeting · Creative Testing · Pixel &amp; ROAS Tracking</text><rect x="104" y="256" width="186" height="142" rx="10" fill="#0B2E24" stroke="#246B55"/><text x="124" y="294" fill="#6EE7B7" font-family="system-ui,sans-serif" font-size="13" font-weight="600">CAMPAIGNS</text><text x="124" y="346" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="38" font-weight="700">20+</text><text x="124" y="376" fill="#A7F3D0" font-family="system-ui,sans-serif" font-size="13">Active &amp; Completed</text><rect x="308" y="256" width="186" height="142" rx="10" fill="#0B2E24" stroke="#246B55"/><text x="328" y="294" fill="#6EE7B7" font-family="system-ui,sans-serif" font-size="13" font-weight="600">PLATFORMS</text><text x="328" y="344" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="28" font-weight="700">FB + IG</text><text x="328" y="376" fill="#A7F3D0" font-family="system-ui,sans-serif" font-size="13">Meta Business Suite</text><rect x="512" y="256" width="186" height="142" rx="10" fill="#0B2E24" stroke="#246B55"/><text x="532" y="294" fill="#6EE7B7" font-family="system-ui,sans-serif" font-size="13" font-weight="600">FOCUS</text><text x="532" y="344" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="28" font-weight="700">Leads</text><text x="532" y="376" fill="#A7F3D0" font-family="system-ui,sans-serif" font-size="13">Sales &amp; Reach</text></svg>';
 
-  function catIcon(name) {
-    const n = (name || '').toLowerCase();
-    if (n.includes('video')) return CAT_SVGS.video;
-    if (n.includes('voice')) return CAT_SVGS.voice;
-    if (n.includes('meta') || n.includes('market')) return CAT_SVGS.meta;
-    if (n.includes('graphic')) return CAT_SVGS.graphic;
-    return CAT_SVGS.folder;
+  let activeCreds = null; // Kept in RAM only, never stored plaintext
+  let siteData = structuredClone(DEFAULT_SITE);
+  let workData = structuredClone(DEFAULT_WORK);
+  const pendingUploads = new Map();
+
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function showBanner(id, msg, type = 'info') {
+    const b = document.getElementById(id);
+    if (!b) return;
+    b.textContent = msg;
+    b.className = 'status-banner show' + (type === 'err' ? ' err' : type === 'ok' ? ' ok' : '');
+  }
+  const showStatus = (msg, type = 'info') => showBanner('statusBanner', msg, type);
+
+  function bytesToB64(bytes) {
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function b64ToBytes(b64) {
+    const bin = atob((b64 || '').replace(/\s/g, ''));
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function utf8ToBase64(str) { return bytesToB64(new TextEncoder().encode(str)); }
+  function base64ToUtf8(b64) { return new TextDecoder().decode(b64ToBytes(b64)); }
+
+  async function deriveAesKey(password, saltBytes) {
+    const baseKey = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: saltBytes, iterations: 150000, hash: 'SHA-256' },
+      baseKey,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      ['encrypt', 'decrypt']
+    );
   }
 
-  const lb = document.getElementById('lightbox');
-  const lbBody = document.getElementById('lb-body');
-  const lbTitle = document.getElementById('lb-title');
-  const lbMeta = document.getElementById('lb-meta');
-  const lbCounterMob = document.getElementById('lb-counter-mob');
-
-  function closeLightbox() {
-    lb.hidden = true;
-    lbBody.innerHTML = '';
-    lbIdx = -1;
-    document.body.style.overflow = '';
+  async function encryptVault(payloadObj, password) {
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const key = await deriveAesKey(password, salt);
+    const pt = new TextEncoder().encode(JSON.stringify(payloadObj));
+    const ctBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, pt);
+    return { v: 1, salt: bytesToB64(salt), iv: bytesToB64(iv), data: bytesToB64(new Uint8Array(ctBuf)) };
   }
 
-  let slideTimers = [];
-  const CACHE_SITE_KEY = 'nakibus_live_cache_site_v1';
-  const CACHE_WORK_KEY = 'nakibus_live_cache_work_v1';
-  const POSTER_CACHE_PREFIX = 'nakibus_vp_v1:';
-  const videoQueue = [];
-  let activeVideoJobs = 0;
-  const MAX_VIDEO_JOBS = 3;
-  let videoObserver = null;
-  const warmedVideos = new Set();
-
-  function markMediaReady(el) {
-    const box = el && el.closest ? el.closest('.work-media, .cat-cover') : null;
-    if (box) box.classList.add('ready');
+  async function decryptVault(vaultObj, password) {
+    const salt = b64ToBytes(vaultObj.salt);
+    const iv = b64ToBytes(vaultObj.iv);
+    const ct = b64ToBytes(vaultObj.data);
+    const key = await deriveAesKey(password, salt);
+    const ptBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ct);
+    return JSON.parse(new TextDecoder().decode(ptBuf));
   }
 
-  function flushCachedImages(root) {
-    (root || document).querySelectorAll('img').forEach(img => {
-      if (img.complete && img.naturalWidth > 0) markMediaReady(img);
+  function mergeSite(raw) {
+    const s = raw || {};
+    return {
+      ...structuredClone(DEFAULT_SITE),
+      ...s,
+      stats: Array.isArray(s.stats) && s.stats.length ? s.stats : structuredClone(DEFAULT_SITE.stats),
+      theme: { ...DEFAULT_SITE.theme, ...(s.theme || {}) }
+    };
+  }
+
+  function mergeWork(raw) {
+    const services = Array.isArray(raw && raw.services) && raw.services.length ? raw.services : structuredClone(DEFAULT_WORK.services);
+    return {
+      services: services.map(sv => ({
+        name: sv.name || 'Category',
+        hidden: Boolean(sv.hidden),
+        projects: (sv.projects || []).map(p => ({
+          title: p.title || 'Project',
+          link: p.link || '',
+          hidden: Boolean(p.hidden),
+          images: Array.isArray(p.images) ? p.images.filter(Boolean) : [],
+          videos: Array.isArray(p.videos) ? p.videos.filter(Boolean) : [],
+          hiddenMedia: Array.isArray(p.hiddenMedia) ? p.hiddenMedia.filter(Boolean) : [],
+          imageThumbs: p.imageThumbs && typeof p.imageThumbs === 'object' ? { ...p.imageThumbs } : {},
+          videoPosters: p.videoPosters && typeof p.videoPosters === 'object' ? { ...p.videoPosters } : {}
+        }))
+      }))
+    };
+  }
+
+  function isHiddenMedia(p, src) {
+    return Array.isArray(p && p.hiddenMedia) && p.hiddenMedia.includes(src);
+  }
+
+  function toggleHiddenMedia(p, src) {
+    if (!Array.isArray(p.hiddenMedia)) p.hiddenMedia = [];
+    const idx = p.hiddenMedia.indexOf(src);
+    if (idx === -1) {
+      p.hiddenMedia.push(src);
+      return true;
+    }
+    p.hiddenMedia.splice(idx, 1);
+    return false;
+  }
+
+  function countHiddenItems() {
+    let cats = 0, projs = 0, media = 0;
+    (workData.services || []).forEach(sv => {
+      if (sv.hidden) cats++;
+      (sv.projects || []).forEach(p => {
+        if (p.hidden) projs++;
+        media += Array.isArray(p.hiddenMedia) ? p.hiddenMedia.length : 0;
+      });
     });
+    return { cats, projs, media, total: cats + projs + media };
   }
 
-  function warmVideo(src) {
-    if (!src || warmedVideos.has(src)) return;
-    if (warmedVideos.size >= 3) return;
-    warmedVideos.add(src);
+  function saveDraftLocal() {
     try {
-      const link = document.createElement('link');
-      link.rel = 'preload';
-      link.as = 'video';
-      link.href = src;
-      link.crossOrigin = 'anonymous';
-      document.head.appendChild(link);
+      localStorage.setItem('nakibus_cms_preview_site', JSON.stringify(siteData));
+      localStorage.setItem('nakibus_cms_preview_work', JSON.stringify(workData));
     } catch (e) {}
   }
 
-  function getCachedPoster(src) {
-    try { return src ? localStorage.getItem(POSTER_CACHE_PREFIX + src) : null; } catch (e) { return null; }
-  }
-  function setCachedPoster(src, dataUrl) {
-    try { if (src && dataUrl && dataUrl.length < 90000) localStorage.setItem(POSTER_CACHE_PREFIX + src, dataUrl); } catch (e) {}
+  function resolveThumbUrl(src) {
+    if (!src) return '';
+    const clean = src.replace(/^\//, '');
+    if (pendingUploads.has(clean)) return pendingUploads.get(clean).previewUrl;
+    if (/^https?:\/\/|^data:|^blob:/.test(src)) return src;
+    return '../' + clean;
   }
 
-  function preloadAdjacent(idx) {
-    const len = DISPLAYED_ITEMS.length;
-    if (len < 2) return;
-    [idx - 1, idx + 1].forEach(raw => {
-      const it = DISPLAYED_ITEMS[(raw + len) % len];
-      if (it && it.type === 'img' && (it.thumb || it.src)) {
-        const img = new Image();
-        img.referrerPolicy = 'no-referrer';
-        img.src = it.thumb || it.src;
-      }
+  function isMediaPending(src) {
+    if (!src) return false;
+    return pendingUploads.has(src.replace(/^\//, ''));
+  }
+
+  function updatePendingBanner() {
+    const bar = document.getElementById('pendingBar');
+    const txt = document.getElementById('pendingBarText');
+    if (!bar || !txt) return;
+    const count = pendingUploads.size;
+    bar.classList.toggle('hidden', count === 0);
+    if (count > 0) {
+      txt.textContent = count + ' new file' + (count === 1 ? '' : 's') + ' not published yet — click "Save & Publish Live" to save permanently on your site.';
+    }
+  }
+
+  window.addEventListener('beforeunload', e => {
+    if (pendingUploads.size > 0) {
+      e.preventDefault();
+      e.returnValue = '';
+    }
+  });
+
+  function captureVideoPosterBlob(file) {
+    return new Promise(resolve => {
+      const url = URL.createObjectURL(file);
+      const v = document.createElement('video');
+      v.muted = true; v.playsInline = true; v.preload = 'metadata';
+      let settled = false;
+      const done = blob => {
+        if (settled) return; settled = true;
+        clearTimeout(timer);
+        try { v.pause(); v.removeAttribute('src'); v.load(); URL.revokeObjectURL(url); } catch (e) {}
+        resolve(blob);
+      };
+      const timer = setTimeout(() => done(null), 6500);
+      v.addEventListener('loadeddata', () => {
+        const dur = isFinite(v.duration) && v.duration > 0 ? v.duration : 6;
+        try { v.currentTime = Math.min(3.5, Math.max(0.8, dur * 0.2)); } catch (e) { done(null); }
+      });
+      v.addEventListener('seeked', () => {
+        if (!v.videoWidth || !v.videoHeight) { done(null); return; }
+        try {
+          const w = Math.min(480, v.videoWidth);
+          const h = Math.round((v.videoHeight / v.videoWidth) * w);
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) { done(null); return; }
+          ctx.drawImage(v, 0, 0, w, h);
+          canvas.toBlob(blob => done(blob), 'image/jpeg', 0.72);
+        } catch (e) { done(null); }
+      });
+      v.addEventListener('error', () => done(null));
+      v.src = url;
     });
   }
 
-  function openLightbox(idx) {
-    if (!DISPLAYED_ITEMS.length) return;
-    lbIdx = (idx + DISPLAYED_ITEMS.length) % DISPLAYED_ITEMS.length;
-    const item = DISPLAYED_ITEMS[lbIdx];
-    lbTitle.textContent = item.sub || item.cat;
-    lbMeta.innerHTML = '<span class="sky">' + esc(item.cat) + '</span><span>·</span><span class="mono">' + (lbIdx + 1) + ' / ' + DISPLAYED_ITEMS.length + '</span>' + (item.type === 'vid' ? '<span>·</span><span>Video</span>' : '');
-    if (lbCounterMob) lbCounterMob.textContent = (lbIdx + 1) + ' / ' + DISPLAYED_ITEMS.length;
-    const multi = DISPLAYED_ITEMS.length > 1;
-    document.getElementById('lb-prev').style.display = multi ? '' : 'none';
-    document.getElementById('lb-next').style.display = multi ? '' : 'none';
-    document.getElementById('lb-mob-bar').style.visibility = multi ? 'visible' : 'hidden';
-    if (item.type === 'vid') {
-      const poster = item.poster || getCachedPoster(item.src) || '';
-      const posterAttr = poster ? ' poster="' + esc(poster) + '"' : '';
-      lbBody.innerHTML = '<video src="' + esc(item.src) + '"' + posterAttr + ' controls autoplay playsinline preload="auto"></video>';
-    } else if (item.thumb && item.thumb !== item.src) {
-      lbBody.innerHTML = '<img id="lb-active-img" src="' + esc(item.thumb) + '" alt="' + esc(item.sub || item.cat) + '" referrerpolicy="no-referrer" decoding="async">';
-      const fullImg = new Image();
-      fullImg.referrerPolicy = 'no-referrer';
-      const targetSrc = item.src;
-      fullImg.onload = () => {
-        const curEl = document.getElementById('lb-active-img');
-        if (curEl && DISPLAYED_ITEMS[lbIdx] && DISPLAYED_ITEMS[lbIdx].src === targetSrc) {
-          curEl.src = targetSrc;
+  function createImageThumbBlob(sourceFileOrBlob, maxWidth = 600, quality = 0.74) {
+    return new Promise(resolve => {
+      const url = URL.createObjectURL(sourceFileOrBlob);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const nw = img.naturalWidth || img.width;
+          const nh = img.naturalHeight || img.height;
+          if (!nw || !nh) { URL.revokeObjectURL(url); resolve(null); return; }
+          const w = Math.min(maxWidth, nw);
+          const h = Math.round((nh / nw) * w);
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) { URL.revokeObjectURL(url); resolve(null); return; }
+          ctx.drawImage(img, 0, 0, w, h);
+          const tryEncode = type => new Promise(r => canvas.toBlob(b => r(b), type, quality));
+          tryEncode('image/webp').then(webp => {
+            if (webp && webp.size > 0 && webp.size < sourceFileOrBlob.size) {
+              URL.revokeObjectURL(url);
+              resolve({ blob: webp, ext: 'webp' });
+            } else {
+              tryEncode('image/jpeg').then(jpg => {
+                URL.revokeObjectURL(url);
+                if (jpg && jpg.size > 0 && (sourceFileOrBlob.size > 80000 || jpg.size < sourceFileOrBlob.size)) {
+                  resolve({ blob: jpg, ext: 'jpg' });
+                } else {
+                  resolve(null);
+                }
+              });
+            }
+          });
+        } catch (e) { URL.revokeObjectURL(url); resolve(null); }
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); resolve(null); };
+      img.src = url;
+    });
+  }
+
+  function extractUploadRepoPath(src) {
+    if (!src) return null;
+    if (/^\/?uploads\//.test(src)) return src.replace(/^\//, '');
+    const m = src.match(/https?:\/\/[^/]+\/(uploads\/[^?#]+)/);
+    return m ? decodeURIComponent(m[1]) : null;
+  }
+
+  async function fetchBlobForOptimization(src) {
+    const absUrl = resolveThumbUrl(src);
+    try {
+      const r = await fetch(absUrl, { mode: 'cors' });
+      if (r.ok) return await r.blob();
+    } catch (e) {}
+    if (activeCreds && activeCreds.token) {
+      const repoPath = extractUploadRepoPath(src);
+      if (repoPath) {
+        try {
+          const res = await fetch('https://api.github.com/repos/' + encodeURIComponent(activeCreds.owner) + '/' + encodeURIComponent(activeCreds.repo) + '/contents/' + repoPath + '?ref=' + encodeURIComponent(activeCreds.branch), {
+            headers: { 'Accept': 'application/vnd.github.raw', 'Authorization': 'Bearer ' + activeCreds.token }
+          });
+          if (res.ok) return await res.blob();
+        } catch (e) {}
+      }
+    }
+    return null;
+  }
+
+  function countUnoptimizedMedia() {
+    let imgs = 0, vids = 0;
+    (workData.services || []).forEach(sv => {
+      (sv.projects || []).forEach(p => {
+        const thumbs = p.imageThumbs || {};
+        const posters = p.videoPosters || {};
+        (p.images || []).forEach(src => { if (src && !thumbs[src]) imgs++; });
+        (p.videos || []).forEach(src => { if (src && !posters[src]) vids++; });
+      });
+    });
+    return { imgs, vids, total: imgs + vids };
+  }
+
+  function updateOptSummary() {
+    const el = document.getElementById('optSummaryText');
+    const btn = document.getElementById('optimizeAllBtn');
+    if (!el || !btn) return;
+    const c = countUnoptimizedMedia();
+    if (c.total === 0) {
+      el.textContent = 'All photos & videos already have tiny instant-loading previews!';
+      btn.textContent = 'All Optimized';
+    } else {
+      el.textContent = c.total + ' file' + (c.total === 1 ? '' : 's') + ' need fast previews (' + c.imgs + ' photos, ' + c.vids + ' videos). Originals stay HD in fullscreen.';
+      btn.textContent = 'Speed Up ' + c.total + ' File' + (c.total === 1 ? '' : 's');
+    }
+  }
+
+  const MAX_SITE_FILE_BYTES = Math.floor(24.5 * 1024 * 1024);
+
+  function fmtBytes(bytes) {
+    if (!bytes || bytes < 1024) return (bytes || 0) + ' B';
+    if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+  }
+
+  function showCompressProgress(pct, label) {
+    const box = document.getElementById('compressBox');
+    const lbl = document.getElementById('compressLabel');
+    const pctEl = document.getElementById('compressPct');
+    const fill = document.getElementById('compressFill');
+    if (!box) return;
+    box.classList.remove('hidden');
+    const clamped = Math.max(0, Math.min(100, Math.round(pct || 0)));
+    if (lbl && label) lbl.textContent = label;
+    if (pctEl) pctEl.textContent = clamped + '%';
+    if (fill) fill.style.width = clamped + '%';
+  }
+
+  function hideCompressProgress() {
+    const box = document.getElementById('compressBox');
+    if (box) box.classList.add('hidden');
+  }
+
+  function autoOptimizeImageFile(file, targetBytes = 2 * 1024 * 1024, maxStartWidth = 1920) {
+    return new Promise(resolve => {
+      if (!file || /svg|gif/i.test(file.type || '')) {
+        resolve({ file, resized: false, fromSize: file ? file.size : 0, toSize: file ? file.size : 0 });
+        return;
+      }
+      if (file.size <= Math.min(targetBytes, 1.2 * 1024 * 1024)) {
+        resolve({ file, resized: false, fromSize: file.size, toSize: file.size });
+        return;
+      }
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = async () => {
+        try {
+          const nw = img.naturalWidth || img.width;
+          const nh = img.naturalHeight || img.height;
+          if (!nw || !nh) { URL.revokeObjectURL(url); resolve({ file, resized: false, fromSize: file.size, toSize: file.size }); return; }
+          const steps = [
+            [maxStartWidth, 0.88],
+            [1600, 0.82],
+            [1280, 0.76],
+            [1024, 0.68],
+            [860, 0.60],
+            [720, 0.52]
+          ];
+          let best = null;
+          const baseName = (file.name || 'image').replace(/\.[^.]+$/, '');
+          const isPng = /png/i.test(file.type || '') || /\.png$/i.test(file.name || '');
+          for (const [maxW, q] of steps) {
+            const w = Math.min(maxW, nw);
+            const h = Math.max(1, Math.round((nh / nw) * w));
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) break;
+            ctx.drawImage(img, 0, 0, w, h);
+            const webpBlob = await new Promise(r => canvas.toBlob(b => r(b), 'image/webp', q));
+            let picked = null;
+            if (webpBlob && webpBlob.size > 0) picked = { blob: webpBlob, ext: 'webp', type: 'image/webp' };
+            if (!picked || (!isPng && picked.blob.size > targetBytes)) {
+              const jpgBlob = await new Promise(r => canvas.toBlob(b => r(b), 'image/jpeg', q));
+              if (jpgBlob && jpgBlob.size > 0 && (!picked || jpgBlob.size < picked.blob.size)) {
+                picked = { blob: jpgBlob, ext: 'jpg', type: 'image/jpeg' };
+              }
+            }
+            if (picked && (!best || picked.blob.size < best.blob.size)) best = picked;
+            if (picked && picked.blob.size <= targetBytes) { best = picked; break; }
+          }
+          URL.revokeObjectURL(url);
+          if (best && (best.blob.size < file.size || file.size > targetBytes)) {
+            const outFile = new File([best.blob], baseName + '.' + best.ext, { type: best.type });
+            resolve({ file: outFile, resized: true, fromSize: file.size, toSize: outFile.size });
+          } else {
+            resolve({ file, resized: false, fromSize: file.size, toSize: file.size });
+          }
+        } catch (e) {
+          URL.revokeObjectURL(url);
+          resolve({ file, resized: false, fromSize: file.size, toSize: file.size });
         }
       };
-      fullImg.src = targetSrc;
-    } else {
-      lbBody.innerHTML = '<img src="' + esc(item.src) + '" alt="' + esc(item.sub || item.cat) + '" referrerpolicy="no-referrer" decoding="async">';
-    }
-    lb.hidden = false;
-    document.body.style.overflow = 'hidden';
-    preloadAdjacent(lbIdx);
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        resolve({ file, resized: false, fromSize: file.size, toSize: file.size });
+      };
+      img.src = url;
+    });
   }
 
-  function processVideoQueue() {
-    while (activeVideoJobs < MAX_VIDEO_JOBS && videoQueue.length) {
-      const container = videoQueue.shift();
-      if (!container || !document.body.contains(container) || container.dataset.posterDone === '1') continue;
-      activeVideoJobs++;
-      extractVideoPoster(container, () => {
-        activeVideoJobs = Math.max(0, activeVideoJobs - 1);
-        processVideoQueue();
+  function pickVideoRecorderMime() {
+    if (typeof MediaRecorder === 'undefined') return '';
+    const candidates = [
+      'video/mp4;codecs=avc1,mp4a.40.2',
+      'video/mp4',
+      'video/webm;codecs=vp9,opus',
+      'video/webm;codecs=vp8,opus',
+      'video/webm'
+    ];
+    for (const m of candidates) {
+      try { if (MediaRecorder.isTypeSupported(m)) return m; } catch (e) {}
+    }
+    return '';
+  }
+
+  async function autoCompressVideoFile(file, targetBytes = 19 * 1024 * 1024) {
+    if (!file || file.size <= 22 * 1024 * 1024) {
+      return { file, compressed: false, fromSize: file ? file.size : 0, toSize: file ? file.size : 0 };
+    }
+    const mime = pickVideoRecorderMime();
+    if (!mime || typeof HTMLCanvasElement === 'undefined' || !HTMLCanvasElement.prototype.captureStream) {
+      throw new Error('This browser cannot auto-compress ' + fmtBytes(file.size) + ' videos. Please open Admin in Chrome/Edge or compress under 24 MB first.');
+    }
+    showCompressProgress(2, 'Preparing video (' + fmtBytes(file.size) + ' → under 20 MB)...');
+    const srcUrl = URL.createObjectURL(file);
+    const v = document.createElement('video');
+    v.src = srcUrl;
+    v.playsInline = true;
+    v.preload = 'auto';
+    v.crossOrigin = 'anonymous';
+    v.style.position = 'fixed';
+    v.style.width = '1px';
+    v.style.height = '1px';
+    v.style.opacity = '0.01';
+    v.style.pointerEvents = 'none';
+    document.body.appendChild(v);
+
+    let audioCtx = null;
+    try {
+      await new Promise((res, rej) => {
+        const to = setTimeout(() => rej(new Error('Could not read video metadata.')), 15000);
+        v.addEventListener('loadedmetadata', () => { clearTimeout(to); res(); }, { once: true });
+        v.addEventListener('error', () => { clearTimeout(to); rej(new Error('This video format could not be decoded in the browser.')); }, { once: true });
       });
-    }
-  }
+      const dur = isFinite(v.duration) && v.duration > 0 ? v.duration : 0;
+      if (!dur || !v.videoWidth || !v.videoHeight) {
+        throw new Error('Could not detect video size/duration for auto-compression.');
+      }
+      const maxEdge = dur > 180 ? 540 : dur > 75 ? 720 : 1080;
+      const scale = Math.min(1, maxEdge / Math.max(v.videoWidth, v.videoHeight));
+      const outW = Math.max(2, Math.round((v.videoWidth * scale) / 2) * 2);
+      const outH = Math.max(2, Math.round((v.videoHeight * scale) / 2) * 2);
+      const audioBps = 96000;
+      const totalBps = Math.floor((targetBytes * 8) / dur);
+      const videoBps = Math.max(320000, Math.min(4200000, totalBps - audioBps));
 
-  function queueVideoPoster(container) {
-    if (!container || container.dataset.posterQueued === '1' || container.dataset.posterDone === '1') return;
-    const src = container.dataset.videoSrc;
-    const title = container.dataset.videoTitle || '';
-    if (!src) return;
-    const presetPoster = container.dataset.videoPoster || getCachedPoster(src);
-    if (presetPoster) {
-      container.dataset.posterDone = '1';
-      container.innerHTML = '<img src="' + esc(presetPoster) + '" alt="' + esc(title) + '" loading="eager" decoding="async" referrerpolicy="no-referrer" onload="this.closest(\'.work-media,.cat-cover\')?.classList.add(\'ready\')">';
-      flushCachedImages(container);
-      return;
-    }
-    container.dataset.posterQueued = '1';
-    videoQueue.push(container);
-    processVideoQueue();
-  }
+      const canvas = document.createElement('canvas');
+      canvas.width = outW;
+      canvas.height = outH;
+      const ctx = canvas.getContext('2d');
+      const stream = canvas.captureStream(30);
 
-  function observeVideoPosters(root) {
-    const els = (root || document).querySelectorAll('.video-poster[data-video-src]');
-    if (!els.length) return;
-    if (!('IntersectionObserver' in window)) {
-      els.forEach(queueVideoPoster);
-      return;
-    }
-    if (!videoObserver) {
-      videoObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            videoObserver.unobserve(entry.target);
-            queueVideoPoster(entry.target);
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) {
+          audioCtx = new AC();
+          const source = audioCtx.createMediaElementSource(v);
+          const dest = audioCtx.createMediaStreamDestination();
+          source.connect(dest);
+          const aTracks = dest.stream.getAudioTracks();
+          if (aTracks.length) stream.addTrack(aTracks[0]);
+        }
+      } catch (e) {
+        v.muted = true;
+      }
+
+      const chunks = [];
+      const recorder = new MediaRecorder(stream, {
+        mimeType: mime,
+        videoBitsPerSecond: videoBps,
+        audioBitsPerSecond: audioBps
+      });
+      recorder.ondataavailable = ev => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+
+      const drawDone = new Promise((res, rej) => {
+        let rafId = 0;
+        let stopped = false;
+        const finishRec = () => {
+          if (stopped) return;
+          stopped = true;
+          cancelAnimationFrame(rafId);
+          try { if (recorder.state !== 'inactive') recorder.stop(); } catch (e) {}
+        };
+        recorder.addEventListener('stop', () => res());
+        recorder.addEventListener('error', ev => rej(ev.error || new Error('Video compression failed.')));
+        v.addEventListener('ended', finishRec, { once: true });
+
+        const renderFrame = () => {
+          if (stopped) return;
+          if (!v.paused && !v.ended) {
+            ctx.drawImage(v, 0, 0, outW, outH);
+            const pct = (v.currentTime / dur) * 100;
+            showCompressProgress(pct, 'Auto-shrinking video (' + fmtBytes(file.size) + ' → ~' + fmtBytes(targetBytes) + ') — keep tab open');
           }
+          if (!v.ended) rafId = requestAnimationFrame(renderFrame);
+        };
+
+        recorder.start(500);
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        v.play().then(() => {
+          rafId = requestAnimationFrame(renderFrame);
+        }).catch(() => {
+          v.muted = true;
+          v.play().then(() => {
+            rafId = requestAnimationFrame(renderFrame);
+          }).catch(() => {
+            stopped = true;
+            try { recorder.stop(); } catch (e) {}
+            rej(new Error('Browser blocked video playback for compression. Please tap Upload again.'));
+          });
         });
-      }, { rootMargin: '400px 0px' });
+      });
+
+      await drawDone;
+      const ext = mime.includes('mp4') ? 'mp4' : 'webm';
+      const outMime = ext === 'mp4' ? 'video/mp4' : 'video/webm';
+      const outBlob = new Blob(chunks, { type: outMime });
+      if (!outBlob.size) throw new Error('Compressed video was empty.');
+      const baseName = (file.name || 'video').replace(/\.[^.]+$/, '');
+      const outFile = new File([outBlob], baseName + '.' + ext, { type: outMime });
+      if (outFile.size > MAX_SITE_FILE_BYTES) {
+        throw new Error('Video is still ' + fmtBytes(outFile.size) + ' after auto-shrinking (limit 24.5 MB). Try trimming its length slightly.');
+      }
+      return { file: outFile, compressed: true, fromSize: file.size, toSize: outFile.size };
+    } finally {
+      hideCompressProgress();
+      try { v.pause(); v.removeAttribute('src'); v.load(); v.remove(); } catch (e) {}
+      try { if (audioCtx) audioCtx.close(); } catch (e) {}
+      try { URL.revokeObjectURL(srcUrl); } catch (e) {}
     }
-    els.forEach(el => {
-      if (el.dataset.posterDone === '1') return;
-      const preset = el.dataset.videoPoster || getCachedPoster(el.dataset.videoSrc);
-      if (preset) {
-        queueVideoPoster(el);
-      } else {
-        videoObserver.observe(el);
+  }
+
+  function queueFileUpload(file, targetPath) {
+    return new Promise((resolve, reject) => {
+      if (file.size > MAX_SITE_FILE_BYTES) {
+        reject(new Error(file.name + ' is ' + fmtBytes(file.size) + ' (over Cloudflare 25 MB limit).'));
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const res = String(reader.result || '');
+        const b64 = res.split(',')[1] || '';
+        const previewUrl = URL.createObjectURL(file);
+        pendingUploads.set(targetPath, { base64: b64, previewUrl });
+        updatePendingBanner();
+        resolve('/' + targetPath);
+      };
+      reader.onerror = () => reject(new Error('Could not read file ' + file.name));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function sanitizeFilename(name) {
+    const clean = (name || 'file').toLowerCase().replace(/[^a-z0-9._-]+/g, '-');
+    return Date.now() + '-' + clean;
+  }
+
+  async function ghRequest(path, token, opts = {}) {
+    const res = await fetch('https://api.github.com' + path, {
+      cache: 'no-store',
+      ...opts,
+      headers: {
+        'Accept': 'application/vnd.github+json',
+        'Authorization': 'Bearer ' + token,
+        'Content-Type': 'application/json',
+        ...(opts.headers || {})
       }
     });
-  }
-
-  function extractVideoPoster(container, onDone) {
-    const src = container.dataset.videoSrc;
-    const title = container.dataset.videoTitle || '';
-    if (!src) { onDone(); return; }
-    const v = document.createElement('video');
-    v.muted = true; v.playsInline = true; v.preload = 'metadata'; v.crossOrigin = 'anonymous';
-    let attempt = 0, done = false, settled = false;
-    const finish = () => { if (!settled) { settled = true; clearTimeout(timeoutId); onDone(); } };
-    const cleanup = () => { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} };
-    const showFallbackIcon = () => {
-      if (done) return;
-      done = true; container.dataset.posterDone = '1';
-      container.innerHTML = '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--sky);background:#0B132B">' + CAT_SVGS.video + '</div>';
-      markMediaReady(container);
-      cleanup();
-      finish();
-    };
-    const showFallbackVideo = () => {
-      if (done) return;
-      done = true; container.dataset.posterDone = '1';
-      v.style.width = '100%'; v.style.height = '100%'; v.style.objectFit = 'cover';
-      container.innerHTML = ''; container.appendChild(v);
-      markMediaReady(container);
-      finish();
-    };
-    const timeoutId = setTimeout(() => { if (!done) showFallbackIcon(); }, 6000);
-    v.addEventListener('loadeddata', () => {
-      const dur = isFinite(v.duration) && v.duration > 0 ? v.duration : 8;
-      try { v.currentTime = Math.min(4, Math.max(1.2, dur * 0.22)); } catch (e) {}
-    });
-    v.addEventListener('seeked', () => {
-      if (done || !v.videoWidth || !v.videoHeight) return;
-      try {
-        const w = Math.min(420, v.videoWidth);
-        const h = Math.round((v.videoHeight / v.videoWidth) * w);
-        const canvas = document.createElement('canvas');
-        canvas.width = w; canvas.height = h;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) { showFallbackVideo(); return; }
-        ctx.drawImage(v, 0, 0, w, h);
-        const data = ctx.getImageData(0, 0, w, h).data;
-        let sum = 0, samples = 0;
-        const step = Math.max(4, Math.floor(data.length / 400)) * 4;
-        for (let i = 0; i < data.length; i += step) { sum += (data[i] + data[i + 1] + data[i + 2]) / 3; samples++; }
-        const avg = samples ? sum / samples : 255;
-        if (avg < 16 && attempt < 2 && isFinite(v.duration) && v.duration > 3) {
-          attempt++; v.currentTime = Math.min(v.duration - 0.4, v.currentTime + Math.max(1.8, v.duration * 0.2)); return;
-        }
-        const url = canvas.toDataURL('image/jpeg', 0.65);
-        setCachedPoster(src, url);
-        done = true; container.dataset.posterDone = '1';
-        container.innerHTML = '<img src="' + url + '" alt="' + esc(title) + '" decoding="async">';
-        markMediaReady(container);
-        cleanup();
-        finish();
-      } catch (err) { showFallbackVideo(); }
-    });
-    v.addEventListener('error', () => {
-      if (v.hasAttribute('crossorigin')) { v.removeAttribute('crossorigin'); v.src = src; v.load(); }
-      else showFallbackIcon();
-    });
-    v.src = src;
-  }
-
-  function hydrateSlide(slideEl) {
-    if (!slideEl) return;
-    const lazyImg = slideEl.querySelector('img[data-src]');
-    if (lazyImg) {
-      lazyImg.src = lazyImg.dataset.src;
-      lazyImg.removeAttribute('data-src');
+    const text = await res.text();
+    let json = {};
+    try { json = text ? JSON.parse(text) : {}; } catch (e) {}
+    if (!res.ok) {
+      const err = new Error(json.message || ('GitHub HTTP ' + res.status));
+      err.status = res.status;
+      throw err;
     }
-    const vp = slideEl.querySelector('.video-poster[data-video-src]');
-    if (vp) queueVideoPoster(vp);
+    return json;
+  }
+
+  async function verifyRepoWriteAccess(c) {
+    const repoInfo = await ghRequest('/repos/' + encodeURIComponent(c.owner) + '/' + encodeURIComponent(c.repo), c.token);
+    if (!repoInfo.permissions || !repoInfo.permissions.push) {
+      throw new Error('This token does not have Read & Write permission for ' + c.owner + '/' + c.repo + '.');
+    }
+  }
+
+  async function ghGetFile(c, filePath) {
+    const bust = Date.now() + '-' + Math.random().toString(36).slice(2, 7);
+    return ghRequest('/repos/' + encodeURIComponent(c.owner) + '/' + encodeURIComponent(c.repo) + '/contents/' + filePath + '?ref=' + encodeURIComponent(c.branch) + '&_t=' + bust, c.token);
+  }
+
+  async function ghPutFile(c, filePath, base64Content, message) {
+    let lastErr;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      let sha;
+      try { const existing = await ghGetFile(c, filePath); sha = existing.sha; } catch (e) {}
+      try {
+        return await ghRequest('/repos/' + encodeURIComponent(c.owner) + '/' + encodeURIComponent(c.repo) + '/contents/' + filePath, c.token, {
+          method: 'PUT',
+          body: JSON.stringify({ message, content: base64Content, branch: c.branch, ...(sha ? { sha } : {}) })
+        });
+      } catch (err) {
+        lastErr = err;
+        const isShaConflict = err && (err.status === 409 || /does not match/i.test(err.message || ''));
+        if (!isShaConflict || attempt === 2) throw err;
+        await new Promise(r => setTimeout(r, 450 * (attempt + 1)));
+      }
+    }
+    throw lastErr;
+  }
+
+  async function loadFromGitHub(c) {
+    const [siteFile, workFile] = await Promise.all([
+      ghGetFile(c, 'content/site.json').catch(() => null),
+      ghGetFile(c, 'content/work.json').catch(() => null)
+    ]);
+    if (siteFile && siteFile.content) siteData = mergeSite(JSON.parse(base64ToUtf8(siteFile.content)));
+    if (workFile && workFile.content) workData = mergeWork(JSON.parse(base64ToUtf8(workFile.content)));
+    renderAll();
+    saveDraftLocal();
+  }
+
+  function showAuthScreen() {
+    activeCreds = null;
+    document.getElementById('adminWorkspace').classList.add('hidden');
+    document.getElementById('authGate').classList.remove('hidden');
+    const hasVault = Boolean(localStorage.getItem(VAULT_KEY));
+    document.getElementById('unlockForm').classList.toggle('hidden', !hasVault);
+    document.getElementById('setupForm').classList.toggle('hidden', hasVault);
+    document.getElementById('unlockPass').value = '';
+    const isDev = location.hostname === 'localhost' || location.hostname.endsWith('.run.app');
+    document.getElementById('demoPreviewBtn').classList.toggle('hidden', !isDev);
   }
 
   function getAnalyticsNs() {
     const h = (location.hostname || 'nakibus-portfolio').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, '');
     return h || 'nakibus-portfolio';
   }
-  function getDhakaDayKey() {
-    try { return 'day-' + new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka' }).format(new Date()); }
-    catch (e) { return 'day-' + new Date().toISOString().slice(0, 10); }
+  function getDhakaDayOffset(daysAgo) {
+    const d = new Date(Date.now() - daysAgo * 86400000);
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka' }).format(d); }
+    catch (e) { return d.toISOString().slice(0, 10); }
   }
-  function hitMetric(key) {
+  async function fetchCounterVal(ns, key) {
     try {
-      if (new URLSearchParams(location.search).has('preview')) return;
-      if (localStorage.getItem('nakibus_ignore_my_visits') === '1') return;
-      fetch('https://abacus.jasoncameron.dev/hit/' + getAnalyticsNs() + '/' + encodeURIComponent(key), { keepalive: true }).catch(() => {});
-    } catch (e) {}
+      const r = await fetch('https://abacus.jasoncameron.dev/info/' + ns + '/' + encodeURIComponent(key));
+      if (!r.ok) return 0;
+      const d = await r.json();
+      return d && d.exists && Number(d.value) > 0 ? Number(d.value) : 0;
+    } catch (e) { return 0; }
   }
-  function trackSiteVisit() {
-    try {
-      if (new URLSearchParams(location.search).has('preview')) return;
-      if (localStorage.getItem('nakibus_ignore_my_visits') === '1') return;
-      if (sessionStorage.getItem('nakibus_session_counted') === '1') return;
-      sessionStorage.setItem('nakibus_session_counted', '1');
-      hitMetric('total-views');
-      hitMetric(getDhakaDayKey());
-      if (localStorage.getItem('nakibus_visitor_counted') !== '1') {
-        localStorage.setItem('nakibus_visitor_counted', '1');
-        hitMetric('unique-visitors');
-      }
-    } catch (e) {}
-  }
+  async function loadAnalytics() {
+    const ns = getAnalyticsNs();
+    const days = Array.from({ length: 7 }, (_, i) => getDhakaDayOffset(i));
+    const cats = (workData.services || []).map(s => s.name).filter(Boolean);
+    const [uniqueVal, totalVal, dayVals, catVals] = await Promise.all([
+      fetchCounterVal(ns, 'unique-visitors'),
+      fetchCounterVal(ns, 'total-views'),
+      Promise.all(days.map(d => fetchCounterVal(ns, 'day-' + d))),
+      Promise.all(cats.map(c => fetchCounterVal(ns, 'cat-' + c.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''))))
+    ]);
+    const todayVal = dayVals[0] || 0;
+    const weekVal = dayVals.reduce((a, b) => a + b, 0);
+    document.getElementById('kpiUnique').textContent = uniqueVal.toLocaleString('en-US');
+    document.getElementById('kpiTotal').textContent = totalVal.toLocaleString('en-US');
+    document.getElementById('kpiToday').textContent = todayVal.toLocaleString('en-US');
+    document.getElementById('kpiWeek').textContent = weekVal.toLocaleString('en-US');
 
-  function trackCatSlug(catName) {
-    if (!catName) return;
-    const slug = catName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    if (slug) hitMetric('cat-' + slug);
-  }
-
-  function renderGallery() {
-    const catFiltersEl = document.getElementById('cat-filters');
-    const subFiltersEl = document.getElementById('sub-filters');
-    const countEl = document.getElementById('gallery-count');
-    const gridEl = document.getElementById('gallery-grid');
-    const moreWrap = document.getElementById('more-wrap');
-    const moreBtn = document.getElementById('gallery-more');
-
-    const catNames = ['All'].concat(SERVICES.map(sv => sv.name));
-    catFiltersEl.innerHTML = catNames.map(name => {
-      const cnt = name === 'All' ? ALL_ITEMS.length : ALL_ITEMS.filter(it => it.cat === name).length;
-      return '<button type="button" class="filter-btn' + (activeCat === name ? ' active' : '') + '" role="tab" aria-selected="' + (activeCat === name) + '" data-filter-cat="' + esc(name) + '"><span>' + esc(name) + '</span><span class="cnt">' + cnt + '</span></button>';
+    const maxDay = Math.max(1, ...dayVals);
+    document.getElementById('dailyChart').innerHTML = days.map((d, idx) => {
+      const v = dayVals[idx] || 0;
+      const pct = v > 0 ? Math.max(6, Math.round((v / maxDay) * 100)) : 0;
+      const label = idx === 0 ? 'Today' : idx === 1 ? 'Yesterday' : d.slice(5);
+      return '<div class="bar-row"><span style="color:var(--muted)">' + esc(label) + '</span><div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div><strong style="text-align:right">' + v + '</strong></div>';
     }).join('');
 
-    document.querySelectorAll('#work-grid .cat-card').forEach(card => {
-      card.classList.toggle('selected', card.dataset.catName === activeCat);
-    });
+    const maxCat = Math.max(1, ...catVals);
+    document.getElementById('categoryChart').innerHTML = cats.length
+      ? cats.map((name, idx) => {
+          const v = catVals[idx] || 0;
+          const pct = v > 0 ? Math.max(6, Math.round((v / maxCat) * 100)) : 0;
+          return '<div class="bar-row"><span style="color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(name) + '</span><div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div><strong style="text-align:right">' + v + '</strong></div>';
+        }).join('')
+      : '<p style="font-size:0.82rem;color:var(--muted)">No categories yet.</p>';
+  }
 
-    const subs = activeCat === 'All'
-      ? []
-      : Array.from(new Set(ALL_ITEMS.filter(it => it.cat === activeCat).map(it => it.sub).filter(Boolean)));
-    if (subs.length > 1) {
-      subFiltersEl.hidden = false;
-      subFiltersEl.innerHTML = ['All'].concat(subs).map(sub =>
-        '<button type="button" class="sub-btn' + (activeSub === sub ? ' active' : '') + '" data-filter-sub="' + esc(sub) + '">' + esc(sub) + '</button>'
-      ).join('');
+  function enterWorkspace(creds) {
+    activeCreds = creds;
+    document.getElementById('authGate').classList.add('hidden');
+    document.getElementById('adminWorkspace').classList.remove('hidden');
+    const badge = document.getElementById('connBadge');
+    const summary = document.getElementById('repoSummaryText');
+    if (creds && creds.token) {
+      badge.textContent = 'Connected: ' + creds.owner + '/' + creds.repo + ' (' + creds.branch + ')';
+      badge.className = 'badge-status ok';
+      summary.textContent = creds.owner + '/' + creds.repo + ' · Branch: ' + creds.branch + ' (Encrypted on this device)';
     } else {
-      subFiltersEl.hidden = true;
-      subFiltersEl.innerHTML = '';
+      badge.textContent = 'Local Demo Mode';
+      badge.className = 'badge-status';
+      summary.textContent = 'Local preview mode (connect GitHub token to publish live).';
     }
+    const chk = document.getElementById('ignoreMyVisitsChk');
+    if (chk) chk.checked = localStorage.getItem('nakibus_ignore_my_visits') === '1';
+    loadAnalytics();
+  }
 
-    const filtered = ALL_ITEMS.filter(it => {
-      if (activeCat !== 'All' && it.cat !== activeCat) return false;
-      if (activeSub !== 'All' && it.sub !== activeSub) return false;
-      return true;
-    });
-    DISPLAYED_ITEMS = (showAllWorks || activeSub !== 'All') ? filtered : filtered.slice(0, INITIAL_COUNT);
-    countEl.textContent = 'Showing ' + DISPLAYED_ITEMS.length + ' of ' + filtered.length + ' works';
+  document.getElementById('setupForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const owner = document.getElementById('suOwner').value.trim();
+    const repo = document.getElementById('suRepo').value.trim();
+    const branch = document.getElementById('suBranch').value.trim();
+    const token = document.getElementById('suToken').value.trim();
+    const p1 = document.getElementById('suPass').value;
+    const p2 = document.getElementById('suPass2').value;
+    if (p1.length < 6) { showBanner('setupMsg', 'Password must be at least 6 characters.', 'err'); return; }
+    if (p1 !== p2) { showBanner('setupMsg', 'Passwords do not match.', 'err'); return; }
 
-    if (!filtered.length) {
-      const isMeta = /meta|market|ads?\b/i.test(activeCat);
-      gridEl.innerHTML = '<div class="gallery-empty"><h3>' + (isMeta ? '20+ Meta Ad Campaigns Managed' : 'No items added yet') + '</h3><p>' +
-        (isMeta ? 'Campaign case studies and ad results are shared directly on request.' : 'Upload photos or videos in this category from the Admin panel.') + '</p>' +
-        (isMeta ? '<a href="#contact" class="btn-primary">Discuss a Campaign ↗</a>' : '') + '</div>';
-      moreWrap.hidden = true;
+    const btn = document.getElementById('setupBtn');
+    btn.disabled = true;
+    showBanner('setupMsg', 'Verifying GitHub token and encrypting access...');
+    try {
+      const creds = { owner, repo, branch, token };
+      await verifyRepoWriteAccess(creds);
+      const vault = await encryptVault(creds, p1);
+      localStorage.setItem(VAULT_KEY, JSON.stringify(vault));
+      document.getElementById('suToken').value = '';
+      document.getElementById('suPass').value = '';
+      document.getElementById('suPass2').value = '';
+      enterWorkspace(creds);
+      showStatus('Admin secured & unlocked! Loading live site content...');
+      await loadFromGitHub(creds);
+      showStatus('Connected! Password lock active & live content loaded from ' + branch + '.', 'ok');
+    } catch (err) {
+      showBanner('setupMsg', err.message, 'err');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById('unlockForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const pass = document.getElementById('unlockPass').value;
+    const btn = document.getElementById('unlockBtn');
+    btn.disabled = true;
+    try {
+      const raw = JSON.parse(localStorage.getItem(VAULT_KEY) || 'null');
+      if (!raw) { showAuthScreen(); return; }
+      const creds = await decryptVault(raw, pass);
+      document.getElementById('unlockPass').value = '';
+      enterWorkspace(creds);
+      showStatus('Unlocked! Loading latest content from GitHub...');
+      await loadFromGitHub(creds);
+      showStatus('Unlocked and synced with ' + creds.owner + '/' + creds.repo + ' (' + creds.branch + ').', 'ok');
+    } catch (err) {
+      showBanner('unlockMsg', 'Wrong password or corrupted vault. Please try again.', 'err');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById('resetVaultBtn').addEventListener('click', () => {
+    localStorage.removeItem(VAULT_KEY);
+    showAuthScreen();
+  });
+
+  document.getElementById('lockNowBtn').addEventListener('click', () => {
+    showAuthScreen();
+  });
+
+  document.getElementById('demoPreviewBtn').addEventListener('click', () => {
+    enterWorkspace(null);
+    renderAll();
+    showStatus('Local preview mode unlocked. You can inspect and test every editor tab.');
+  });
+
+  document.getElementById('changePassForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!activeCreds || !activeCreds.token) {
+      showStatus('Connect with GitHub first to set an encrypted vault password.', 'err');
       return;
     }
+    const p1 = document.getElementById('newPass1').value;
+    const p2 = document.getElementById('newPass2').value;
+    if (p1.length < 6) { showStatus('Password must be at least 6 characters.', 'err'); return; }
+    if (p1 !== p2) { showStatus('New passwords do not match.', 'err'); return; }
+    const vault = await encryptVault(activeCreds, p1);
+    localStorage.setItem(VAULT_KEY, JSON.stringify(vault));
+    document.getElementById('newPass1').value = '';
+    document.getElementById('newPass2').value = '';
+    showStatus('Admin password updated and vault re-encrypted!', 'ok');
+  });
 
-    gridEl.innerHTML = DISPLAYED_ITEMS.map((it, idx) => {
-      const eager = idx < 12;
-      const loadAttr = eager ? 'eager' : 'lazy';
-      const prioAttr = idx < 4 ? ' fetchpriority="high"' : '';
-      const poster = it.type === 'vid' ? (it.poster || getCachedPoster(it.src) || '') : '';
-      const imgUrl = it.thumb || it.src;
-      const media = it.type === 'vid'
-        ? (poster
-            ? '<img src="' + esc(poster) + '" alt="' + esc(it.sub || it.cat) + '" loading="' + loadAttr + '"' + prioAttr + ' decoding="async" referrerpolicy="no-referrer" onload="this.closest(\'.work-media\')?.classList.add(\'ready\')"><span class="work-play"><span class="work-play-dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></span></span>'
-            : '<div class="video-poster" style="width:100%;height:100%" data-video-src="' + esc(it.src) + '" data-video-title="' + esc(it.sub || it.cat) + '"></div><span class="work-play"><span class="work-play-dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></span></span>')
-        : '<img src="' + esc(imgUrl) + '" alt="' + esc(it.sub || it.cat) + '" loading="' + loadAttr + '"' + prioAttr + ' decoding="async" referrerpolicy="no-referrer" onload="this.closest(\'.work-media\')?.classList.add(\'ready\')">';
-      return '<button type="button" class="work-tile" data-lb-idx="' + idx + '">' +
-        '<div class="work-media' + (poster ? ' ready' : '') + '">' + media + '</div>' +
-        '<div class="work-meta">' +
-          '<div class="work-title">' + esc(it.sub || it.cat) + '</div>' +
-          '<div class="work-sub">' + esc(it.cat) + (it.type === 'vid' ? ' · <span class="vid-lbl">Video</span>' : '') + '</div>' +
+  document.getElementById('reloadLiveBtn').addEventListener('click', async () => {
+    if (!activeCreds || !activeCreds.token) return;
+    showStatus('Reloading live files from GitHub...');
+    try {
+      await loadFromGitHub(activeCreds);
+      showStatus('Live data reloaded cleanly.', 'ok');
+    } catch (err) { showStatus(err.message, 'err'); }
+  });
+
+  document.getElementById('wipeDeviceBtn').addEventListener('click', () => {
+    localStorage.removeItem(VAULT_KEY);
+    showAuthScreen();
+  });
+
+  // Auto-lock after 30 minutes idle
+  let idleTimer = 0;
+  function bumpIdle() {
+    clearTimeout(idleTimer);
+    if (activeCreds) idleTimer = setTimeout(showAuthScreen, 30 * 60 * 1000);
+  }
+  ['click', 'keydown', 'input'].forEach(ev => document.addEventListener(ev, bumpIdle));
+
+  function renderSimpleInputs() {
+    document.querySelectorAll('[data-site]').forEach(el => {
+      const k = el.dataset.site;
+      el.value = siteData[k] == null ? '' : siteData[k];
+    });
+    document.querySelectorAll('[data-theme]').forEach(el => {
+      const k = el.dataset.theme;
+      el.value = siteData.theme[k] == null ? '' : siteData.theme[k];
+    });
+    document.getElementById('logoPreview').src = resolveThumbUrl(siteData.logo || 'logo.png');
+    document.getElementById('heroPhotoPreview').src = resolveThumbUrl(siteData.hero_photo || 'hero-photo.png');
+  }
+
+  document.querySelectorAll('[data-site]').forEach(el => {
+    el.addEventListener('input', () => {
+      siteData[el.dataset.site] = el.value;
+      if (el.dataset.site === 'logo') document.getElementById('logoPreview').src = resolveThumbUrl(el.value);
+      if (el.dataset.site === 'hero_photo') document.getElementById('heroPhotoPreview').src = resolveThumbUrl(el.value);
+      saveDraftLocal();
+    });
+  });
+
+  document.querySelectorAll('[data-theme]').forEach(el => {
+    el.addEventListener('input', () => {
+      const k = el.dataset.theme;
+      siteData.theme[k] = k === 'slideIntervalMs' ? Number(el.value || 3200) : el.value;
+      document.querySelectorAll('[data-theme="' + k + '"]').forEach(peer => { if (peer !== el) peer.value = el.value; });
+      saveDraftLocal();
+    });
+  });
+
+  document.querySelectorAll('[data-preset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      siteData.theme = { ...THEME_PRESETS[btn.dataset.preset] };
+      renderSimpleInputs(); saveDraftLocal();
+      showStatus('Applied theme preset: ' + btn.textContent, 'ok');
+    });
+  });
+
+  document.getElementById('logoUpload').addEventListener('change', async e => {
+    const raw = e.target.files[0]; if (!raw) return;
+    try {
+      showCompressProgress(35, 'Optimizing logo (' + fmtBytes(raw.size) + ')...');
+      const opt = await autoOptimizeImageFile(raw, 1024 * 1024, 1024);
+      hideCompressProgress();
+      siteData.logo = await queueFileUpload(opt.file, 'uploads/' + sanitizeFilename(opt.file.name));
+      renderSimpleInputs(); saveDraftLocal();
+      const note = opt.resized ? ' (' + fmtBytes(opt.fromSize) + ' → ' + fmtBytes(opt.toSize) + ')' : '';
+      showStatus('Logo queued' + note + '! Click "Save & Publish Live" to push to website.', 'ok');
+    } catch (err) { hideCompressProgress(); showStatus(err.message, 'err'); }
+    e.target.value = '';
+  });
+
+  document.getElementById('heroPhotoUpload').addEventListener('change', async e => {
+    const raw = e.target.files[0]; if (!raw) return;
+    try {
+      showCompressProgress(35, 'Optimizing portrait (' + fmtBytes(raw.size) + ')...');
+      const opt = await autoOptimizeImageFile(raw, 2 * 1024 * 1024, 1600);
+      hideCompressProgress();
+      siteData.hero_photo = await queueFileUpload(opt.file, 'uploads/' + sanitizeFilename(opt.file.name));
+      renderSimpleInputs(); saveDraftLocal();
+      const note = opt.resized ? ' (' + fmtBytes(opt.fromSize) + ' → ' + fmtBytes(opt.toSize) + ')' : '';
+      showStatus('Hero photo queued' + note + '! Click "Save & Publish Live" to push to website.', 'ok');
+    } catch (err) { hideCompressProgress(); showStatus(err.message, 'err'); }
+    e.target.value = '';
+  });
+
+  function renderStatsEditor() {
+    document.getElementById('statsEditor').innerHTML = siteData.stats.map((st, idx) =>
+      '<div class="item-box">' +
+        '<div class="grid-3">' +
+          '<div class="field"><label>Number</label><input class="input" type="number" data-st-idx="' + idx + '" data-k="number" value="' + esc(st.number) + '" /></div>' +
+          '<div class="field"><label>Suffix (e.g. + or + Years)</label><input class="input" data-st-idx="' + idx + '" data-k="suffix" value="' + esc(st.suffix) + '" /></div>' +
+          '<div class="field"><label>Label</label><div class="row"><input class="input" style="flex:1" data-st-idx="' + idx + '" data-k="label" value="' + esc(st.label) + '" /><button type="button" class="btn btn-sm btn-danger" data-st-del="' + idx + '">✕</button></div></div>' +
         '</div>' +
-      '</button>';
-    }).join('');
-
-    flushCachedImages(gridEl);
-    observeVideoPosters(gridEl);
-
-    if (filtered.length > INITIAL_COUNT && activeSub === 'All') {
-      moreWrap.hidden = false;
-      moreBtn.textContent = showAllWorks ? 'Show Less' : 'Show All (' + filtered.length + ')';
-    } else {
-      moreWrap.hidden = true;
-    }
+      '</div>'
+    ).join('');
   }
 
-  function selectCategory(catName, shouldScroll) {
-    activeCat = catName;
-    activeSub = 'All';
-    showAllWorks = catName !== 'All';
-    if (catName !== 'All') trackCatSlug(catName);
-    renderGallery();
-    if (shouldScroll) {
-      const tb = document.getElementById('gallery-toolbar');
-      if (tb) tb.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+  document.getElementById('addStatBtn').addEventListener('click', () => {
+    siteData.stats.push({ number: 50, suffix: '+', label: 'Happy Clients' });
+    renderStatsEditor(); saveDraftLocal();
+  });
+
+  document.getElementById('statsEditor').addEventListener('input', e => {
+    const i = e.target.dataset.stIdx, k = e.target.dataset.k;
+    if (i == null || !k) return;
+    siteData.stats[i][k] = k === 'number' ? Number(e.target.value || 0) : e.target.value;
+    saveDraftLocal();
+  });
+
+  document.getElementById('statsEditor').addEventListener('click', e => {
+    const del = e.target.closest('[data-st-del]');
+    if (del) { siteData.stats.splice(+del.dataset.stDel, 1); renderStatsEditor(); saveDraftLocal(); }
+  });
+
+  function renderWorkEditor() {
+    const hc = countHiddenItems();
+    const summaryHtml = hc.total > 0
+      ? '<div class="hidden-summary"><strong>' + hc.total + ' item' + (hc.total === 1 ? '' : 's') + ' hidden from visitors</strong> (' +
+        [hc.cats ? hc.cats + ' category' : '', hc.projs ? hc.projs + ' sub-category' : '', hc.media ? hc.media + ' photo/video' : ''].filter(Boolean).join(', ') +
+        ') — nothing is deleted. Click <strong>Show</strong> anytime to bring them back, then press <strong>Save &amp; Publish Live</strong>.</div>'
+      : '';
+    document.getElementById('workEditor').innerHTML = summaryHtml + workData.services.map((cat, ci) =>
+      '<div class="item-box' + (cat.hidden ? ' is-hidden-box' : '') + '">' +
+        '<div class="item-top">' +
+          '<div class="row" style="flex:1">' +
+            '<strong style="color:var(--sky);font-family:JetBrains Mono,monospace">0' + (ci + 1) + '</strong>' +
+            '<input class="input" style="max-width:260px;font-weight:700" data-cat-name="' + ci + '" value="' + esc(cat.name) + '" />' +
+            (cat.hidden ? '<span class="hidden-badge">Hidden</span>' : '') +
+          '</div>' +
+          '<div class="row">' +
+            '<button type="button" class="btn btn-sm ' + (cat.hidden ? 'btn-show' : 'btn-hide') + '" data-cat-toggle-hide="' + ci + '">' + (cat.hidden ? 'Show Category' : 'Hide') + '</button>' +
+            '<button type="button" class="btn btn-sm" data-add-proj="' + ci + '">+ Sub-category</button>' +
+            '<button type="button" class="btn btn-sm" data-cat-up="' + ci + '">↑</button>' +
+            '<button type="button" class="btn btn-sm" data-cat-dn="' + ci + '">↓</button>' +
+            '<button type="button" class="btn btn-sm btn-danger" data-cat-del="' + ci + '">Delete</button>' +
+          '</div>' +
+        '</div>' +
+        ((cat.projects || []).length === 0
+          ? '<p style="font-size:0.82rem;color:var(--muted)">No sub-categories yet. Click "+ Sub-category" to add photos or videos.</p>'
+          : (cat.projects || []).map((p, pi) =>
+              '<div class="sub-box' + (p.hidden ? ' is-hidden-box' : '') + '" style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:12px">' +
+                '<div class="item-top">' +
+                  '<div class="grid-2" style="flex:1">' +
+                    '<div class="field"><label>Sub-category Title ' + (p.hidden ? '<span class="hidden-badge" style="margin-left:6px">Hidden</span>' : '') + '</label><input class="input" data-p-ci="' + ci + '" data-p-pi="' + pi + '" data-pk="title" value="' + esc(p.title) + '" /></div>' +
+                    '<div class="field"><label>External Link (optional)</label><input class="input" data-p-ci="' + ci + '" data-p-pi="' + pi + '" data-pk="link" value="' + esc(p.link || '') + '" placeholder="https://..." /></div>' +
+                  '</div>' +
+                  '<div class="row">' +
+                    '<button type="button" class="btn btn-sm ' + (p.hidden ? 'btn-show' : 'btn-hide') + '" data-proj-toggle-hide="' + ci + ':' + pi + '">' + (p.hidden ? 'Show' : 'Hide') + '</button>' +
+                    '<button type="button" class="btn btn-sm btn-danger" data-proj-del="' + ci + ':' + pi + '">Remove</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="field">' +
+                  '<div class="item-top"><label>Images (' + (p.images || []).length + ')</label><label class="btn btn-sm upload-lbl">+ Upload Images<input type="file" accept="image/*" multiple data-up-img="' + ci + ':' + pi + '" /></label></div>' +
+                  '<div class="row"><input class="input" style="flex:1;min-width:180px" placeholder="Or paste image URL (https://...)" data-url-img-in="' + ci + ':' + pi + '" /><button type="button" class="btn btn-sm" data-add-img-url="' + ci + ':' + pi + '">Add URL</button></div>' +
+                  ((p.images || []).length ? '<div class="media-grid">' + p.images.map((img, ii) => {
+                    const pend = isMediaPending(img);
+                    const hid = isHiddenMedia(p, img);
+                    const hasThumb = Boolean(p.imageThumbs && p.imageThumbs[img]);
+                    return '<div class="media-tile' + (hid ? ' is-hidden' : '') + '">' +
+                      '<img src="' + esc(resolveThumbUrl(hasThumb ? p.imageThumbs[img] : img)) + '" alt="" loading="lazy" />' +
+                      '<button type="button" class="media-hide" data-toggle-hide-img="' + ci + ':' + pi + ':' + ii + '" title="' + (hid ? 'Show image on site' : 'Hide image without deleting') + '">' + (hid ? 'Show' : 'Hide') + '</button>' +
+                      '<span class="upload-state ' + (pend ? 'pending' : 'saved') + '">' + (pend ? 'Pending' : (hasThumb ? 'Fast' : 'Saved')) + '</span>' +
+                      (hid ? '<span class="hidden-badge">Hidden</span>' : '') +
+                      '<button type="button" class="media-del" data-del-img="' + ci + ':' + pi + ':' + ii + '" title="Delete image permanently">✕</button>' +
+                    '</div>';
+                  }).join('') + '</div>' : '') +
+                '</div>' +
+                '<div class="field">' +
+                  '<div class="item-top"><label>Videos (' + (p.videos || []).length + ')</label><label class="btn btn-sm upload-lbl">+ Upload MP4 Video<input type="file" accept="video/mp4,video/*" data-up-vid="' + ci + ':' + pi + '" /></label></div>' +
+                  '<div class="row"><input class="input" style="flex:1;min-width:180px" placeholder="Or paste video MP4 URL (https://...)" data-url-vid-in="' + ci + ':' + pi + '" /><button type="button" class="btn btn-sm" data-add-vid-url="' + ci + ':' + pi + '">Add URL</button></div>' +
+                  ((p.videos || []).length ? '<div style="display:flex;flex-direction:column;gap:6px">' + p.videos.map((v, vi) => {
+                    const pend = isMediaPending(v);
+                    const hid = isHiddenMedia(p, v);
+                    const hasPoster = Boolean(p.videoPosters && p.videoPosters[v]);
+                    return '<div class="video-chip' + (hid ? ' is-hidden' : '') + '">' +
+                      '<span class="vid-name">▶ ' + esc(v) + '</span>' +
+                      (hasPoster ? '<span class="poster-badge">Fast Poster</span>' : '') +
+                      (hid ? '<span class="hidden-badge">Hidden</span>' : '') +
+                      '<span class="upload-state ' + (pend ? 'pending' : 'saved') + '">' + (pend ? 'Pending' : 'Saved') + '</span>' +
+                      '<button type="button" class="btn btn-sm ' + (hid ? 'btn-show' : 'btn-hide') + '" data-toggle-hide-vid="' + ci + ':' + pi + ':' + vi + '">' + (hid ? 'Show' : 'Hide') + '</button>' +
+                      '<button type="button" class="btn btn-sm btn-danger" data-del-vid="' + ci + ':' + pi + ':' + vi + '">Remove</button>' +
+                    '</div>';
+                  }).join('') + '</div>' : '') +
+                '</div>' +
+              '</div>'
+            ).join('')) +
+      '</div>'
+    ).join('');
+    updateOptSummary();
   }
 
-  function countUp(el) {
-    const end = +el.dataset.count, suf = el.dataset.suffix || '';
-    let frame = 0, active = false;
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !active) {
-        active = true;
-        const start = performance.now(), dur = 1600;
-        const tick = now => {
-          const p = Math.min((now - start) / dur, 1);
-          const curve = end <= 25 ? p : 1 - Math.pow(1 - p, 3);
-          const cur = Math.floor(end * curve);
-          el.textContent = (end >= 1000 ? cur.toLocaleString('en-US') : cur) + suf;
-          if (p < 1) frame = requestAnimationFrame(tick);
-          else el.textContent = (end >= 1000 ? end.toLocaleString('en-US') : end) + suf;
-        };
-        frame = requestAnimationFrame(tick);
-      } else if (!e.isIntersecting && active) {
-        active = false;
-        if (frame) cancelAnimationFrame(frame);
-        el.textContent = '0' + suf;
+  document.getElementById('addCatBtn').addEventListener('click', () => {
+    workData.services.push({ name: 'New Category', hidden: false, projects: [] });
+    renderWorkEditor(); saveDraftLocal();
+  });
+
+  const workEl = document.getElementById('workEditor');
+  workEl.addEventListener('input', e => {
+    if (e.target.dataset.catName != null) {
+      workData.services[+e.target.dataset.catName].name = e.target.value; saveDraftLocal();
+    } else if (e.target.dataset.pk) {
+      workData.services[+e.target.dataset.pCi].projects[+e.target.dataset.pPi][e.target.dataset.pk] = e.target.value; saveDraftLocal();
+    }
+  });
+
+  workEl.addEventListener('click', e => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.catToggleHide != null) {
+      const cat = workData.services[+t.dataset.catToggleHide];
+      cat.hidden = !cat.hidden;
+      renderWorkEditor(); saveDraftLocal();
+      showStatus((cat.hidden ? 'Category hidden from site' : 'Category visible again') + ' — click "Save & Publish Live" to apply.', 'ok');
+    } else if (t.dataset.projToggleHide) {
+      const [ci, pi] = t.dataset.projToggleHide.split(':').map(Number);
+      const p = workData.services[ci].projects[pi];
+      p.hidden = !p.hidden;
+      renderWorkEditor(); saveDraftLocal();
+      showStatus((p.hidden ? 'Sub-category hidden from site' : 'Sub-category visible again') + ' — click "Save & Publish Live" to apply.', 'ok');
+    } else if (t.dataset.toggleHideImg) {
+      const [ci, pi, ii] = t.dataset.toggleHideImg.split(':').map(Number);
+      const p = workData.services[ci].projects[pi];
+      const img = p.images[ii];
+      const nowHidden = toggleHiddenMedia(p, img);
+      renderWorkEditor(); saveDraftLocal();
+      showStatus((nowHidden ? 'Image hidden (not deleted)' : 'Image visible again') + ' — click "Save & Publish Live" to apply.', 'ok');
+    } else if (t.dataset.toggleHideVid) {
+      const [ci, pi, vi] = t.dataset.toggleHideVid.split(':').map(Number);
+      const p = workData.services[ci].projects[pi];
+      const vid = p.videos[vi];
+      const nowHidden = toggleHiddenMedia(p, vid);
+      renderWorkEditor(); saveDraftLocal();
+      showStatus((nowHidden ? 'Video hidden (not deleted)' : 'Video visible again') + ' — click "Save & Publish Live" to apply.', 'ok');
+    } else if (t.dataset.addProj != null) {
+      workData.services[+t.dataset.addProj].projects.push({ title: 'New Sub-category', link: '', hidden: false, images: [], videos: [], hiddenMedia: [], imageThumbs: {}, videoPosters: {} });
+      renderWorkEditor(); saveDraftLocal();
+    } else if (t.dataset.catUp != null) {
+      const i = +t.dataset.catUp;
+      if (i > 0) { const tmp = workData.services[i]; workData.services[i] = workData.services[i - 1]; workData.services[i - 1] = tmp; renderWorkEditor(); saveDraftLocal(); }
+    } else if (t.dataset.catDn != null) {
+      const i = +t.dataset.catDn;
+      if (i < workData.services.length - 1) { const tmp = workData.services[i]; workData.services[i] = workData.services[i + 1]; workData.services[i + 1] = tmp; renderWorkEditor(); saveDraftLocal(); }
+    } else if (t.dataset.catDel != null) {
+      workData.services.splice(+t.dataset.catDel, 1); renderWorkEditor(); saveDraftLocal();
+    } else if (t.dataset.projDel) {
+      const [ci, pi] = t.dataset.projDel.split(':').map(Number);
+      workData.services[ci].projects.splice(pi, 1); renderWorkEditor(); saveDraftLocal();
+    } else if (t.dataset.delImg) {
+      const [ci, pi, ii] = t.dataset.delImg.split(':').map(Number);
+      const p = workData.services[ci].projects[pi];
+      const removed = p.images.splice(ii, 1)[0];
+      if (removed) {
+        pendingUploads.delete(removed.replace(/^\//, ''));
+        if (Array.isArray(p.hiddenMedia)) p.hiddenMedia = p.hiddenMedia.filter(x => x !== removed);
+        if (p.imageThumbs && p.imageThumbs[removed]) {
+          pendingUploads.delete(String(p.imageThumbs[removed]).replace(/^\//, ''));
+          delete p.imageThumbs[removed];
+        }
       }
-    }, { threshold: 0.15 });
-    io.observe(el);
-  }
-
-  document.getElementById('work-grid').addEventListener('click', e => {
-    const c = e.target.closest('[data-cat-name]');
-    if (c) selectCategory(c.dataset.catName, true);
-  });
-  document.getElementById('cat-filters').addEventListener('click', e => {
-    const b = e.target.closest('[data-filter-cat]');
-    if (b) selectCategory(b.dataset.filterCat, false);
-  });
-  document.getElementById('sub-filters').addEventListener('click', e => {
-    const b = e.target.closest('[data-filter-sub]');
-    if (b) { activeSub = b.dataset.filterSub; renderGallery(); }
-  });
-  const gGridEl = document.getElementById('gallery-grid');
-  gGridEl.addEventListener('pointerenter', e => {
-    const tile = e.target.closest && e.target.closest('[data-lb-idx]');
-    if (!tile) return;
-    const item = DISPLAYED_ITEMS[+tile.dataset.lbIdx];
-    if (item && item.type === 'vid') warmVideo(item.src);
-  }, true);
-  gGridEl.addEventListener('touchstart', e => {
-    const tile = e.target.closest && e.target.closest('[data-lb-idx]');
-    if (!tile) return;
-    const item = DISPLAYED_ITEMS[+tile.dataset.lbIdx];
-    if (item && item.type === 'vid') warmVideo(item.src);
-  }, { passive: true });
-  gGridEl.addEventListener('click', e => {
-    const tile = e.target.closest('[data-lb-idx]');
-    if (!tile) return;
-    const idx = +tile.dataset.lbIdx;
-    const item = DISPLAYED_ITEMS[idx];
-    if (item) trackCatSlug(item.cat);
-    openLightbox(idx);
-  });
-  document.getElementById('gallery-more').addEventListener('click', () => {
-    showAllWorks = !showAllWorks;
-    renderGallery();
-  });
-  document.getElementById('lb-close').addEventListener('click', closeLightbox);
-  document.getElementById('lb-prev').addEventListener('click', e => { e.stopPropagation(); openLightbox(lbIdx - 1); });
-  document.getElementById('lb-next').addEventListener('click', e => { e.stopPropagation(); openLightbox(lbIdx + 1); });
-  document.getElementById('lb-prev-mob').addEventListener('click', e => { e.stopPropagation(); openLightbox(lbIdx - 1); });
-  document.getElementById('lb-next-mob').addEventListener('click', e => { e.stopPropagation(); openLightbox(lbIdx + 1); });
-  document.getElementById('lb-stage').addEventListener('click', e => { if (e.target.id === 'lb-stage') closeLightbox(); });
-  document.addEventListener('keydown', e => {
-    if (lb.hidden) return;
-    if (e.key === 'Escape') closeLightbox();
-    else if (e.key === 'ArrowLeft' && DISPLAYED_ITEMS.length > 1) openLightbox(lbIdx - 1);
-    else if (e.key === 'ArrowRight' && DISPLAYED_ITEMS.length > 1) openLightbox(lbIdx + 1);
-  });
-
-  function applySiteCustomization(site) {
-    if (!site || typeof site !== 'object') return;
-    const setText = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
-    const t = site.theme || {};
-    const rootStyle = document.documentElement.style;
-    if (t.bg) rootStyle.setProperty('--bg', t.bg);
-    if (t.surface) rootStyle.setProperty('--surface', t.surface);
-    if (t.elevated) rootStyle.setProperty('--elevated', t.elevated);
-    if (t.text) rootStyle.setProperty('--text', t.text);
-    if (t.muted) rootStyle.setProperty('--muted', t.muted);
-    if (t.border) rootStyle.setProperty('--border', t.border);
-    if (t.accent) rootStyle.setProperty('--accent', t.accent);
-    if (t.sky) rootStyle.setProperty('--sky', t.sky);
-
-    setText('brandName', site.brandName);
-    if (site.logo) {
-      const logoImg = document.getElementById('brandLogo');
-      const logoWrap = document.getElementById('brandLogoWrap');
-      if (logoWrap) logoWrap.style.display = '';
-      if (logoImg) logoImg.src = site.logo;
-    }
-    if (site.navCtaLabel) setText('navCta', site.navCtaLabel + ' ↗');
-    setText('navWork', site.navWork);
-    setText('navStats', site.navStats);
-    setText('navContact', site.navContact);
-    setText('mobWork', site.navWork);
-    setText('mobStats', site.navStats);
-    setText('mobContact', site.navContact);
-
-    setText('heroKicker', site.kicker);
-    if (site.headline) {
-      const hlEl = document.getElementById('heroHeadline');
-      const target = site.highlightName || site.brandName || '';
-      const pos = target ? site.headline.indexOf(target) : -1;
-      if (hlEl) {
-        hlEl.innerHTML = pos === -1
-          ? esc(site.headline)
-          : esc(site.headline.slice(0, pos)) + '<span style="color:var(--sky)">' + esc(target) + '</span>' + esc(site.headline.slice(pos + target.length));
+      updatePendingBanner(); renderWorkEditor(); saveDraftLocal();
+    } else if (t.dataset.delVid) {
+      const [ci, pi, vi] = t.dataset.delVid.split(':').map(Number);
+      const p = workData.services[ci].projects[pi];
+      const removed = p.videos.splice(vi, 1)[0];
+      if (removed) {
+        pendingUploads.delete(removed.replace(/^\//, ''));
+        if (Array.isArray(p.hiddenMedia)) p.hiddenMedia = p.hiddenMedia.filter(x => x !== removed);
+        if (p.videoPosters && p.videoPosters[removed]) {
+          pendingUploads.delete(String(p.videoPosters[removed]).replace(/^\//, ''));
+          delete p.videoPosters[removed];
+        }
       }
+      updatePendingBanner(); renderWorkEditor(); saveDraftLocal();
+    } else if (t.dataset.addImgUrl) {
+      const key = t.dataset.addImgUrl, [ci, pi] = key.split(':').map(Number);
+      const inp = workEl.querySelector('[data-url-img-in="' + key + '"]');
+      if (inp && inp.value.trim()) { workData.services[ci].projects[pi].images.push(inp.value.trim()); renderWorkEditor(); saveDraftLocal(); }
+    } else if (t.dataset.addVidUrl) {
+      const key = t.dataset.addVidUrl, [ci, pi] = key.split(':').map(Number);
+      const inp = workEl.querySelector('[data-url-vid-in="' + key + '"]');
+      if (inp && inp.value.trim()) { workData.services[ci].projects[pi].videos.push(inp.value.trim()); renderWorkEditor(); saveDraftLocal(); }
     }
-    setText('heroBio', site.bio);
-    if (site.heroCtaWork) setText('heroWorkBtn', site.heroCtaWork + ' ↗');
-    setText('heroContactBtn', site.heroCtaContact || site.navCtaLabel);
+  });
 
-    const hp = document.getElementById('heroPhoto');
-    if (hp && site.hero_photo) hp.src = site.hero_photo;
-
-    setText('workHeading', site.workHeading);
-    setText('workSubheading', site.workSubheading);
-    setText('contactHeading', site.contactHeading);
-    setText('contactSubheading', site.contactSubheading);
-    setText('footerText', site.footerText);
-  }
-
-  function renderFromData(site, work) {
-    applySiteCustomization(site);
-    slideTimers.forEach(t => clearInterval(t));
-    slideTimers = [];
-
-    SERVICES = (work.services || [])
-      .filter(sv => !sv.hidden)
-      .map(sv => ({
-        ...sv,
-        projects: (sv.projects || []).filter(p => !p.hidden)
-      }));
-
-    if (activeCat !== 'All' && !SERVICES.some(sv => sv.name === activeCat)) {
-      activeCat = 'All';
-      activeSub = 'All';
-    }
-
-    ALL_ITEMS = [];
-    const seenAll = new Set();
-    SERVICES.forEach(sv => {
+  document.getElementById('optimizeAllBtn').addEventListener('click', async () => {
+    const btn = document.getElementById('optimizeAllBtn');
+    const prog = document.getElementById('optProgressText');
+    const jobs = [];
+    (workData.services || []).forEach(sv => {
       (sv.projects || []).forEach(p => {
-        const hiddenSet = new Set(Array.isArray(p.hiddenMedia) ? p.hiddenMedia : []);
-        const posters = p.videoPosters && typeof p.videoPosters === 'object' ? p.videoPosters : {};
-        const thumbs = p.imageThumbs && typeof p.imageThumbs === 'object' ? p.imageThumbs : {};
-        (p.images || []).filter(src => src && !hiddenSet.has(src)).forEach(src => {
-          if (seenAll.has(src)) return;
-          seenAll.add(src);
-          ALL_ITEMS.push({ type: 'img', src, thumb: thumbs[src] || '', cat: sv.name, sub: p.title || sv.name });
-        });
-        (p.videos || []).filter(src => src && !hiddenSet.has(src)).forEach(src => {
-          if (seenAll.has(src)) return;
-          seenAll.add(src);
-          ALL_ITEMS.push({ type: 'vid', src, poster: posters[src] || '', cat: sv.name, sub: p.title || sv.name });
-        });
+        if (!p.imageThumbs || typeof p.imageThumbs !== 'object') p.imageThumbs = {};
+        if (!p.videoPosters || typeof p.videoPosters !== 'object') p.videoPosters = {};
+        (p.images || []).forEach(src => { if (src && !p.imageThumbs[src]) jobs.push({ type: 'img', p, src }); });
+        (p.videos || []).forEach(src => { if (src && !p.videoPosters[src]) jobs.push({ type: 'vid', p, src }); });
       });
     });
-
-    const workGrid = document.getElementById('work-grid');
-    workGrid.innerHTML = SERVICES.map((sv, i) => {
-      const color = CAT_COLORS[i % CAT_COLORS.length];
-      const projects = sv.projects || [];
-
-      const perProjSlides = projects.map(p => {
-        const hiddenSet = new Set(Array.isArray(p.hiddenMedia) ? p.hiddenMedia : []);
-        const posters = p.videoPosters && typeof p.videoPosters === 'object' ? p.videoPosters : {};
-        const thumbs = p.imageThumbs && typeof p.imageThumbs === 'object' ? p.imageThumbs : {};
-        const list = [];
-        (p.images || []).filter(src => src && !hiddenSet.has(src)).forEach(src => list.push({ type: 'img', src: thumbs[src] || src }));
-        (p.videos || []).filter(src => src && !hiddenSet.has(src)).forEach(src => list.push({ type: 'vid', src, poster: posters[src] || '' }));
-        return list;
-      });
-      const slides = [];
-      const seen = new Set();
-      const maxRound = perProjSlides.reduce((m, l) => Math.max(m, l.length), 0);
-      for (let r = 0; r < maxRound && slides.length < 10; r++) {
-        for (const list of perProjSlides) {
-          const item = list[r];
-          if (item && !seen.has(item.src)) {
-            seen.add(item.src);
-            slides.push(item);
-            if (slides.length >= 10) break;
-          }
+    if (!jobs.length) {
+      showStatus('Every photo & video is already optimized for fast loading!', 'ok');
+      return;
+    }
+    btn.disabled = true;
+    prog.style.display = 'block';
+    let ok = 0, failed = 0;
+    for (let i = 0; i < jobs.length; i++) {
+      const job = jobs[i];
+      prog.textContent = 'Optimizing ' + (i + 1) + ' / ' + jobs.length + ': ' + (job.type === 'img' ? 'Creating fast photo preview...' : 'Capturing video poster frame...');
+      try {
+        const blob = await fetchBlobForOptimization(job.src);
+        if (!blob) { failed++; continue; }
+        const baseSlug = (job.src.split('/').pop() || 'media').replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9._-]+/g, '-');
+        if (job.type === 'img') {
+          const thumbRes = await createImageThumbBlob(blob, 600, 0.74);
+          if (!thumbRes) { failed++; continue; }
+          const thumbFile = new File([thumbRes.blob], baseSlug + '-' + Date.now().toString(36) + '.' + thumbRes.ext, { type: 'image/' + (thumbRes.ext === 'webp' ? 'webp' : 'jpeg') });
+          const thumbPath = await queueFileUpload(thumbFile, 'uploads/thumbs/' + thumbFile.name);
+          job.p.imageThumbs[job.src] = thumbPath;
+          ok++;
+        } else {
+          const posterBlob = await captureVideoPosterBlob(blob);
+          if (!posterBlob) { failed++; continue; }
+          const posterFile = new File([posterBlob], baseSlug + '-' + Date.now().toString(36) + '-poster.jpg', { type: 'image/jpeg' });
+          const posterPath = await queueFileUpload(posterFile, 'uploads/thumbs/' + posterFile.name);
+          job.p.videoPosters[job.src] = posterPath;
+          ok++;
         }
-      }
-
-      const isMeta = /meta|market|ads?\b/i.test(sv.name || '');
-      const coverMarkup = slides.length
-        ? slides.map((s, idx) => {
-            const poster = s.type === 'vid' ? (s.poster || getCachedPoster(s.src) || '') : '';
-            let inner;
-            if (s.type === 'img') {
-              inner = idx === 0
-                ? '<img src="' + esc(s.src) + '" alt="' + esc(sv.name) + '" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onload="this.closest(\'.cat-cover\')?.classList.add(\'ready\')">'
-                : '<img data-src="' + esc(s.src) + '" alt="' + esc(sv.name) + '" decoding="async" referrerpolicy="no-referrer" onload="this.closest(\'.cat-cover\')?.classList.add(\'ready\')">';
-            } else if (poster) {
-              inner = idx === 0
-                ? '<img src="' + esc(poster) + '" alt="' + esc(sv.name) + '" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onload="this.closest(\'.cat-cover\')?.classList.add(\'ready\')">'
-                : '<img data-src="' + esc(poster) + '" alt="' + esc(sv.name) + '" decoding="async" referrerpolicy="no-referrer" onload="this.closest(\'.cat-cover\')?.classList.add(\'ready\')">';
-            } else {
-              inner = '<div class="video-poster" style="width:100%;height:100%" data-video-src="' + esc(s.src) + '" data-video-title="' + esc(sv.name) + '"></div>';
-            }
-            return '<div class="cat-slide' + (idx === 0 ? ' active' : '') + '">' + inner + '</div>';
-          }).join('')
-        : isMeta
-          ? META_CARD_SVG
-          : '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:' + color + '">' + catIcon(sv.name) + '</div>';
-
-      const totalWorks = ALL_ITEMS.filter(it => it.cat === sv.name).length;
-      const countText = totalWorks ? totalWorks + (totalWorks === 1 ? ' work' : ' works') : 'Coming soon';
-
-      return '<button type="button" class="cat-card" style="--cat-color:' + color + '" data-cat-name="' + esc(sv.name) + '">' +
-        '<div class="cat-cover' + (!slides.length ? ' ready' : '') + '">' + coverMarkup + '<span class="cat-badge">' + catIcon(sv.name) + '</span></div>' +
-        '<div class="cat-body">' +
-          '<div class="cat-meta"><span class="cat-idx">0' + (i + 1) + '</span><span class="cat-count">' + esc(countText) + '</span></div>' +
-          '<h3>' + esc(sv.name) + '</h3>' +
-        '</div>' +
-      '</button>';
-    }).join('');
-
-    flushCachedImages(workGrid);
-    workGrid.querySelectorAll('.cat-slide.active .video-poster[data-video-src]').forEach(queueVideoPoster);
-    renderGallery();
-
-    const slideInterval = Number((site.theme && site.theme.slideIntervalMs) || 3200);
-    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduceMotion) {
-      workGrid.querySelectorAll('.cat-card').forEach((card, cardIdx) => {
-        const slideEls = card.querySelectorAll('.cat-slide');
-        if (slideEls.length <= 1) return;
-        let cur = 0, paused = false;
-        card.addEventListener('mouseenter', () => { paused = true; });
-        card.addEventListener('mouseleave', () => { paused = false; });
-        const timer = setInterval(() => {
-          if (paused) return;
-          const next = (cur + 1) % slideEls.length;
-          hydrateSlide(slideEls[next]);
-          hydrateSlide(slideEls[(next + 1) % slideEls.length]);
-          slideEls[cur].classList.remove('active');
-          cur = next;
-          slideEls[cur].classList.add('active');
-        }, slideInterval + cardIdx * 450);
-        slideTimers.push(timer);
-      });
+      } catch (e) { failed++; }
     }
+    btn.disabled = false;
+    renderWorkEditor();
+    saveDraftLocal();
+    prog.textContent = 'Done! ' + ok + ' fast preview(s) ready' + (failed ? ' (' + failed + ' skipped)' : '') + '. Now click "Save & Publish Live" above!';
+    showStatus('Created ' + ok + ' fast preview' + (ok === 1 ? '' : 's') + '! Click "Save & Publish Live" to push them live permanently.', ok > 0 ? 'ok' : 'err');
+  });
 
-    document.getElementById('stats-grid').innerHTML = (site.stats || []).map(s =>
-      '<div class="stat-card"><strong data-count="' + esc(s.number) + '" data-suffix="' + esc(s.suffix || '') + '">0' + esc(s.suffix || '') + '</strong><span>' + esc(s.label) + '</span></div>'
-    ).join('');
-    document.querySelectorAll('[data-count]').forEach(countUp);
-    const links = [
-      { href: site.whatsapp ? 'https://wa.me/' + site.whatsapp : '', text: 'WhatsApp', cls: 'wa' },
-      { href: site.email ? 'mailto:' + site.email : '', text: 'Email Me', cls: 'primary' },
-      { href: site.facebook, text: 'Facebook', cls: '' },
-      { href: site.instagram, text: 'Instagram', cls: '' }
-    ].filter(l => l.href && !l.href.endsWith('/') && !l.href.includes('YOUR_'));
-    document.getElementById('contact-links').innerHTML = links.map(l =>
-      '<a class="contact-btn ' + l.cls + '" href="' + esc(l.href) + '"' + (l.href.startsWith('http') ? ' target="_blank" rel="noopener"' : '') + '>' + esc(l.text) + '</a>'
-    ).join('');
-    if (site.email) {
-      document.getElementById('contact-email-note').textContent = site.email;
-    }
-  }
-
-  async function init() {
-    try {
-      const isPreview = new URLSearchParams(location.search).has('preview');
-      if (isPreview) {
-        let work = null, site = null;
+  workEl.addEventListener('change', async e => {
+    if (e.target.dataset.upImg) {
+      const [ci, pi] = e.target.dataset.upImg.split(':').map(Number);
+      const p = workData.services[ci].projects[pi];
+      const files = Array.from(e.target.files || []);
+      let thumbsCreated = 0, resizedCount = 0;
+      for (let idx = 0; idx < files.length; idx++) {
+        const raw = files[idx];
         try {
-          const ps = localStorage.getItem('nakibus_cms_preview_site');
-          const pw = localStorage.getItem('nakibus_cms_preview_work');
-          if (ps) site = JSON.parse(ps);
-          if (pw) work = JSON.parse(pw);
-        } catch (e) {}
-        if (!work || !site) {
-          const bust = '?v=' + Date.now();
-          const [fWork, fSite] = await Promise.all([
-            work ? Promise.resolve(work) : fetch('content/work.json' + bust, { cache: 'no-store' }).then(r => r.json()),
-            site ? Promise.resolve(site) : fetch('content/site.json' + bust, { cache: 'no-store' }).then(r => r.json())
-          ]);
-          work = fWork; site = fSite;
-        }
-        renderFromData(site, work);
-        return;
+          showCompressProgress(((idx + 0.2) / files.length) * 100, 'Auto-sizing image ' + (idx + 1) + '/' + files.length + ' (' + fmtBytes(raw.size) + ')...');
+          const opt = await autoOptimizeImageFile(raw, 2 * 1024 * 1024, 1920);
+          if (opt.resized) resizedCount++;
+          const safeName = sanitizeFilename(opt.file.name);
+          const imgPath = await queueFileUpload(opt.file, 'uploads/' + safeName);
+          p.images.push(imgPath);
+          const thumbRes = await createImageThumbBlob(opt.file, 600, 0.74);
+          if (thumbRes) {
+            const thumbFile = new File([thumbRes.blob], safeName.replace(/\.[^.]+$/, '') + '-thumb.' + thumbRes.ext, { type: 'image/' + (thumbRes.ext === 'webp' ? 'webp' : 'jpeg') });
+            const thumbPath = await queueFileUpload(thumbFile, 'uploads/thumbs/' + thumbFile.name);
+            if (!p.imageThumbs || typeof p.imageThumbs !== 'object') p.imageThumbs = {};
+            p.imageThumbs[imgPath] = thumbPath;
+            thumbsCreated++;
+          }
+        } catch (err) { showStatus(err.message, 'err'); }
       }
-
-      let renderedFromCache = false;
-      let prevSig = '';
-      try {
-        const cs = localStorage.getItem(CACHE_SITE_KEY);
-        const cw = localStorage.getItem(CACHE_WORK_KEY);
-        if (cs && cw) {
-          const parsedSite = JSON.parse(cs);
-          const parsedWork = JSON.parse(cw);
-          prevSig = cs + '|' + cw;
-          renderFromData(parsedSite, parsedWork);
-          renderedFromCache = true;
-        }
-      } catch (e) {}
-
-      const bust = '?v=' + Date.now();
-      const [fWork, fSite] = await Promise.all([
-        window.__PREFETCH_WORK ? window.__PREFETCH_WORK.then(d => d || fetch('content/work.json' + bust, { cache: 'no-store' }).then(r => r.json())) : fetch('content/work.json' + bust, { cache: 'no-store' }).then(r => r.json()),
-        window.__PREFETCH_SITE ? window.__PREFETCH_SITE.then(d => d || fetch('content/site.json' + bust, { cache: 'no-store' }).then(r => r.json())) : fetch('content/site.json' + bust, { cache: 'no-store' }).then(r => r.json())
-      ]);
-      const freshSiteStr = JSON.stringify(fSite);
-      const freshWorkStr = JSON.stringify(fWork);
-      const freshSig = freshSiteStr + '|' + freshWorkStr;
-      try {
-        localStorage.setItem(CACHE_SITE_KEY, freshSiteStr);
-        localStorage.setItem(CACHE_WORK_KEY, freshWorkStr);
-      } catch (e) {}
-      if (!renderedFromCache || freshSig !== prevSig) {
-        renderFromData(fSite, fWork);
+      hideCompressProgress();
+      renderWorkEditor(); saveDraftLocal();
+      if (files.length) {
+        const extra = [];
+        if (resizedCount) extra.push(resizedCount + ' auto-compressed');
+        if (thumbsCreated) extra.push('fast preview ready');
+        showStatus(files.length + ' image(s) queued' + (extra.length ? ' (' + extra.join(', ') + ')' : '') + '! Click "Save & Publish Live" when ready.', 'ok');
       }
-    } catch (err) {
-      if (!SERVICES.length) {
-        document.getElementById('work-grid').innerHTML = '<p style="color:var(--muted)">Load site via web server to view content/work.json.</p>';
+      e.target.value = '';
+    } else if (e.target.dataset.upVid) {
+      const [ci, pi] = e.target.dataset.upVid.split(':').map(Number);
+      const p = workData.services[ci].projects[pi];
+      const files = Array.from(e.target.files || []);
+      let postersCreated = 0, compressedNote = '';
+      for (const raw of files) {
+        try {
+          const opt = await autoCompressVideoFile(raw, 19 * 1024 * 1024);
+          const f = opt.file;
+          if (opt.compressed) compressedNote = ' (' + fmtBytes(opt.fromSize) + ' → ' + fmtBytes(opt.toSize) + ')';
+          const safeName = sanitizeFilename(f.name);
+          const vidPath = await queueFileUpload(f, 'uploads/' + safeName);
+          p.videos.push(vidPath);
+          const posterBlob = await captureVideoPosterBlob(f);
+          if (posterBlob) {
+            const posterFile = new File([posterBlob], safeName.replace(/\.[^.]+$/, '') + '-poster.jpg', { type: 'image/jpeg' });
+            const posterPath = await queueFileUpload(posterFile, 'uploads/' + posterFile.name);
+            if (!p.videoPosters || typeof p.videoPosters !== 'object') p.videoPosters = {};
+            p.videoPosters[vidPath] = posterPath;
+            postersCreated++;
+          }
+        } catch (err) { showStatus(err.message, 'err'); }
       }
+      hideCompressProgress();
+      renderWorkEditor(); saveDraftLocal();
+      if (files.length) {
+        showStatus('Video queued' + compressedNote + (postersCreated ? ' with fast poster thumbnail' : '') + '! Click "Save & Publish Live" when ready.', 'ok');
+      }
+      e.target.value = '';
     }
+  });
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
+      if (btn.dataset.tab === 'analytics') loadAnalytics();
+    });
+  });
+
+  document.getElementById('refreshStatsBtn').addEventListener('click', loadAnalytics);
+  document.getElementById('ignoreMyVisitsChk').addEventListener('change', e => {
+    if (e.target.checked) localStorage.setItem('nakibus_ignore_my_visits', '1');
+    else localStorage.removeItem('nakibus_ignore_my_visits');
+    showStatus(e.target.checked ? 'Your visits from this browser will not be counted.' : 'Visits from this browser will now be counted.', 'ok');
+  });
+
+  document.getElementById('previewBtn').addEventListener('click', () => { saveDraftLocal(); });
+
+  document.getElementById('pendingPublishShortcut').addEventListener('click', () => {
+    document.getElementById('publishBtn').click();
+  });
+
+  document.getElementById('publishBtn').addEventListener('click', async () => {
+    if (!activeCreds || !activeCreds.token) {
+      showStatus('In demo mode changes are local only. Sign in with your GitHub token on the live site to publish.', 'err');
+      return;
+    }
+    const btn = document.getElementById('publishBtn');
+    btn.disabled = true;
+    try {
+      const uploads = Array.from(pendingUploads.entries());
+      for (let i = 0; i < uploads.length; i++) {
+        const [repoPath, item] = uploads[i];
+        showStatus('Uploading media ' + (i + 1) + '/' + uploads.length + ': ' + repoPath + '...');
+        await ghPutFile(activeCreds, repoPath, item.base64, 'Upload media from Admin: ' + repoPath);
+        pendingUploads.delete(repoPath);
+        updatePendingBanner();
+      }
+      showStatus('Publishing content/work.json...');
+      await ghPutFile(activeCreds, 'content/work.json', utf8ToBase64(JSON.stringify(workData, null, 2)), 'Update work.json via Portfolio Admin');
+      showStatus('Publishing content/site.json...');
+      await ghPutFile(activeCreds, 'content/site.json', utf8ToBase64(JSON.stringify(siteData, null, 2)), 'Update site.json via Portfolio Admin');
+      try {
+        localStorage.setItem('nakibus_live_cache_site_v1', JSON.stringify(siteData));
+        localStorage.setItem('nakibus_live_cache_work_v1', JSON.stringify(workData));
+      } catch (e) {}
+      updatePendingBanner();
+      renderWorkEditor();
+      saveDraftLocal();
+      showStatus('Published permanently! Even if you delete these files from your phone, they stay live on your website.', 'ok');
+    } catch (err) {
+      showStatus('Publish failed: ' + err.message, 'err');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  function downloadJson(filename, obj) {
+    const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
   }
-  trackSiteVisit();
-  init();
+  document.getElementById('dlSiteBtn').addEventListener('click', () => downloadJson('site.json', siteData));
+  document.getElementById('dlWorkBtn').addEventListener('click', () => downloadJson('work.json', workData));
+  document.getElementById('loadDefaultsBtn').addEventListener('click', () => {
+    siteData = structuredClone(DEFAULT_SITE);
+    workData = structuredClone(DEFAULT_WORK);
+    renderAll(); saveDraftLocal();
+    showStatus('Loaded full curated portfolio defaults (including Voice Over, Video Editing & Graphics Design). Click "Save & Publish Live" to push!', 'ok');
+  });
+
+  function renderAll() {
+    renderSimpleInputs();
+    renderStatsEditor();
+    renderWorkEditor();
+    updatePendingBanner();
+  }
+
+  // Clean up old plaintext token storage from previous admin versions
+  try { localStorage.removeItem('gh_token'); localStorage.removeItem('nakibus_gh_admin_creds'); } catch (e) {}
+  showAuthScreen();
 </script>
 </body>
 </html>
