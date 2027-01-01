@@ -2,19 +2,25 @@
   "services": [
     {
       "name": "SBMC",
+      "hidden": false,
       "projects": [
         {
           "title": "Thumbnail ",
           "link": "",
+          "hidden": false,
           "images": [
             "/uploads/1798688708879-1000138093.png",
             "/uploads/1798688709030-1000133580.png"
           ],
-          "videos": []
+          "videos": [],
+          "hiddenMedia": [],
+          "imageThumbs": {},
+          "videoPosters": {}
         },
         {
           "title": "Typography ",
           "link": "",
+          "hidden": false,
           "images": [
             "/uploads/1798688754206-1000138114.png",
             "/uploads/1798688754328-1000138113.png",
@@ -28,68 +34,97 @@
             "/uploads/1798688755939-1000138105.png",
             "/uploads/1798688756100-1000134977.png"
           ],
-          "videos": []
+          "videos": [],
+          "hiddenMedia": [],
+          "imageThumbs": {},
+          "videoPosters": {}
         },
         {
           "title": "Social media post",
           "link": "",
+          "hidden": false,
           "images": [
             "/uploads/1798688806969-1000138095.png",
             "/uploads/1798688807094-1000138094.png",
             "/uploads/1798688807288-1000130095.png"
           ],
-          "videos": []
+          "videos": [],
+          "hiddenMedia": [],
+          "imageThumbs": {},
+          "videoPosters": {}
         }
       ]
     },
     {
       "name": "Video Editing",
+      "hidden": false,
       "projects": [
         {
           "title": "Talking Head",
           "link": "",
+          "hidden": false,
           "images": [],
           "videos": [
             "/uploads/1797696708351-1000126553.mp4",
             "/uploads/1797697252925-1000126533.mp4",
             "/uploads/1797731602452-1000135305.mp4",
-            "/uploads/1797733534707-1000135306.mp4"
-          ]
+            "/uploads/1797733534707-1000135306.mp4",
+            "/uploads/1798814236545-1000137368.mp4"
+          ],
+          "hiddenMedia": [],
+          "imageThumbs": {},
+          "videoPosters": {
+            "/uploads/1798814236545-1000137368.mp4": "/uploads/1798814236545-1000137368-poster.jpg"
+          }
         },
         {
           "title": "Documentary",
           "link": "",
+          "hidden": false,
           "images": [],
           "videos": [
             "/uploads/1797728964883-1000126803.mp4"
-          ]
+          ],
+          "hiddenMedia": [],
+          "imageThumbs": {},
+          "videoPosters": {}
         },
         {
           "title": "Motion Vedio",
           "link": "",
+          "hidden": false,
           "images": [],
           "videos": [
             "/uploads/1796314775018-1000129931.mp4",
             "/uploads/1796966661261-1000132454.mp4",
             "/uploads/1797730545769-1000135304.mp4"
-          ]
+          ],
+          "hiddenMedia": [],
+          "imageThumbs": {},
+          "videoPosters": {}
         },
         {
           "title": "Promotional",
           "link": "",
+          "hidden": false,
           "images": [],
           "videos": [
             "/uploads/1797870325423-1000135812.mp4"
-          ]
+          ],
+          "hiddenMedia": [],
+          "imageThumbs": {},
+          "videoPosters": {}
         }
       ]
     },
     {
       "name": "Graphics Design",
+      "hidden": false,
       "projects": [
         {
           "title": "Social Media Post",
           "link": "",
+          "hidden": false,
           "images": [
             "/uploads/1796306683302-1000129692.jpg",
             "/uploads/1796306798675-1000128055.jpg",
@@ -112,22 +147,30 @@
             "/uploads/1797734489956-1000029880.png",
             "/uploads/1797869431047-1000134977.png"
           ],
-          "videos": []
+          "videos": [],
+          "hiddenMedia": [],
+          "imageThumbs": {},
+          "videoPosters": {}
         },
         {
           "title": "Banner",
           "link": "",
+          "hidden": false,
           "images": [
             "/uploads/1797735462056-1000125417.jpg",
             "/uploads/1797763140826-1000123636.jpg",
             "/uploads/1797763140935-1000123638.jpg",
             "/uploads/1797763140983-1000123639.jpg"
           ],
-          "videos": []
+          "videos": [],
+          "hiddenMedia": [],
+          "imageThumbs": {},
+          "videoPosters": {}
         },
         {
           "title": "Logo",
           "link": "",
+          "hidden": false,
           "images": [
             "/uploads/1796462784322-1000130420.jpg",
             "/uploads/1796462784401-1000130419.jpg",
@@ -136,11 +179,15 @@
             "/uploads/1797732998668-1000003564.jpg",
             "/uploads/1797767147957-1000135466.jpg"
           ],
-          "videos": []
+          "videos": [],
+          "hiddenMedia": [],
+          "imageThumbs": {},
+          "videoPosters": {}
         },
         {
           "title": "Label Design",
           "link": "",
+          "hidden": false,
           "images": [
             "/uploads/1797733137175-1000009342.jpg",
             "/uploads/1797733137257-1000009341.jpg",
@@ -149,11 +196,15 @@
             "/uploads/1797733137468-1000009795.png",
             "/uploads/1797733137551-1000009793.png"
           ],
-          "videos": []
+          "videos": [],
+          "hiddenMedia": [],
+          "imageThumbs": {},
+          "videoPosters": {}
         },
         {
           "title": "Poster",
           "link": "",
+          "hidden": false,
           "images": [
             "/uploads/1796308835169-1000129330.jpg",
             "/uploads/1796555599894-1000131442.jpg",
@@ -164,49 +215,70 @@
             "/uploads/1797732854339-1000135093.jpg",
             "/uploads/1797767070567-1000135465.png"
           ],
-          "videos": []
+          "videos": [],
+          "hiddenMedia": [],
+          "imageThumbs": {},
+          "videoPosters": {}
         },
         {
           "title": "Redesign",
           "link": "",
+          "hidden": false,
           "images": [
             "/uploads/1796458311071-1000130247.jpg",
             "/uploads/1796458311280-1000127684.jpg",
             "/uploads/1796458421420-1000130246.jpg"
           ],
-          "videos": []
+          "videos": [],
+          "hiddenMedia": [],
+          "imageThumbs": {},
+          "videoPosters": {}
         },
         {
           "title": "Thumbnail",
           "link": "",
+          "hidden": false,
           "images": [],
-          "videos": []
+          "videos": [],
+          "hiddenMedia": [],
+          "imageThumbs": {},
+          "videoPosters": {}
         }
       ]
     },
     {
       "name": "Voice Over",
+      "hidden": false,
       "projects": [
         {
           "title": "TVC",
           "link": "",
+          "hidden": false,
           "images": [],
           "videos": [
             "/uploads/1797731794719-1000126767.mp4"
-          ]
+          ],
+          "hiddenMedia": [],
+          "imageThumbs": {},
+          "videoPosters": {}
         },
         {
           "title": "Promotional",
           "link": "",
+          "hidden": false,
           "images": [],
           "videos": [
             "/uploads/1797869718959-1000131779.mp4"
-          ]
+          ],
+          "hiddenMedia": [],
+          "imageThumbs": {},
+          "videoPosters": {}
         }
       ]
     },
     {
       "name": "Meta Marketing",
+      "hidden": false,
       "projects": []
     }
   ]
